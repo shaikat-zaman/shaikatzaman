@@ -1,0 +1,158 @@
+.volunteer-container {
+  min-height: 100vh;
+  padding: 100px 5%;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Blobs for Soft Glow */
+.vol-blob {
+  position: absolute;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.vol-blob-1 {
+  width: 400px;
+  height: 400px;
+  background: #a855f7;
+  top: 10%;
+  left: -10%;
+}
+
+.vol-blob-2 {
+  width: 300px;
+  height: 300px;
+  background: #2dd4bf;
+  bottom: 10%;
+  right: -5%;
+}
+
+/* Header Section */
+.volunteer-header {
+  text-align: center;
+  max-width: 900px;
+  margin-bottom: 60px;
+  z-index: 10;
+}
+
+.volunteer-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.volunteer-desc {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.8;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+/* Volunteer Grid */
+.vol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 10;
+}
+
+/* Card Styling */
+.vol-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vol-card:hover {
+  transform: translateY(-10px);
+  border-color: #38bdf8;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Glowing Icon Circle */
+.vol-icon-box {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #38bdf8;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.vol-card:hover .vol-icon-box {
+  background: #38bdf8;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+}
+
+/* Typography */
+.vol-role {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.vol-org {
+  font-size: 1.1rem;
+  color: #a855f7; /* Purple accent */
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.vol-location {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Decorative Line */
+.vol-line {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(to right, #38bdf8, #a855f7);
+  margin-top: 20px;
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .volunteer-title {
+    font-size: 2.2rem;
+  }
+}

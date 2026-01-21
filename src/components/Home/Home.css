@@ -1,0 +1,183 @@
+/* ===============================
+   RESET & GLOBAL
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   HOME CONTAINER
+================================ */
+.home-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px 40px;
+  background: linear-gradient(
+    180deg,
+    #0b1220 0%,
+    #0e1629 60%,
+    #101a30 100%
+  );
+}
+
+/* ===============================
+   BACKGROUND GRID
+================================ */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 90px 90px;
+  z-index: 0;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.home-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 40px;
+  z-index: 2;
+}
+
+/* ===============================
+   TEXT
+================================ */
+.text-box {
+  width: 100%;
+  text-align: center;
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(45,212,191,0.35);
+  color: #2dd4bf;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-size: clamp(4.1rem, 7vw, 4.rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, #ffffff, #2dd4bf, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description-wrapper {
+  font-size: 1.1rem;
+  color: #d1d5db;
+  margin-bottom: 28px;
+}
+
+.typewriter-span {
+  color: #a855f7;
+  font-weight: 700;
+}
+
+/* ===============================
+   BUTTON
+================================ */
+
+/* ===============================
+   CARD 3D
+================================ */
+.card-3d {
+  width: 300px; /* মোবাইল কার্ড সাইজ */
+  min-height: 450px; /* হাইট বাড়ানো হয়েছে যাতে ছবি না কাটে */
+  border-radius: 22px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* ===============================
+   🔥 IMAGE FRAME (Colorful Gradient Border) 🔥
+================================ */
+.img-frame {
+  display: inline-block; /* Inline block যাতে ইমেজের সাইজ নেয় */
+  padding: 6px; /* ⚠️ এই প্যাডিং-টাই হলো বর্ডারের পুরুত্ব */
+  
+  /* গ্রেডিয়েন্ট বর্ডার কালার */
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a855f7, #20030d); 
+  
+  border-radius: 18px; /* বাইরের রাউন্ড */
+  box-shadow: 0 0 25px rgba(0, 198, 255, 0.5); /* গ্লো এফেক্ট */
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   🔥 IMAGE ITSELF (Full Size & No Crop) 🔥
+================================ */
+.card-img {
+  display: block;
+  width: 100%;
+  max-width: 200px; /* মোবাইলে ছবির সাইজ */
+  height: auto; /* ⚠️ হাইট অটো রাখা হয়েছে যাতে ছবি ক্রপ না হয় */
+  background-color: #0f172a; 
+  border-radius: 14px; /* ভেতরের রাউন্ড */
+  object-fit: contain; /* ছবি পুরোটা দেখাবে */
+}
+
+/* ===============================
+   DESKTOP
+================================ */
+@media (min-width: 1024px) {
+
+  .home-container {
+    padding: 0 6%;
+    align-items: center;
+  }
+
+  .home-content {
+    max-width: 1200px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 80px;
+  }
+
+  .text-box {
+    text-align: left;
+  }
+
+  .card-3d {
+    width: 450px; /* ডেস্কটপে কার্ড বড় */
+    min-height: 550px;
+  }
+
+  .card-img {
+    max-width: 260px; /* ডেস্কটপে ছবি বড় */
+  }
+}

@@ -1,0 +1,197 @@
+.education-container {
+  min-height: 100vh;
+  padding: 100px 5%;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.edu-title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 80px;
+  background: linear-gradient(to right, #2dd4bf, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Timeline Wrapper */
+.timeline {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+}
+
+/* The Glowing Vertical Line */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(to bottom, #2dd4bf, #a855f7, transparent);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.5);
+  border-radius: 2px;
+}
+
+/* Container for each item */
+.timeline-item {
+  padding: 10px 40px;
+  position: relative;
+  width: 50%;
+  box-sizing: border-box;
+}
+
+/* Left and Right positioning */
+.left {
+  left: 0;
+}
+
+.right {
+  left: 50%;
+}
+
+/* The Glowing Dot */
+.timeline-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border: 4px solid #a855f7;
+  top: 25px;
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 0 0 20px #a855f7;
+}
+
+.left .timeline-dot {
+  right: -10px;
+}
+
+.right .timeline-dot {
+  left: -10px;
+}
+
+/* Glass Card Style */
+.edu-card {
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  position: relative;
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+}
+
+/* Typography inside card */
+.edu-degree {
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.edu-institution {
+  font-size: 1.1rem;
+  color: #2dd4bf; /* Cyan */
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.edu-year {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 15px;
+  font-style: italic;
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.edu-desc {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+  .timeline::after {
+    left: 31px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 25px;
+  }
+  
+  .left, .right {
+    left: 0;
+  }
+  
+  .left .timeline-dot, .right .timeline-dot {
+    left: 21px; /* ডট বামে চলে আসবে */
+  }
+}
+/* Mobile Responsive Fix */
+@media screen and (max-width: 768px) {
+  
+  /* ১. মাঝখানের দাগটা বাম পাশে নিয়ে আসা */
+  .timeline::after {
+    left: 31px;
+    bottom: 0;
+  }
+  
+  /* ২. আইটেমগুলো এখন আর ৫০% থাকবে না, ১০০% হবে */
+  .timeline-item {
+    width: 100%;
+    padding-left: 75px; /* বামে জায়গা রাখা যাতে দাগের উপরে লেখা না উঠে */
+    padding-right: 20px;
+  }
+  
+  /* ৩. ডানে থাকা আইটেমগুলোকে বামে নিয়ে আসা */
+  .right {
+    left: 0;
+  }
+
+  /* ৪. ডটগুলোর পজিশন ফিক্স (সবচেয়ে গুরুত্বপূর্ণ) */
+  .timeline-dot {
+    /* কমন স্টাইল */
+    width: 16px; /* মোবাইলে ডট একটু ছোট */
+    height: 16px;
+    top: 22px;
+  }
+
+  /* বাম পাশের এবং ডান পাশের সব ডট এখন একই লাইনে আসবে */
+  .left .timeline-dot, 
+  .right .timeline-dot {
+    left: 21px; /* দাগের ঠিক মাঝখানে */
+    right: auto; /* ⚠️ এই লাইনটা খুব জরুরি: আগের right পজিশন বাতিল করা */
+  }
+
+  /* টাইটেল একটু ছোট করা মোবাইলের জন্য */
+  .edu-title {
+    font-size: 2rem;
+    margin-bottom: 50px;
+  }
+}

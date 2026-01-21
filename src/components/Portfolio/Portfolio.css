@@ -1,0 +1,166 @@
+.portfolio-container {
+  min-height: 100vh;
+  padding: 100px 5%;
+  background: #0b0d17; /* Deep dark background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Header Section */
+.portfolio-header {
+  text-align: center;
+  max-width: 900px;
+  margin-bottom: 60px;
+  z-index: 10;
+}
+
+.portfolio-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #2dd4bf, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Intro Text Glass Card */
+.portfolio-intro-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  color: #cbd5e1;
+  line-height: 1.7;
+  text-align: justify;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-intro-card p {
+  margin-bottom: 15px;
+}
+
+/* --- Projects Grid Layout --- */
+.projects-grid {
+  display: grid;
+  /* Responsive Columns: কার্ডের সাইজ অনুযায়ী অটো কলাম হবে */
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 10;
+}
+
+/* Project Card Styling */
+.project-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 300px; /* কার্ডের ফিক্সড হাইট */
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  background: #1e1b4b;
+}
+
+/* Image Styling */
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ছবি ক্রপ না হয়ে ফিট হবে */
+  transition: transform 0.5s ease;
+}
+
+/* Hover: Image Zoom */
+.project-card:hover .project-img {
+  transform: scale(1.1); /* মাউস নিলে ছবি একটু জুম হবে */
+}
+
+/* Overlay Effect (লুকানো ডিটেইলস) */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* লেখাগুলো নিচে থাকবে */
+  padding: 30px;
+  opacity: 0; /* শুরুতে দেখা যাবে না */
+  transition: all 0.4s ease-in-out;
+  transform: translateY(20px); /* একটু নিচে থাকবে */
+}
+
+/* Hover: Overlay Appear */
+.project-card:hover .project-overlay {
+  opacity: 1; /* দেখা যাবে */
+  transform: translateY(0px); /* উপরে উঠে আসবে */
+}
+
+/* Overlay Content */
+.project-title {
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+/* Tech Stack Tags */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tech-tag {
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  background: rgba(45, 212, 191, 0.1);
+  color: #2dd4bf;
+  border: 1px solid #2dd4bf;
+  border-radius: 50px;
+}
+
+/* Project Links (Icons) */
+.project-links {
+  display: flex;
+  gap: 20px;
+}
+
+.link-icon {
+  color: #fff;
+  font-size: 1.5rem;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.link-icon:hover {
+  color: #a855f7; /* Purple hover */
+  transform: scale(1.2);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  .portfolio-title {
+    font-size: 2.5rem;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr; /* মোবাইলে এক কলাম */
+  }
+  .project-card {
+    height: 250px; /* মোবাইলে হাইট একটু কম */
+  }
+}

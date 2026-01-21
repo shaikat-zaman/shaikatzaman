@@ -1,0 +1,200 @@
+/* Navbar Container */
+.navbar {
+  width: 100%;
+  height: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Logo */
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  z-index: 1002;
+   text-decoration: none;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #2dd4bf;
+}
+
+/* Menu Icon (Hamburger) */
+.menu-icon {
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  z-index: 1002;
+  display: block; /* সব ডিভাইসে দেখাবে */
+  transition: 0.3s;
+}
+
+.menu-icon:hover {
+  color: #2dd4bf;
+  transform: scale(1.1);
+}
+
+/* Full Screen Overlay */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(11, 13, 23, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 1001;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto; /* ছোট স্ক্রিনে স্ক্রল হবে */
+}
+
+/* Links List */
+.overlay-links {
+  list-style: none;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.overlay-links li {
+  margin: 15px 0;
+}
+
+.overlay-links a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  position: relative;
+  transition: 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-block;
+}
+
+.overlay-links a:hover {
+  color: #fff;
+  transform: scale(1.1);
+  text-shadow: 0 0 15px rgba(45, 212, 191, 0.6);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .overlay-links a {
+    font-size: 1.2rem;
+  }
+  .overlay-links li {
+    margin: 12px 0;
+  }
+}
+/* Left side container */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 1002;
+}
+
+/* Hire Me Button */
+.hire-btn {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #0f172a;
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+  border-radius: 30px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+}
+
+.hire-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+}
+
+/* Mobile friendly */
+@media (max-width: 768px) {
+  .hire-btn {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+}
+/* Dark transparent background */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+}
+
+/* Slide-in Sidebar */
+.menu-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+  padding: 80px 30px 30px;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: #2dd4bf;
+  transform: rotate(90deg);
+}
+
+/* Sidebar Links */
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-links li {
+  margin-bottom: 18px;
+}
+
+.sidebar-links a {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.sidebar-links a:hover {
+  color: #fff;
+  padding-left: 8px;
+}

@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+  /* আগের কালো রঙ বাদ, এখন রয়্যাল ব্লু গ্রেডিয়েন্ট */
+  --bg-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); 
+  --text-color: #f8fafc; /* একদম সাদা না, সফট হোয়াইট */
+  --primary-color: #2dd4bf; /* Teal/Cyan (উজ্জ্বল ফোকাস কালার) */
+  --secondary-color: #a855f7; /* Purple */
+  --glass-bg: rgba(255, 255, 255, 0.1); /* কাঁচের রঙ এখন একটু ব্রাইট */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-gradient); /* ব্যাকগ্রাউন্ডে গ্রেডিয়েন্ট */
+  color: var(--text-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Design */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1e1b4b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+}
+/* --- Fixed Hire Me Button Styling --- */

@@ -1,0 +1,159 @@
+.about-container {
+  min-height: 100vh;
+  padding: 100px 10%;
+  background: #0f172a; /* হোম পেজের সাথে মিল রেখে ডার্ক ব্যাকগ্রাউন্ড */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* পেছনের হালকা গ্লো ইফেক্ট */
+.about-bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+  top: -10%;
+  right: -10%;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.about-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1200px;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Left Side: Text Styling */
+.about-text-section {
+  flex: 1.2;
+  color: #cbd5e1;
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 50px;
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.about-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #fff, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-description p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* টেক্সট হাইলাইট করার জন্য */
+.highlight-text {
+  color: var(--primary-color); /* Cyan glow */
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
+}
+
+.highlight-secondary {
+  color: var(--secondary-color); /* Purple glow */
+  font-weight: 600;
+}
+/* About.css */
+
+/* ... উপরের কোডগুলো আগের মতোই থাকবে ... */
+
+/* Right Side: Image Slider Section */
+.about-image-section {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* ছবি পাল্টালে যাতে লেআউট না লাফালাফি করে, তাই মিনিমাম হাইট রাখা ভালো (অপশনাল) */
+  min-height: 500px; 
+}
+
+/* ইমেজের বাইরের 3D গ্লাস ফ্রেম - ফিক্সড সাইজ সরানো হয়েছে */
+.image-frame {
+  width: auto;       /* অটো সাইজ */
+  height: auto;      /* অটো হাইট */
+  max-width: 100%;   /* রেসপন্সিভ */
+  display: inline-flex; /* ছবির সাইজ অনুযায়ী ফ্রেম ফিট হবে */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 15px;     /* বর্ডার থেকে ছবির দূরত্ব */
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transition: all 0.3s ease; /* স্মুথ রিসাইজ */
+}
+
+/* স্লাইডার কন্টেইনার - ফিক্সড সাইজ সরানো হয়েছে */
+.slider-container {
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: flex;     /* ছবিকে ঠিকঠাক বসানোর জন্য */
+  background: transparent; /* কালো ব্যাকগ্রাউন্ড বাদ দেওয়া হলো */
+}
+
+/* ইমেজ স্টাইল - Absolute পজিশন বাদ দেওয়া হয়েছে */
+.slider-image {
+  position: relative; /* যাতে প্যারেন্ট ডিভ ইমেজের সাইজ বুঝতে পারে */
+  width: auto;        /* ইমেজের রিয়েল উইডথ */
+  height: auto;       /* ইমেজের রিয়েল হাইট */
+  max-width: 400px;   /* ইমেজের সর্বোচ্চ চওড়া (চাইলে বাড়াতে/কমাতে পারো) */
+  max-height: 500px;  /* ইমেজের সর্বোচ্চ উচ্চতা */
+  object-fit: contain;
+  border-radius: 20px;
+  display: block;     /* এক্সট্রা স্পেস রিমুভ করার জন্য */
+}
+
+/* Responsive Design Update */
+@media (max-width: 968px) {
+  .about-content-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-description p {
+    text-align: center;
+  }
+  
+  .about-title {
+    font-size: 2.5rem;
+  }
+
+  /* মোবাইলে ইমেজের সাইজ কন্ট্রোল */
+  .slider-image {
+    max-width: 300px; /* মোবাইলে একটু ছোট হবে */
+    max-height: 400px;
+  }
+  
+  .image-frame {
+    margin-top: 40px;
+  }
+}

@@ -1,0 +1,141 @@
+.training-container {
+  min-height: 100vh;
+  padding: 100px 10%;
+  background: #0f172a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Background Elements */
+.training-bg-blur {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%);
+  top: 20%;
+  left: -10%;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+/* Header Section */
+.training-header {
+  text-align: center;
+  max-width: 800px;
+  margin-bottom: 60px;
+  z-index: 10;
+}
+
+.training-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #2dd4bf, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.training-desc {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* Certificates Grid */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Certificate Card Styling */
+.cert-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover Effect */
+.cert-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #2dd4bf;
+  box-shadow: 0 20px 40px rgba(45, 212, 191, 0.2);
+}
+
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #2dd4bf, #a855f7);
+  opacity: 0.5;
+  transition: 0.3s;
+}
+
+.cert-card:hover::before {
+  opacity: 1;
+  width: 6px;
+}
+
+/* Icon Styling */
+.cert-icon {
+  font-size: 2.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, #2dd4bf, #3b82f6);
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3);
+}
+
+.cert-info h3 {
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.cert-issuer {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.issuer-line {
+  width: 30px;
+  height: 2px;
+  background: #a855f7;
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .training-title {
+    font-size: 2.2rem;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr; /* মোবাইলে এক কলাম */
+  }
+}
