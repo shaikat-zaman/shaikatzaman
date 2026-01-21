@@ -31,10 +31,11 @@ function App() {
       <Training />
       <Portfolio />
       <Skills />
+      <WorkExperience />
       <ContentGallery />
       <Volunteer />
       <ExtraCurricular />
-      <WorkExperience />
+      
       <Achievement />
       
       <Contact />
