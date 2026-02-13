@@ -16,6 +16,10 @@ import p9 from '../../assets/projects/p9.png';
 import p10 from '../../assets/projects/p10.png';
 import p11 from '../../assets/projects/p11.png';
 import p12 from '../../assets/projects/p12.png';
+import p13 from '../../assets/projects/p13.png';
+import p14 from '../../assets/projects/p14.png';
+import p15 from '../../assets/projects/p15.png';
+
 
 const Portfolio = () => {
 
@@ -123,7 +127,39 @@ const Portfolio = () => {
     tech: ["C", "Compiler Design"],
     
     gitLink: "https://github.com/shaikat-zaman"
-  }
+  },
+
+  
+{
+  id: 13,
+  img: p13,
+  title: "DIU DealZone - Campus Buy & Sell Platform",
+  desc: "A full-featured online marketplace for Daffodil International University students to buy, sell and exchange products securely.",
+  tech: ["React", "Node.js", "MySQL", "Express", "Cloudinary"],
+  gitLink: "https://github.com/shaikat-zaman",
+  liveLink: "https://diudealz.shaikatzaman.com.bd/"
+},
+{
+  id: 14,
+  img: p14,
+  title: "DIU DealZone",
+  desc: "Admin panel for managing users, products, orders, approvals, reviews, and system settings of DIU DealZone.",
+  tech: ["React", "Node.js", "MySQL", "Express"],
+  gitLink: "https://github.com/shaikat-zaman",
+  liveLink: "https://diudealz.shaikatzaman.com.bd/"
+},
+{
+  id: 15,
+  img: p15,
+  title: "DIU DealZone - Product Listing & Order System",
+  desc: "Product listing, order placement, messaging, and review system integrated into DIU DealZone platform.",
+  tech: ["React", "Node.js", "MySQL", "Express"],
+  gitLink: "https://github.com/shaikat-zaman",
+  liveLink: "https://diudealz.shaikatzaman.com.bd/"
+}
+
+    
+    
 ];
 
 
