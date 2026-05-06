@@ -7,8 +7,6 @@ import Tilt from 'react-parallax-tilt';
 import { FaDatabase, FaYoutube, FaNewspaper, FaShieldAlt, FaHeartbeat, FaBullhorn, FaPalette, FaChartLine } from 'react-icons/fa';
 
 const Training = () => {
-  
-  // তোমার দেওয়া ডাটাগুলো এখানে সাজানো হলো
   const certificates = [
     {
       id: 1,
@@ -62,7 +60,9 @@ const Training = () => {
 
   return (
     <section className="training-container" id="training">
-      <div className="training-bg-blur"></div>
+      {/* Background Glow Elements */}
+      <div className="training-glow glow-left"></div>
+      <div className="training-glow glow-right"></div>
 
       {/* Header Section */}
       <motion.div 
@@ -70,8 +70,17 @@ const Training = () => {
         initial={{ opacity: 0, y: -30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
       >
-        <h2 className="training-title">Technical Training</h2>
+        {/* Animated Badge */}
+        <div className="training-badge-wrapper">
+          <span className="pulse-dot"></span>
+          <span className="training-badge-text">Certifications</span>
+        </div>
+
+        <h2 className="training-title">
+          Technical <span className="text-gradient">Training</span>
+        </h2>
         <p className="training-desc">
           I have participated in several training programs and earned certificates that have greatly enriched my skill set and knowledge base. These experiences have provided me with hands-on experience in various aspects of the Digital World.
         </p>
@@ -83,10 +92,10 @@ const Training = () => {
           <Tilt key={cert.id} tiltMaxAngleX={5} tiltMaxAngleY={5} scale={1.02} transitionSpeed={2500}>
             <motion.div 
               className="cert-card"
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-50px" }}
             >
               <div className="cert-icon">
                 {cert.icon}
