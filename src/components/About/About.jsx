@@ -84,7 +84,7 @@ const About = () => {
 
           {/* Mini Tech Stack / Focus Areas */}
           <div className="focus-areas">
-            {['Problem Solving', 'Intelligent Systems', 'Modern Web', 'Automation'].map((skill, index) => (
+            {['Problem Solving', 'Modern Web', 'Automation'].map((skill, index) => (
               <span key={index} className="focus-chip">{skill}</span>
             ))}
           </div>
