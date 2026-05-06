@@ -112,7 +112,13 @@ const Home = () => {
             <span className="role-slash">/</span>
             <span className="role-text">
               <Typewriter
-                words={['React Developer', 'Vibe Coder', 'Prompt Engineer', 'UI/UX Designer']}
+              words={[
+  'React Developer', 
+  'Prompt Engineer', 
+  'UI/UX Designer', 
+  'Frontend Engineer', 
+  'Problem Solver'
+]}
                 loop={0}
                 cursor
                 cursorStyle='▌'
