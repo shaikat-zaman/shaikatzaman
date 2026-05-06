@@ -381,7 +381,7 @@ html, body { width: 100%; overflow-x: hidden; }
     #ff9a5c,
     var(--accent-fire)
   );
-  animation: spinRing 6s linear infinite;
+  
 }
 @keyframes spinRing {
   from { transform: rotate(0deg); }
