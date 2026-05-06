@@ -10,79 +10,82 @@ import QuickNav from '../QuickNav/QuickNav';
 const Home = () => {
   return (
     <section className="home-container" id="home">
-      {/* Background Elements */}
-      <div className="bg-grid"></div>
-      <div className="glow-orb"></div>
+      {/* Subtle Minimalist Spotlight Instead of Grid */}
+      <div className="spotlight"></div>
 
       <div className="home-content">
         
         {/* Left Side: Text Section */}
         <div className="text-box">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="welcome-badge"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="status-badge"
           >
-           Explore my digital Realm
+            <span className="pulse-dot"></span> Available for new projects
           </motion.div>
 
           <motion.h1
             className="hero-title"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Shaikat Zaman Shipon
+            Shaikat Zaman<br/> <span className="text-metallic">Shipon</span>
           </motion.h1>
 
           <motion.div 
             className="description-wrapper"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <span>I am a </span>
-            <span className="typewriter-span">
+            <p className="subtitle">Crafting digital experiences through</p>
+            <div className="typewriter-box">
               <Typewriter
-                words={['React Developer', 'Vibe Coder', 'Prompt Engineer','UI/UX Designer']}
+                words={['Frontend Development', 'Interactive UI/UX', 'React & Motion', 'Minimalist Design']}
                 loop={0}
                 cursor
-                cursorStyle='_'
-                typeSpeed={80}
-                deleteSpeed={50}
-                delaySpeed={1500}
+                cursorStyle='|'
+                typeSpeed={60}
+                deleteSpeed={40}
+                delaySpeed={2000}
               />
-            </span>
+            </div>
           </motion.div>
 
-          {/* 👇 Explore Button ডিলিট করে এখানে Spinner বসানো হলো 👇 */}
-          <div className="spinner-wrapper-home">
-             <QuickNav />
-          </div>
-
+          <motion.div 
+            className="action-area"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+          >
+            <QuickNav />
+          </motion.div>
         </div>
 
-        {/* Right Side: 3D Card */}
+        {/* Right Side: Sleek Matte 3D Card */}
         <div className="image-box">
-          <Tilt tiltMaxAngleX={15} tiltMaxAngleY={15} perspective={1000} scale={1.05}>
+          <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8} perspective={1000} scale={1.02} transitionSpeed={2000}>
             <motion.div 
-              className="card-3d"
-              initial={{ opacity: 0, rotateY: 90 }}
-              animate={{ opacity: 1, rotateY: 0 }}
-              transition={{ duration: 1 }}
+              className="profile-card"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <div className="card-content">
-                <div className="img-frame">
+              <div className="card-inner">
+                <div className="image-wrapper">
                   <img 
                     src={MyPic} 
                     alt="Profile" 
-                    className="card-img" 
+                    className="profile-img" 
                   />
                 </div>
-                <h3 style={{color: 'white', fontSize: '1.5rem', marginTop: '20px'}}>Creative Technologist
-</h3>
-                <p style={{color: '#94a3b8'}}>Building user centered experiences</p>
+                <div className="card-info">
+                  <h3>Creative Technologist</h3>
+                  <p>Ashulia, Dhaka</p>
+                </div>
               </div>
             </motion.div>
           </Tilt>
