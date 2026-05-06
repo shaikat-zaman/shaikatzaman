@@ -1,159 +1,293 @@
+/* ============================================
+   ABOUT SECTION - PREMIUM THEME
+============================================ */
+
 .about-container {
   min-height: 100vh;
-  padding: 100px 10%;
-  background: #0f172a; /* হোম পেজের সাথে মিল রেখে ডার্ক ব্যাকগ্রাউন্ড */
+  padding: 100px 6%;
+  background: var(--bg-deep, #080810); /* Fallback if var missing */
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  font-family: var(--font-body, 'Syne', sans-serif);
 }
 
-/* পেছনের হালকা গ্লো ইফেক্ট */
-.about-bg-glow {
+/* Background Ambient Glows */
+.about-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
-  top: -10%;
-  right: -10%;
-  filter: blur(100px);
+  border-radius: 50%;
+  filter: blur(120px);
   z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+.glow-left {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,109,58,0.1) 0%, transparent 70%);
+  bottom: -10%;
+  left: -10%;
+}
+.glow-right {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(255,209,102,0.08) 0%, transparent 70%);
+  top: 10%;
+  right: -5%;
 }
 
 .about-content-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 60px;
+  gap: 80px;
   max-width: 1200px;
   width: 100%;
-  z-index: 10;
+  z-index: 2;
+  position: relative;
 }
 
-/* Left Side: Text Styling */
+/* ============================================
+   LEFT SIDE: TEXT CONTENT
+============================================ */
 .about-text-section {
-  flex: 1.2;
-  color: #cbd5e1;
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
 }
 
-.about-badge {
-  display: inline-block;
-  padding: 8px 20px;
-  background: rgba(45, 212, 191, 0.1);
-  border: 1px solid var(--primary-color);
-  border-radius: 50px;
-  color: var(--primary-color);
-  font-size: 0.9rem;
-  font-weight: 600;
+/* Badge (Matches Home Page style) */
+.about-badge-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,109,58,0.35);
+  background: rgba(255,109,58,0.06);
+  margin-bottom: 24px;
+  width: fit-content;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6d3a;
+  box-shadow: 0 0 8px #ff6d3a;
+  animation: pulseOpacity 2s infinite;
+}
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.about-badge-text {
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.75rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 20px;
+  color: #ff6d3a;
 }
 
+/* Title */
 .about-title {
-  font-size: 3.5rem;
-  font-weight: 800;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: #f0ede8;
+  line-height: 1.1;
   margin-bottom: 30px;
-  background: linear-gradient(to right, #fff, #a855f7);
+  letter-spacing: 1px;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #ff6d3a, #ffd166);
   -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
+/* Description Text */
 .about-description p {
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
   line-height: 1.8;
+  color: #7a7a8a;
   margin-bottom: 20px;
-  text-align: justify;
 }
-
-/* টেক্সট হাইলাইট করার জন্য */
 .highlight-text {
-  color: var(--primary-color); /* Cyan glow */
-  font-weight: 600;
-  text-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
-}
-
-.highlight-secondary {
-  color: var(--secondary-color); /* Purple glow */
+  color: #f0ede8;
   font-weight: 600;
 }
-/* About.css */
+.highlight-gold {
+  color: #ffd166;
+  font-weight: 600;
+}
 
-/* ... উপরের কোডগুলো আগের মতোই থাকবে ... */
+/* Custom YouTube Link */
+.youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff6d3a;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255,109,58,0.5);
+  transition: all 0.3s ease;
+  padding-bottom: 2px;
+}
+.youtube-link:hover {
+  color: #ffd166;
+  border-bottom-color: #ffd166;
+}
 
-/* Right Side: Image Slider Section */
+/* Focus Areas / Chips */
+.focus-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+.focus-chip {
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.75rem;
+  color: #7a7a8a;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.3s ease;
+}
+.focus-chip:hover {
+  background: rgba(255,209,102,0.08);
+  border-color: rgba(255,209,102,0.3);
+  color: #ffd166;
+}
+
+/* ============================================
+   RIGHT SIDE: IMAGE SLIDER CARD
+============================================ */
 .about-image-section {
-  flex: 0.8;
+  flex: 0.9;
   display: flex;
   justify-content: center;
   align-items: center;
-  /* ছবি পাল্টালে যাতে লেআউট না লাফালাফি করে, তাই মিনিমাম হাইট রাখা ভালো (অপশনাল) */
-  min-height: 500px; 
+  perspective: 1000px;
 }
 
-/* ইমেজের বাইরের 3D গ্লাস ফ্রেম - ফিক্সড সাইজ সরানো হয়েছে */
-.image-frame {
-  width: auto;       /* অটো সাইজ */
-  height: auto;      /* অটো হাইট */
-  max-width: 100%;   /* রেসপন্সিভ */
-  display: inline-flex; /* ছবির সাইজ অনুযায়ী ফ্রেম ফিট হবে */
-  background: rgba(255, 255, 255, 0.05);
+/* Mac-style Window Card */
+.about-image-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.02);
   backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 30px;
-  padding: 15px;     /* বর্ডার থেকে ছবির দূরত্ব */
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-  position: relative;
-  transition: all 0.3s ease; /* স্মুথ রিসাইজ */
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: 
+    0 20px 50px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.1);
 }
 
-/* স্লাইডার কন্টেইনার - ফিক্সড সাইজ সরানো হয়েছে */
-.slider-container {
-  width: auto;
-  height: auto;
-  border-radius: 20px;
+/* Top Bar */
+.card-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 16px;
+}
+.bar-dot { width: 12px; height: 12px; border-radius: 50%; }
+.bar-dot.red { background: #ff5f57; }
+.bar-dot.yellow { background: #febc2e; }
+.bar-dot.green { background: #28c840; }
+.bar-label {
+  margin-left: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: #4a4a5a;
+}
+
+/* Slider Image Wrapper */
+.slider-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* Ensures the frame doesn't jump */
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
-  display: flex;     /* ছবিকে ঠিকঠাক বসানোর জন্য */
-  background: transparent; /* কালো ব্যাকগ্রাউন্ড বাদ দেওয়া হলো */
+  background: #111118;
 }
 
-/* ইমেজ স্টাইল - Absolute পজিশন বাদ দেওয়া হয়েছে */
-.slider-image {
-  position: relative; /* যাতে প্যারেন্ট ডিভ ইমেজের সাইজ বুঝতে পারে */
-  width: auto;        /* ইমেজের রিয়েল উইডথ */
-  height: auto;       /* ইমেজের রিয়েল হাইট */
-  max-width: 400px;   /* ইমেজের সর্বোচ্চ চওড়া (চাইলে বাড়াতে/কমাতে পারো) */
-  max-height: 500px;  /* ইমেজের সর্বোচ্চ উচ্চতা */
-  object-fit: contain;
-  border-radius: 20px;
-  display: block;     /* এক্সট্রা স্পেস রিমুভ করার জন্য */
+.slider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-/* Responsive Design Update */
-@media (max-width: 968px) {
+/* Subtle inner shadow over image */
+.slider-overlay {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+/* Custom Dots Indicator */
+.slider-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-bottom: 8px;
+}
+.indicator-dot {
+  width: 25px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.indicator-dot.active {
+  background: #ff6d3a;
+  width: 35px;
+  box-shadow: 0 0 8px rgba(255,109,58,0.5);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+@media (max-width: 1024px) {
   .about-content-wrapper {
     flex-direction: column;
     text-align: center;
-  }
-
-  .about-description p {
-    text-align: center;
+    gap: 50px;
   }
   
+  .about-badge-wrapper {
+    margin: 0 auto 24px;
+  }
+  
+  .focus-areas {
+    justify-content: center;
+  }
+  
+  .about-image-section {
+    width: 100%;
+  }
+  
+  .about-image-card {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    padding: 80px 20px;
+  }
   .about-title {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
-
-  /* মোবাইলে ইমেজের সাইজ কন্ট্রোল */
-  .slider-image {
-    max-width: 300px; /* মোবাইলে একটু ছোট হবে */
-    max-height: 400px;
-  }
-  
-  .image-frame {
-    margin-top: 40px;
+  .slider-wrapper {
+    aspect-ratio: 1 / 1; /* Make it square on mobile to save space */
   }
 }
