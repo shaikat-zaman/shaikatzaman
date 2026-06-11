@@ -116,13 +116,15 @@
             overflow: hidden;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
             position: relative;
+            aspect-ratio: 16/9;
         }
 
-        video {
+        video, #embed-player {
             width: 100%;
+            height: 100%;
             display: block;
-            aspect-ratio: 16/9;
             background: #000;
+            border: none;
         }
 
         .video-info {
@@ -154,7 +156,7 @@
             border-radius: 4px;
         }
 
-        /* --- Content Views (For switching pages) --- */
+        /* --- Content Views --- */
         .view-section {
             display: none;
             animation: fadeIn 0.4s ease;
@@ -179,7 +181,7 @@
             padding-left: 10px;
         }
 
-        /* --- Channel & Movie Grid --- */
+        /* --- Grid --- */
         .channel-list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -225,7 +227,6 @@
             font-size: 13px;
         }
 
-        /* Live & Movie Indicators */
         .badge {
             position: absolute;
             top: 15px;
@@ -402,7 +403,7 @@
         <label>Movie Name:</label>
         <input type="text" id="input-movie-name" placeholder="e.g., The Avengers (2012)">
         
-        <label>Movie Stream Link (m3u8 / mp4 / mkv):</label>
+        <label>Movie Stream Link (m3u8 / mp4 / embed link):</label>
         <input type="text" id="input-movie-url" placeholder="Paste movie link here...">
 
         <button class="modal-btn" style="background: #0071eb;" onclick="addNewMovie()">Add Movie & Save</button>
@@ -415,11 +416,12 @@
 
 <div class="container">
 
-    <div class="player-wrapper">
+    <div class="player-wrapper" id="main-player-wrapper">
         <video id="video" controls autoplay playsinline oncontextmenu="return false;"></video>
+        <iframe id="embed-player" allow="autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
     </div>
 
-    <div class="video-info">
+    <div class="video-info" id="main-video-info">
         <h1 class="channel-title" id="current-title">Initializing Stream...</h1>
         <p class="channel-desc" id="current-desc">Establishing connection to secure servers</p>
         <div class="status" id="status">Connecting...</div>
@@ -492,18 +494,38 @@ setInterval(function() {
 }, 500);
 
 // ==========================================
-// 1. Page Switch Logic (Menu Tabs)
+// 1. Page Switch Logic (Updated with Player Hide/Show)
 // ==========================================
 function switchPage(pageType) {
-    // Reset all tabs & pages
+    // Tab and Page View Toggling
     document.getElementById('tab-live').classList.remove('active');
     document.getElementById('tab-movies').classList.remove('active');
     document.getElementById('page-live').classList.remove('active');
     document.getElementById('page-movies').classList.remove('active');
 
-    // Activate the selected tab & page
     document.getElementById(`tab-${pageType}`).classList.add('active');
     document.getElementById(`page-${pageType}`).classList.add('active');
+
+    // Player Elements
+    const playerWrapper = document.getElementById('main-player-wrapper');
+    const videoInfo = document.getElementById('main-video-info');
+    const video = document.getElementById("video");
+    const embedPlayer = document.getElementById("embed-player");
+
+    if (pageType === 'movies') {
+        // Hide player when entering Watch Movies section
+        playerWrapper.style.display = 'none';
+        videoInfo.style.display = 'none';
+        
+        // Pause any currently playing video/audio to prevent background noise
+        if (video) video.pause();
+        if (embedPlayer) embedPlayer.src = "";
+    } else if (pageType === 'live') {
+        // Show player and automatically play the default or last live channel
+        playerWrapper.style.display = 'block';
+        videoInfo.style.display = 'block';
+        playChannel(currentChannelKey);
+    }
 }
 
 // ==========================================
@@ -542,7 +564,7 @@ async function fetchLinks() {
         renderMovies();
         playChannel(currentChannelKey);
     } catch (error) {
-        document.getElementById("status").innerText = "Connection Failed. Please try again.";
+        document.getElementById("status").innerText = "Connection Failed.";
     }
 }
 
@@ -556,7 +578,7 @@ function renderMovies() {
     container.innerHTML = "";
 
     if (moviesList.length === 0) {
-        container.innerHTML = "<p style='color:#737373; font-size: 14px;'>No movies available at the moment. Admin can add movies.</p>";
+        container.innerHTML = "<p style='color:#737373; font-size: 14px;'>No movies available at the moment.</p>";
         return;
     }
 
@@ -566,7 +588,7 @@ function renderMovies() {
                 <div class="badge movie-badge"><div class="pulse-dot movie-dot"></div> MOVIE</div>
                 <div class="card-info">
                     <h3>${movie.name}</h3>
-                    <small>Premium Movie Streaming</small>
+                    <small>Premium Movie</small>
                 </div>
             </div>
         `;
@@ -575,22 +597,30 @@ function renderMovies() {
 }
 
 // ==========================================
-// 5. Video Player Logic
+// 5. Video Player Engine (Auto Switches Video/Iframe)
 // ==========================================
 function playChannel(channelKey) {
+    currentChannelKey = channelKey;
     const channel = channels[channelKey];
     if(channel) playStream(channel.title, channel.desc, channel.url, true);
 }
 
 function playMovie(index) {
     const movie = moviesList[index];
-    if(movie) playStream(movie.name, "Premium Movie Streaming", movie.url, false);
+    if(movie) playStream(movie.name, "Premium Movie", movie.url, false);
 }
 
 function playStream(title, desc, url, isLive) {
+    const playerWrapper = document.getElementById('main-player-wrapper');
+    const videoInfo = document.getElementById('main-video-info');
     const video = document.getElementById("video");
+    const embedPlayer = document.getElementById("embed-player");
     const status = document.getElementById("status");
     
+    // Ensure the player becomes visible when a movie or channel is clicked
+    playerWrapper.style.display = 'block';
+    videoInfo.style.display = 'block';
+
     document.getElementById("current-title").innerText = title;
     document.getElementById("current-desc").innerText = desc;
     
@@ -605,45 +635,67 @@ function playStream(title, desc, url, isLive) {
 
     if (hls) hls.destroy();
 
+    // Heuristics to check if it's an Embed Link or Direct Video
+    const isEmbed = url.includes('embed') || url.includes('/embed/') || !url.includes('.m3u8') && !url.includes('.mp4') && !url.includes('.mkv');
     const isDirectVideo = url.includes('.mp4') || url.includes('.mkv') || url.includes('.webm');
 
-    if (isDirectVideo) {
-        video.src = url;
-        video.play().then(() => {
-            status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-            status.style.color = isLive ? "#E50914" : "#0071eb";
-            status.style.background = isLive ? "rgba(229, 9, 20, 0.1)" : "rgba(0, 113, 235, 0.1)";
-        }).catch(e => console.log("Autoplay prevented"));
-    } else {
-        if(Hls.isSupported()){
-            hls = new Hls();
-            hls.loadSource(url);
-            hls.attachMedia(video);
+    if (isEmbed) {
+        // --- Embed Player Routine ---
+        video.pause();
+        video.src = "";
+        video.style.display = "none"; // Hide standard video tag
 
-            hls.on(Hls.Events.MANIFEST_PARSED, function(){
+        embedPlayer.style.display = "block"; // Show iframe
+        embedPlayer.src = url; // Load embed URL
+
+        status.innerText = "PLAYING MOVIE";
+        status.style.color = "#0071eb";
+        status.style.background = "rgba(0, 113, 235, 0.1)";
+    } else {
+        // --- Native HTML5 / HLS Player Routine ---
+        embedPlayer.src = "";
+        embedPlayer.style.display = "none"; // Hide iframe
+        
+        video.style.display = "block"; // Show video tag
+
+        if (isDirectVideo) {
+            video.src = url;
+            video.play().then(() => {
                 status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
                 status.style.color = isLive ? "#E50914" : "#0071eb";
                 status.style.background = isLive ? "rgba(229, 9, 20, 0.1)" : "rgba(0, 113, 235, 0.1)";
-                video.play().catch(e => console.log("Autoplay prevented"));
-            });
+            }).catch(e => console.log("Autoplay prevented"));
+        } else {
+            if(Hls.isSupported()){
+                hls = new Hls();
+                hls.loadSource(url);
+                hls.attachMedia(video);
 
-            hls.on(Hls.Events.ERROR, function(event, data){
-                if (data.fatal) {
-                    status.innerText = "Stream Unavailable / Connection Error";
-                    status.style.color = "#E50914";
-                }
-            });
-        } else if(video.canPlayType('application/vnd.apple.mpegurl')){
-            video.src = url;
-            video.addEventListener('loadedmetadata', () => {
-                status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                status.style.color = isLive ? "#E50914" : "#0071eb";
-                video.play().catch(e => console.log("Autoplay prevented"));
-            });
+                hls.on(Hls.Events.MANIFEST_PARSED, function(){
+                    status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
+                    status.style.color = isLive ? "#E50914" : "#0071eb";
+                    status.style.background = isLive ? "rgba(229, 9, 20, 0.1)" : "rgba(0, 113, 235, 0.1)";
+                    video.play().catch(e => console.log("Autoplay prevented"));
+                });
+
+                hls.on(Hls.Events.ERROR, function(event, data){
+                    if (data.fatal) {
+                        status.innerText = "Stream Connection Error";
+                        status.style.color = "#E50914";
+                    }
+                });
+            } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+                video.src = url;
+                video.addEventListener('loadedmetadata', () => {
+                    status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
+                    status.style.color = isLive ? "#E50914" : "#0071eb";
+                    video.play().catch(e => console.log("Autoplay prevented"));
+                });
+            }
         }
     }
     
-    // Auto-scroll to player
+    // Automatically scroll user to the video player
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -703,7 +755,7 @@ async function saveLinksToCloud(closeModalAfter = true) {
         });
 
         if(response.ok) {
-            alert("System Updated: Data synchronized globally.");
+            alert("System Updated Successfully.");
             if(closeModalAfter) closeModal('dashboard-modal');
             channels.somoy.url = newLinks.somoy;
             channels.btv.url = newLinks.btv;
