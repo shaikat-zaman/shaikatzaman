@@ -383,18 +383,45 @@
 
 <script>
 // ==========================================
-// 0. Anti-Inspect Security Measures 
+// 0. Advanced Anti-Inspect & Redirect Security
 // ==========================================
-document.addEventListener('contextmenu', event => event.preventDefault());
 
+// ১. Right-click ব্লক করা
+document.addEventListener('contextmenu', event => {
+    event.preventDefault();
+    // চাইলে রাইট ক্লিক করলেও রিডাইরেক্ট করাতে পারেন (নিচের লাইনটির কমেন্ট তুলে দিলে কাজ করবে)
+    // window.location.href = "https://shaikatzaman.com.bd";
+});
+
+// ২. কীবোর্ড শর্টকাট ব্লক করা এবং চাপলে রিডাইরেক্ট করা
 document.onkeydown = function(e) {
-    if (e.keyCode === 123) { return false; } // F12
-    if (e.ctrlKey && e.shiftKey && e.keyCode === 73) { return false; } // Ctrl+Shift+I
-    if (e.ctrlKey && e.shiftKey && e.keyCode === 74) { return false; } // Ctrl+Shift+J
-    if (e.ctrlKey && e.shiftKey && e.keyCode === 67) { return false; } // Ctrl+Shift+C
-    if (e.ctrlKey && e.keyCode === 85) { return false; } // Ctrl+U
+    if (
+        e.keyCode === 123 || // F12
+        (e.ctrlKey && e.shiftKey && e.keyCode === 73) || // Ctrl+Shift+I
+        (e.ctrlKey && e.shiftKey && e.keyCode === 74) || // Ctrl+Shift+J
+        (e.ctrlKey && e.shiftKey && e.keyCode === 67) || // Ctrl+Shift+C
+        (e.ctrlKey && e.keyCode === 85) // Ctrl+U
+    ) { 
+        // কেউ শর্টকাট চাপলেই রিডাইরেক্ট হয়ে যাবে
+        window.location.href = "https://shaikatzaman.com.bd"; 
+        return false; 
+    }
 };
 
+// ৩. DevTools (Inspect) ওপেন করলে অটোমেটিক রিডাইরেক্ট করা
+setInterval(function() {
+    var start = performance.now();
+    
+    // এই debugger কোডটি ব্রাউজারকে সাময়িকভাবে থামিয়ে দেয় যদি Inspect ওপেন থাকে
+    debugger; 
+    
+    var end = performance.now();
+    
+    // যদি Inspect ওপেন থাকে, তবে ব্রাউজার পজ হওয়ার কারণে সময় ১০০ মিলি-সেকেন্ডের বেশি লাগবে
+    if (end - start > 100) { 
+        window.location.href = "https://shaikatzaman.com.bd";
+    }
+}, 500); // প্রতি আধা সেকেন্ড পরপর চেক করবে
 // ==========================================
 // 1. JSONBin Credentials (Obfuscated)
 // ==========================================
