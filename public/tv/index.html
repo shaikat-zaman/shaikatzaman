@@ -23,6 +23,8 @@ body {
     background: linear-gradient(135deg, #2c103a 0%, #682c5f 50%, #ff7eb3 100%);
     color: white;
     position: relative;
+    /* User select none to prevent text copying */
+    user-select: none; 
 }
 
 /* --- Admin Button --- */
@@ -321,7 +323,7 @@ footer {
 <div class="container">
 
     <div class="player-box">
-        <video id="video" controls autoplay playsinline></video>
+        <video id="video" controls autoplay playsinline oncontextmenu="return false;"></video>
 
         <div class="info">
             <div class="channel-title" id="current-title">
@@ -372,10 +374,29 @@ footer {
 
 <script>
 // ==========================================
-// 1. JSONBin Credentials (Your unique keys)
+// 0. Anti-Inspect Security Measures 🛡️
 // ==========================================
-const JSONBIN_API_KEY = "$2a$10$0R.bnQXe9racn5CTuJCG2OlBizCXPlqWfg21E503D3g.wyRYcL3P6"; 
-const JSONBIN_BIN_ID = "6a29a1c8f5f4af5e29d9b15a";
+// Disable Right Click
+document.addEventListener('contextmenu', event => event.preventDefault());
+
+// Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+document.onkeydown = function(e) {
+    if (e.keyCode === 123) { return false; } // F12
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 73) { return false; } // Ctrl+Shift+I
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 74) { return false; } // Ctrl+Shift+J
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 67) { return false; } // Ctrl+Shift+C
+    if (e.ctrlKey && e.keyCode === 85) { return false; } // Ctrl+U
+};
+
+// ==========================================
+// 1. JSONBin Credentials (Obfuscated) 🔒
+// ==========================================
+// Encodings to hide the plain text keys from casual inspectors
+const encodedKey = "JDJhJDEwJDBSLmJuUVhlOXJhY241Q1R1SkNHMk9sQml6Q1hQbHFXZmcyMUU1MDNEM2cud3lSWWNMM1A2"; 
+const encodedBin = "NmEyOWExYzhmNWY0YWY1ZTI5ZDliMTVh";
+
+const JSONBIN_API_KEY = atob(encodedKey); 
+const JSONBIN_BIN_ID = atob(encodedBin);
 
 // ==========================================
 // 2. Channel Database for Shaikat Zaman
