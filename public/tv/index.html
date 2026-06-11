@@ -19,7 +19,7 @@
 
         body {
             min-height: 100vh;
-            background-color: #141414; /* Netflix Dark Background */
+            background-color: #141414; /* Dark Background */
             color: #ffffff;
             user-select: none; 
             -webkit-font-smoothing: antialiased;
@@ -28,10 +28,9 @@
         /* --- Navigation Bar --- */
         nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
             padding: 20px 4%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
             position: absolute;
             top: 0;
             width: 100%;
@@ -46,58 +45,92 @@
         }
 
         .logo span {
-            color: #E50914;
+            color: #8B0000; /* Deep Red Accent */
         }
 
         /* Top Menu (Live TV & Movies) */
         .nav-menu {
+            margin-left: auto; /* Pushes menu to the right */
+            margin-right: 30px; /* Space between menu and admin icon */
             display: flex;
-            gap: 30px;
+            gap: 20px;
         }
 
         .nav-menu a {
-            color: #a3a3a3;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: color 0.3s;
-            position: relative;
+            padding: 10px 24px;
+            border-radius: 30px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .nav-menu a:hover {
+        /* Live TV Button Style */
+        .live-tab {
+            background: rgba(139, 0, 0, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .live-tab:hover, .live-tab.active {
+            background: #8B0000; /* Deep Red */
             color: #ffffff;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.5);
+            border-color: #8B0000;
         }
 
-        .nav-menu a.active {
+        /* Movies Button Style */
+        .movies-tab {
+            background: rgba(0, 0, 128, 0.1);
+            color: #6b9fff;
+            border: 1px solid rgba(0, 0, 128, 0.3);
+        }
+
+        .movies-tab:hover, .movies-tab.active {
+            background: #000080; /* Navy Blue */
             color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 128, 0.5);
+            border-color: #000080;
         }
 
-        .nav-menu a.active::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: #E50914;
+        .nav-menu a .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
         }
 
+        .live-tab .dot { background-color: #ff6b6b; }
+        .live-tab.active .dot, .live-tab:hover .dot { background-color: #fff; animation: pulse-white 1.5s infinite; }
+        
+        .movies-tab .dot { background-color: #6b9fff; }
+        .movies-tab.active .dot, .movies-tab:hover .dot { background-color: #fff; }
+
+        @keyframes pulse-white {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* Secret Admin Icon */
         .admin-btn {
-            background-color: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #ffffff;
-            padding: 8px 18px;
-            border-radius: 4px;
+            background: transparent;
+            border: none;
+            color: #444; /* Dark so it blends in */
             cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            padding: 5px;
         }
 
         .admin-btn:hover {
-            border-color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.1);
+            color: #a3a3a3; /* Lightens up slightly on hover */
         }
 
         /* --- Main Container --- */
@@ -105,7 +138,7 @@
             width: 100%;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 90px 4% 40px; 
+            padding: 100px 4% 40px; 
         }
 
         /* --- Video Player Section --- */
@@ -148,7 +181,6 @@
         .status {
             display: inline-block;
             margin-top: 15px;
-            color: #E50914;
             font-size: 14px;
             font-weight: 600;
             background: rgba(229, 9, 20, 0.1);
@@ -177,7 +209,7 @@
             font-weight: 600;
             margin-bottom: 20px;
             color: #e5e5e5;
-            border-left: 4px solid #E50914;
+            border-left: 4px solid #8B0000;
             padding-left: 10px;
         }
 
@@ -239,8 +271,8 @@
             letter-spacing: 1px;
         }
         
-        .live-badge { color: #E50914; }
-        .movie-badge { color: #0071eb; }
+        .live-badge { color: #8B0000; }
+        .movie-badge { color: #000080; }
 
         .pulse-dot {
             width: 8px;
@@ -248,17 +280,17 @@
             border-radius: 50%;
         }
         .live-dot {
-            background-color: #E50914;
+            background-color: #8B0000;
             animation: pulse-red 1.5s infinite;
         }
         .movie-dot {
-            background-color: #0071eb;
+            background-color: #000080;
         }
 
         @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(229, 9, 20, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(139, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 0, 0, 0); }
         }
 
         footer {
@@ -325,12 +357,12 @@
         }
 
         .modal-content input:focus {
-            border-color: #E50914;
+            border-color: #8B0000;
             background: #333;
         }
 
         .modal-btn {
-            background: #E50914;
+            background: #8B0000;
             color: white;
             border: none;
             padding: 12px 20px;
@@ -343,7 +375,7 @@
             margin-bottom: 10px;
         }
 
-        .modal-btn:hover { background: #f40612; }
+        .modal-btn:hover { background: #b30000; }
         .close-btn { background: #333; margin-bottom: 0; }
         .close-btn:hover { background: #404040; }
         hr { border: 0; height: 1px; background: #333; margin: 25px 0; }
@@ -352,10 +384,10 @@
         @media(max-width: 768px){
             .channel-title { font-size: 24px; }
             .container { padding-top: 80px; }
-            .logo { font-size: 20px; }
+            .logo { font-size: 18px; }
             .modal-content { padding: 25px 20px; }
-            .nav-menu { gap: 15px; }
-            .nav-menu a { font-size: 14px; }
+            .nav-menu { gap: 10px; margin-right: 15px; }
+            .nav-menu a { font-size: 13px; padding: 8px 16px; }
         }
     </style>
 </head>
@@ -365,11 +397,20 @@
     <div class="logo">Shaikat <span>Zaman's</span> TV</div>
     
     <div class="nav-menu">
-        <a id="tab-live" class="active" onclick="switchPage('live')">Live TV</a>
-        <a id="tab-movies" onclick="switchPage('movies')">Watch Movies</a>
+        <a id="tab-live" class="active live-tab" onclick="switchPage('live')">
+            <span class="dot"></span> Live TV
+        </a>
+        <a id="tab-movies" class="movies-tab" onclick="switchPage('movies')">
+            <span class="dot"></span> Watch Movies
+        </a>
     </div>
 
-    <button class="admin-btn" onclick="openLoginModal()">Admin Access</button>
+    <button class="admin-btn" onclick="openLoginModal()" title="Admin Login">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+    </button>
 </nav>
 
 <div class="modal-overlay" id="login-modal">
@@ -399,14 +440,14 @@
 
         <hr>
 
-        <h3 style="color: #0071eb;">Add New Movie</h3>
+        <h3 style="color: #6b9fff;">Add New Movie</h3>
         <label>Movie Name:</label>
         <input type="text" id="input-movie-name" placeholder="e.g., The Avengers (2012)">
         
         <label>Movie Stream Link (m3u8 / mp4 / embed link):</label>
         <input type="text" id="input-movie-url" placeholder="Paste movie link here...">
 
-        <button class="modal-btn" style="background: #0071eb;" onclick="addNewMovie()">Add Movie & Save</button>
+        <button class="modal-btn" style="background: #000080;" onclick="addNewMovie()">Add Movie & Save</button>
 
         <hr>
 
@@ -424,7 +465,7 @@
     <div class="video-info" id="main-video-info">
         <h1 class="channel-title" id="current-title">Initializing Stream...</h1>
         <p class="channel-desc" id="current-desc">Establishing connection to secure servers</p>
-        <div class="status" id="status">Connecting...</div>
+        <div class="status" id="status" style="color: #8B0000;">Connecting...</div>
     </div>
 
     <div id="page-live" class="view-section active">
@@ -459,7 +500,7 @@
     </div>
 
     <div id="page-movies" class="view-section">
-        <h2 class="section-title" style="border-left-color: #0071eb;">🎬 Premium Movies</h2>
+        <h2 class="section-title" style="border-left-color: #000080;">🎬 Premium Movies</h2>
         <div class="channel-list" id="movies-container">
             <p style="color:#737373; font-size: 14px;">Loading movies...</p>
         </div>
@@ -494,10 +535,9 @@ setInterval(function() {
 }, 500);
 
 // ==========================================
-// 1. Page Switch Logic (Updated with Player Hide/Show)
+// 1. Page Switch Logic
 // ==========================================
 function switchPage(pageType) {
-    // Tab and Page View Toggling
     document.getElementById('tab-live').classList.remove('active');
     document.getElementById('tab-movies').classList.remove('active');
     document.getElementById('page-live').classList.remove('active');
@@ -506,22 +546,17 @@ function switchPage(pageType) {
     document.getElementById(`tab-${pageType}`).classList.add('active');
     document.getElementById(`page-${pageType}`).classList.add('active');
 
-    // Player Elements
     const playerWrapper = document.getElementById('main-player-wrapper');
     const videoInfo = document.getElementById('main-video-info');
     const video = document.getElementById("video");
     const embedPlayer = document.getElementById("embed-player");
 
     if (pageType === 'movies') {
-        // Hide player when entering Watch Movies section
         playerWrapper.style.display = 'none';
         videoInfo.style.display = 'none';
-        
-        // Pause any currently playing video/audio to prevent background noise
         if (video) video.pause();
         if (embedPlayer) embedPlayer.src = "";
     } else if (pageType === 'live') {
-        // Show player and automatically play the default or last live channel
         playerWrapper.style.display = 'block';
         videoInfo.style.display = 'block';
         playChannel(currentChannelKey);
@@ -597,7 +632,7 @@ function renderMovies() {
 }
 
 // ==========================================
-// 5. Video Player Engine (Auto Switches Video/Iframe)
+// 5. Video Player Engine
 // ==========================================
 function playChannel(channelKey) {
     currentChannelKey = channelKey;
@@ -617,7 +652,6 @@ function playStream(title, desc, url, isLive) {
     const embedPlayer = document.getElementById("embed-player");
     const status = document.getElementById("status");
     
-    // Ensure the player becomes visible when a movie or channel is clicked
     playerWrapper.style.display = 'block';
     videoInfo.style.display = 'block';
 
@@ -635,35 +669,32 @@ function playStream(title, desc, url, isLive) {
 
     if (hls) hls.destroy();
 
-    // Heuristics to check if it's an Embed Link or Direct Video
     const isEmbed = url.includes('embed') || url.includes('/embed/') || !url.includes('.m3u8') && !url.includes('.mp4') && !url.includes('.mkv');
     const isDirectVideo = url.includes('.mp4') || url.includes('.mkv') || url.includes('.webm');
 
     if (isEmbed) {
-        // --- Embed Player Routine ---
         video.pause();
         video.src = "";
-        video.style.display = "none"; // Hide standard video tag
+        video.style.display = "none"; 
 
-        embedPlayer.style.display = "block"; // Show iframe
-        embedPlayer.src = url; // Load embed URL
+        embedPlayer.style.display = "block"; 
+        embedPlayer.src = url; 
 
         status.innerText = "PLAYING MOVIE";
-        status.style.color = "#0071eb";
-        status.style.background = "rgba(0, 113, 235, 0.1)";
+        status.style.color = "#000080";
+        status.style.background = "rgba(0, 0, 128, 0.1)";
     } else {
-        // --- Native HTML5 / HLS Player Routine ---
         embedPlayer.src = "";
-        embedPlayer.style.display = "none"; // Hide iframe
+        embedPlayer.style.display = "none"; 
         
-        video.style.display = "block"; // Show video tag
+        video.style.display = "block"; 
 
         if (isDirectVideo) {
             video.src = url;
             video.play().then(() => {
                 status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                status.style.color = isLive ? "#E50914" : "#0071eb";
-                status.style.background = isLive ? "rgba(229, 9, 20, 0.1)" : "rgba(0, 113, 235, 0.1)";
+                status.style.color = isLive ? "#8B0000" : "#000080";
+                status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
             }).catch(e => console.log("Autoplay prevented"));
         } else {
             if(Hls.isSupported()){
@@ -673,29 +704,28 @@ function playStream(title, desc, url, isLive) {
 
                 hls.on(Hls.Events.MANIFEST_PARSED, function(){
                     status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                    status.style.color = isLive ? "#E50914" : "#0071eb";
-                    status.style.background = isLive ? "rgba(229, 9, 20, 0.1)" : "rgba(0, 113, 235, 0.1)";
+                    status.style.color = isLive ? "#8B0000" : "#000080";
+                    status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
                     video.play().catch(e => console.log("Autoplay prevented"));
                 });
 
                 hls.on(Hls.Events.ERROR, function(event, data){
                     if (data.fatal) {
                         status.innerText = "Stream Connection Error";
-                        status.style.color = "#E50914";
+                        status.style.color = "#8B0000";
                     }
                 });
             } else if(video.canPlayType('application/vnd.apple.mpegurl')){
                 video.src = url;
                 video.addEventListener('loadedmetadata', () => {
                     status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                    status.style.color = isLive ? "#E50914" : "#0071eb";
+                    status.style.color = isLive ? "#8B0000" : "#000080";
                     video.play().catch(e => console.log("Autoplay prevented"));
                 });
             }
         }
     }
     
-    // Automatically scroll user to the video player
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
