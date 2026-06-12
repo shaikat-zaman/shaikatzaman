@@ -249,7 +249,6 @@
             font-weight: 600;
             margin-bottom: 6px;
             color: #ffffff;
-            /* Adjusted for multi-line support instead of hidden cutoff */
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -322,7 +321,7 @@
             border-radius: 12px;
             padding: 35px;
             width: 90%;
-            max-width: 500px;
+            max-width: 600px;
             max-height: 85vh;
             overflow-y: auto;
             box-shadow: 0 25px 50px rgba(0,0,0,0.5);
@@ -381,7 +380,65 @@
         .modal-btn:hover { background: #b30000; }
         .close-btn { background: #333; margin-bottom: 0; }
         .close-btn:hover { background: #404040; }
+        
+        .save-all-btn {
+            background: #2E8B57; /* Sea Green for universal save */
+            margin-top: 20px;
+            font-size: 16px;
+            padding: 15px 20px;
+        }
+        .save-all-btn:hover { background: #3cb371; }
+
         hr { border: 0; height: 1px; background: #333; margin: 25px 0; }
+
+        /* Admin List Items (For Edit/Delete) */
+        .admin-list-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        .admin-list-item input {
+            margin-bottom: 0;
+            flex: 1;
+        }
+        .admin-list-item input.name-input {
+            flex: 0.4;
+        }
+        .delete-btn {
+            background: #333;
+            color: #ff4444;
+            border: 1px solid #444;
+            border-radius: 4px;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .delete-btn:hover {
+            background: #ff4444;
+            color: white;
+            border-color: #ff4444;
+        }
+
+        .add-new-box {
+            background: #222;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed #555;
+            margin-top: 15px;
+        }
+        .add-new-box input {
+            margin-bottom: 10px;
+        }
+        .add-new-btn {
+            background: #444;
+            padding: 10px;
+            margin-bottom: 0;
+        }
+        .add-new-btn:hover { background: #555; }
 
         /* --- Responsive Tweaks for the 3-Column Layout --- */
         @media(max-width: 768px){
@@ -392,31 +449,16 @@
             .nav-menu { gap: 10px; margin-right: 15px; }
             .nav-menu a { font-size: 13px; padding: 8px 16px; }
             
-            /* Forced 3 Columns adjustments */
-            .channel-list {
-                gap: 10px; /* Tighter gap to fit 3 items */
-            }
-            .channel-card {
-                padding: 12px 8px; /* Less padding inside the box */
-                min-height: 90px;
-            }
-            .card-info h3 {
-                font-size: 11px; /* Smaller font so it doesn't break */
-            }
-            .card-info small {
-                font-size: 9px;
-            }
-            .badge {
-                font-size: 7px;
-                top: 6px;
-                right: 6px;
-                gap: 3px;
-                padding: 0;
-            }
-            .pulse-dot {
-                width: 6px;
-                height: 6px;
-            }
+            .channel-list { gap: 10px; }
+            .channel-card { padding: 12px 8px; min-height: 90px; }
+            .card-info h3 { font-size: 11px; }
+            .card-info small { font-size: 9px; }
+            .badge { font-size: 7px; top: 6px; right: 6px; gap: 3px; padding: 0; }
+            .pulse-dot { width: 6px; height: 6px; }
+
+            .admin-list-item { flex-direction: column; gap: 5px; }
+            .admin-list-item input.name-input { width: 100%; }
+            .delete-btn { width: 100%; height: 35px; }
         }
     </style>
 </head>
@@ -465,33 +507,38 @@
         <label>T-Sports HD Link (m3u8):</label>
         <input type="text" id="input-tsports" placeholder="Paste link here...">
 
-        <button class="modal-btn" onclick="saveLinksToCloud()">Save Main Channels</button>
+        <hr>
+
+        <h3 style="color: #8B0000;">Manage Custom Live TV</h3>
+        <p style="color: #a3a3a3; font-size: 12px; margin-bottom: 15px;">Edit existing channels or remove them.</p>
+        <div id="admin-custom-tv-list">
+            </div>
+
+        <div class="add-new-box">
+            <label style="color: white;">+ Add New Live TV</label>
+            <input type="text" id="input-new-tv-name" placeholder="Channel Name (e.g., ATN Bangla)">
+            <input type="text" id="input-new-tv-url" placeholder="Stream Link (m3u8 / embed)">
+            <button class="modal-btn add-new-btn" onclick="addNewCustomChannel()">Add to List</button>
+        </div>
 
         <hr>
 
-        <h3 style="color: #8B0000;">Add Custom Live TV</h3>
-        <label>Channel Name:</label>
-        <input type="text" id="input-new-tv-name" placeholder="e.g., ATN Bangla">
-        
-        <label>Stream Link (m3u8 / embed):</label>
-        <input type="text" id="input-new-tv-url" placeholder="Paste channel link here...">
+        <h3 style="color: #6b9fff;">Manage Movies</h3>
+        <p style="color: #a3a3a3; font-size: 12px; margin-bottom: 15px;">Edit existing movies or remove them.</p>
+        <div id="admin-movie-list">
+            </div>
 
-        <button class="modal-btn" style="background: #8B0000;" onclick="addNewCustomChannel()">Add TV & Save</button>
-
-        <hr>
-
-        <h3 style="color: #6b9fff;">Add New Movie</h3>
-        <label>Movie Name:</label>
-        <input type="text" id="input-movie-name" placeholder="e.g., The Avengers (2012)">
-        
-        <label>Movie Stream Link (m3u8 / mp4 / embed link):</label>
-        <input type="text" id="input-movie-url" placeholder="Paste movie link here...">
-
-        <button class="modal-btn" style="background: #000080;" onclick="addNewMovie()">Add Movie & Save</button>
+        <div class="add-new-box">
+            <label style="color: white;">+ Add New Movie</label>
+            <input type="text" id="input-movie-name" placeholder="Movie Name (e.g., The Avengers)">
+            <input type="text" id="input-movie-url" placeholder="Movie Stream Link (m3u8 / mp4 / embed)">
+            <button class="modal-btn add-new-btn" onclick="addNewMovie()">Add to List</button>
+        </div>
 
         <hr>
 
-        <button class="modal-btn close-btn" onclick="closeModal('dashboard-modal')">Close Window</button>
+        <button class="modal-btn save-all-btn" onclick="saveLinksToCloud()">Save All Updates to Cloud</button>
+        <button class="modal-btn close-btn" onclick="closeModal('dashboard-modal')">Close Without Saving</button>
     </div>
 </div>
 
@@ -593,7 +640,7 @@ let channels = {
     tsports: { title: "T-Sports HD", desc: "Live Sports Coverage • High Definition", url: "" }
 };
 let moviesList = []; 
-let customTvList = []; // Dynamic array for newly added Live TV channels
+let customTvList = []; 
 let hls; 
 let currentChannelKey = 'somoy';
 
@@ -613,7 +660,7 @@ async function fetchLinks() {
         channels.tsports.url = links.tsports || "";
         
         moviesList = links.movies || [];
-        customTvList = links.customChannels || []; // Fetch custom TVs
+        customTvList = links.customChannels || [];
 
         renderLiveChannels();
         renderMovies();
@@ -632,7 +679,6 @@ function renderLiveChannels() {
     const container = document.getElementById("tv-container");
     container.innerHTML = "";
 
-    // Default 3 main channels
     let htmlContent = `
         <div class="channel-card" onclick="playChannel('somoy')">
             <div class="badge live-badge"><div class="pulse-dot live-dot"></div> LIVE</div>
@@ -657,7 +703,6 @@ function renderLiveChannels() {
         </div>
     `;
 
-    // Append newly added Custom Channels
     customTvList.forEach((ch, index) => {
         htmlContent += `
             <div class="channel-card" onclick="playCustomTv(${index})">
@@ -815,13 +860,78 @@ function verifyPassword() {
         document.getElementById('input-somoy').value = channels.somoy.url;
         document.getElementById('input-btv').value = channels.btv.url;
         document.getElementById('input-tsports').value = channels.tsports.url;
+        
+        renderAdminLists(); // Populate existing data to edit/delete
+        
         document.getElementById('dashboard-modal').style.display = 'flex';
     } else {
         alert("Authentication Failed. Access Denied.");
     }
 }
 
-async function addNewCustomChannel() {
+// Updates local arrays with whatever is currently typed in the admin inputs
+function updateArraysFromInputs() {
+    customTvList = customTvList.map((ch, index) => {
+        let nameInput = document.getElementById(`edit-tv-name-${index}`);
+        let urlInput = document.getElementById(`edit-tv-url-${index}`);
+        return { 
+            name: nameInput ? nameInput.value.trim() : ch.name, 
+            url: urlInput ? urlInput.value.trim() : ch.url 
+        };
+    });
+
+    moviesList = moviesList.map((movie, index) => {
+        let nameInput = document.getElementById(`edit-movie-name-${index}`);
+        let urlInput = document.getElementById(`edit-movie-url-${index}`);
+        return { 
+            name: nameInput ? nameInput.value.trim() : movie.name, 
+            url: urlInput ? urlInput.value.trim() : movie.url 
+        };
+    });
+}
+
+function renderAdminLists() {
+    // Render Custom TVs
+    let tvHtml = '';
+    customTvList.forEach((ch, index) => {
+        tvHtml += `
+            <div class="admin-list-item">
+                <input type="text" class="name-input" id="edit-tv-name-${index}" value="${ch.name}" placeholder="Channel Name">
+                <input type="text" id="edit-tv-url-${index}" value="${ch.url}" placeholder="Stream URL">
+                <button class="delete-btn" onclick="deleteCustomTv(${index})" title="Delete Channel">✕</button>
+            </div>
+        `;
+    });
+    document.getElementById('admin-custom-tv-list').innerHTML = tvHtml || '<p style="color:#737373; font-size: 13px; margin-bottom: 10px;">No custom channels added yet.</p>';
+
+    // Render Movies
+    let movieHtml = '';
+    moviesList.forEach((movie, index) => {
+        movieHtml += `
+            <div class="admin-list-item">
+                <input type="text" class="name-input" id="edit-movie-name-${index}" value="${movie.name}" placeholder="Movie Name">
+                <input type="text" id="edit-movie-url-${index}" value="${movie.url}" placeholder="Stream URL">
+                <button class="delete-btn" onclick="deleteMovie(${index})" title="Delete Movie">✕</button>
+            </div>
+        `;
+    });
+    document.getElementById('admin-movie-list').innerHTML = movieHtml || '<p style="color:#737373; font-size: 13px; margin-bottom: 10px;">No movies added yet.</p>';
+}
+
+function deleteCustomTv(index) {
+    updateArraysFromInputs(); // Save other changes before deleting
+    customTvList.splice(index, 1);
+    renderAdminLists();
+}
+
+function deleteMovie(index) {
+    updateArraysFromInputs(); // Save other changes before deleting
+    moviesList.splice(index, 1);
+    renderAdminLists();
+}
+
+function addNewCustomChannel() {
+    updateArraysFromInputs(); // Save current edits before adding new
     const name = document.getElementById('input-new-tv-name').value.trim();
     const url = document.getElementById('input-new-tv-url').value.trim();
 
@@ -832,11 +942,11 @@ async function addNewCustomChannel() {
     customTvList.push({ name: name, url: url });
     document.getElementById('input-new-tv-name').value = '';
     document.getElementById('input-new-tv-url').value = '';
-    await saveLinksToCloud(false); 
-    renderLiveChannels();
+    renderAdminLists();
 }
 
-async function addNewMovie() {
+function addNewMovie() {
+    updateArraysFromInputs(); // Save current edits before adding new
     const movieName = document.getElementById('input-movie-name').value.trim();
     const movieUrl = document.getElementById('input-movie-url').value.trim();
 
@@ -847,11 +957,12 @@ async function addNewMovie() {
     moviesList.push({ name: movieName, url: movieUrl });
     document.getElementById('input-movie-name').value = '';
     document.getElementById('input-movie-url').value = '';
-    await saveLinksToCloud(false); 
-    renderMovies();
+    renderAdminLists();
 }
 
-async function saveLinksToCloud(closeModalAfter = true) {
+async function saveLinksToCloud() {
+    updateArraysFromInputs(); // Final grab of all data in inputs
+
     const btn = event.target;
     const originalText = btn.innerText;
     btn.innerText = "Saving Data...";
@@ -873,10 +984,16 @@ async function saveLinksToCloud(closeModalAfter = true) {
 
         if(response.ok) {
             alert("System Updated Successfully.");
-            if(closeModalAfter) closeModal('dashboard-modal');
+            closeModal('dashboard-modal');
+            
+            // Update local main channels
             channels.somoy.url = newLinks.somoy;
             channels.btv.url = newLinks.btv;
             channels.tsports.url = newLinks.tsports;
+            
+            // Re-render UI with new updates
+            renderLiveChannels();
+            renderMovies();
         } else {
             alert("System Error: Failed to push updates.");
         }
