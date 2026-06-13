@@ -6,7 +6,7 @@
     <title>Shaikat Zaman's TV | Premium Streaming</title>
 
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         /* --- Base Setup --- */
@@ -178,14 +178,17 @@
             font-weight: 400;
         }
 
+        /* Status Styling Updated for High Visibility */
         .status {
             display: inline-block;
             margin-top: 15px;
-            font-size: 14px;
-            font-weight: 600;
-            background: rgba(229, 9, 20, 0.1);
-            padding: 6px 12px;
-            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
         }
 
         /* --- Content Views --- */
@@ -552,7 +555,7 @@
     <div class="video-info" id="main-video-info">
         <h1 class="channel-title" id="current-title">Initializing Stream...</h1>
         <p class="channel-desc" id="current-desc">Establishing connection to secure servers</p>
-        <div class="status" id="status" style="color: #8B0000;">Connecting...</div>
+        <div class="status" id="status" style="background: rgba(255, 215, 0, 0.15); color: #FFD700;">CONNECTING...</div>
     </div>
 
     <div id="page-live" class="view-section active">
@@ -666,7 +669,7 @@ async function fetchLinks() {
         renderMovies();
         playChannel(currentChannelKey);
     } catch (error) {
-        document.getElementById("status").innerText = "Connection Failed.";
+        setStreamStatus("CONNECTION FAILED", false, true);
     }
 }
 
@@ -742,8 +745,36 @@ function renderMovies() {
 }
 
 // ==========================================
-// 5. Video Player Engine
+// 5. Video Player Engine & Status Updates
 // ==========================================
+
+// Helper function to handle status UI changes smoothly
+function setStreamStatus(type, isLive = true, isError = false) {
+    const status = document.getElementById("status");
+    
+    if (isError) {
+        status.innerText = "TRY ANOTHER CHANNEL";
+        status.style.color = "#ffffff";
+        status.style.background = "#e50914"; // Bright red for eye-catching alert
+        status.style.boxShadow = "0 4px 15px rgba(229, 9, 20, 0.5)";
+    } else if (type === "BUFFERING") {
+        status.innerText = "BUFFERING...";
+        status.style.color = "#FFD700"; // Eye-catching gold/yellow
+        status.style.background = "rgba(255, 215, 0, 0.15)";
+        status.style.boxShadow = "none";
+    } else if (type === "PLAYING") {
+        status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
+        status.style.color = "#ffffff";
+        status.style.background = isLive ? "#8B0000" : "#000080"; // Navy Blue & Deep Red Theme
+        status.style.boxShadow = "none";
+    } else if (type === "UNAVAILABLE") {
+        status.innerText = "LINK UNAVAILABLE";
+        status.style.color = "#ffffff";
+        status.style.background = "#333333";
+        status.style.boxShadow = "none";
+    }
+}
+
 function playChannel(channelKey) {
     currentChannelKey = channelKey;
     const channel = channels[channelKey];
@@ -765,7 +796,6 @@ function playStream(title, desc, url, isLive) {
     const videoInfo = document.getElementById('main-video-info');
     const video = document.getElementById("video");
     const embedPlayer = document.getElementById("embed-player");
-    const status = document.getElementById("status");
     
     playerWrapper.style.display = 'block';
     videoInfo.style.display = 'block';
@@ -774,13 +804,11 @@ function playStream(title, desc, url, isLive) {
     document.getElementById("current-desc").innerText = desc;
     
     if(!url) {
-        status.innerText = "Stream Link Unavailable";
+        setStreamStatus("UNAVAILABLE");
         return;
     }
 
-    status.innerText = "Buffering...";
-    status.style.color = "#ffffff";
-    status.style.background = "rgba(255, 255, 255, 0.1)";
+    setStreamStatus("BUFFERING");
 
     if (hls) hls.destroy();
 
@@ -795,9 +823,7 @@ function playStream(title, desc, url, isLive) {
         embedPlayer.style.display = "block"; 
         embedPlayer.src = url; 
 
-        status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-        status.style.color = isLive ? "#8B0000" : "#000080";
-        status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
+        setStreamStatus("PLAYING", isLive);
     } else {
         embedPlayer.src = "";
         embedPlayer.style.display = "none"; 
@@ -807,10 +833,10 @@ function playStream(title, desc, url, isLive) {
         if (isDirectVideo) {
             video.src = url;
             video.play().then(() => {
-                status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                status.style.color = isLive ? "#8B0000" : "#000080";
-                status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
+                setStreamStatus("PLAYING", isLive);
             }).catch(e => console.log("Autoplay prevented"));
+            
+            video.onerror = function() { setStreamStatus("ERROR", isLive, true); };
         } else {
             if(Hls.isSupported()){
                 hls = new Hls();
@@ -818,25 +844,23 @@ function playStream(title, desc, url, isLive) {
                 hls.attachMedia(video);
 
                 hls.on(Hls.Events.MANIFEST_PARSED, function(){
-                    status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                    status.style.color = isLive ? "#8B0000" : "#000080";
-                    status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
+                    setStreamStatus("PLAYING", isLive);
                     video.play().catch(e => console.log("Autoplay prevented"));
                 });
 
                 hls.on(Hls.Events.ERROR, function(event, data){
                     if (data.fatal) {
-                        status.innerText = "Stream Connection Error";
-                        status.style.color = "#8B0000";
+                        setStreamStatus("ERROR", isLive, true);
                     }
                 });
             } else if(video.canPlayType('application/vnd.apple.mpegurl')){
                 video.src = url;
                 video.addEventListener('loadedmetadata', () => {
-                    status.innerText = isLive ? "STREAM LIVE" : "PLAYING MOVIE";
-                    status.style.color = isLive ? "#8B0000" : "#000080";
-                    status.style.background = isLive ? "rgba(139, 0, 0, 0.1)" : "rgba(0, 0, 128, 0.1)";
+                    setStreamStatus("PLAYING", isLive);
                     video.play().catch(e => console.log("Autoplay prevented"));
+                });
+                video.addEventListener('error', () => {
+                    setStreamStatus("ERROR", isLive, true);
                 });
             }
         }
