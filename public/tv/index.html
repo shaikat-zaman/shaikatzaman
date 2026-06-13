@@ -758,7 +758,7 @@ function setStreamStatus(type, isLive = true, isError = false) {
         status.style.background = "#e50914"; // Bright red for eye-catching alert
         status.style.boxShadow = "0 4px 15px rgba(229, 9, 20, 0.5)";
     } else if (type === "BUFFERING") {
-        status.innerText = "BUFFERING...";
+        status.innerText = "Loading...";
         status.style.color = "#FFD700"; // Eye-catching gold/yellow
         status.style.background = "rgba(255, 215, 0, 0.15)";
         status.style.boxShadow = "none";
