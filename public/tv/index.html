@@ -1034,14 +1034,14 @@ async function fetchLinks(){
 fetchLinks();
 
 /* Channel emojis for custom */
-const emojiPool = ["📡","🎙️","🌐","🔴","📻","🏆","🎭","🎪","🌟","💫","🔥","⚡"];
+const emojiPool = ["📡","🎙️","🌐","📻","🎭"];
 function randEmoji(){ return emojiPool[Math.floor(Math.random()*emojiPool.length)]; }
 
 function renderLiveChannels(){
     const fixed=[
-        {k:'somoy',  n:'Somoy TV HD',  s:'News & Current Affairs', e:'📰'},
-        {k:'btv',    n:'BTV National', s:'National Entertainment',  e:'🏛️'},
-        {k:'tsports',n:'T-Sports HD',  s:'Premium Sports Coverage', e:'⚽'}
+        {k:'somoy',  n:'Somoy TV HD',  s:'News & Current Affairs', e:'📡'},
+        {k:'btv',    n:'BTV National', s:'National Entertainment',  e:'📡'},
+        {k:'tsports',n:'T-Sports HD',  s:'Premium Sports Coverage', e:'📡'}
     ];
     let h='';
     fixed.forEach(c=>{
