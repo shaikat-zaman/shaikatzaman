@@ -642,12 +642,40 @@
 
         /* --- Responsive Tweaks --- */
         @media(max-width: 768px){
+            /* navigation adjustments to prevent overflow */
+            nav {
+                padding: 12px 4%;
+            }
+            .logo {
+                font-size: 18px;
+                letter-spacing: 0.5px;
+            }
+            .nav-menu {
+                gap: 6px;
+                margin-right: 5px;
+            }
+            .nav-menu a {
+                font-size: 12px;
+                padding: 6px 14px;
+                gap: 5px;
+            }
+            .nav-menu a .dot {
+                width: 7px;
+                height: 7px;
+            }
+            .admin-btn {
+                width: 34px;
+                height: 34px;
+                padding: 6px;
+            }
+            .admin-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+
             .channel-title { font-size: 24px; }
             .container { padding: 90px 4% 30px; }
-            .logo { font-size: 20px; }
             .modal-content { padding: 25px 20px; border-radius: 24px; }
-            .nav-menu { gap: 8px; margin-right: 10px; }
-            .nav-menu a { font-size: 13px; padding: 8px 16px; }
             
             .channel-list { gap: 15px; }
             .channel-card { padding: 20px 15px; min-height: 110px; border-radius: 16px; }
