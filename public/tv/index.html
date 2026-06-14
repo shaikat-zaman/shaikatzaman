@@ -3,174 +3,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaikat Zaman TV</title>
     <title>Shaikat Zaman's TV | Premium Streaming</title>
+    <meta name="description" content="Premium live TV and movie streaming platform by Shaikat Zaman.">
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+        :root {
+            --red:      #ff4d6d;
+            --red-dark: #c9184a;
+            --blue:     #4361ee;
+            --blue-lt:  #7b9cff;
+            --gold:     #ffd166;
+            --green:    #06d6a0;
+            --bg:       #07071a;
+            --surface:  rgba(255,255,255,.04);
+            --surface2: rgba(255,255,255,.07);
+            --border:   rgba(255,255,255,.08);
+            --text:     #e8e8f5;
+            --muted:    rgba(200,200,230,.45);
+            --radius-sm:10px;
+            --radius:   18px;
+            --radius-lg:26px;
         }
+        *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
         body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            background: #0f0f17;
-            background-image: radial-gradient(ellipse at 20% 50%, #1f1f2e 0%, #0f0f17 70%);
-            color: #fff;
-            user-select: none;
-            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            position: relative;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
         }
-        body::before {
+        /* ── Aurora BG ── */
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .aurora::before,
+        .aurora::after,
+        .aurora-c {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .35;
+            animation: drift 20s ease-in-out infinite alternate;
+        }
+        .aurora::before {
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, #3a0ca3 0%, transparent 70%);
+            top: -200px; left: -200px;
+        }
+        .aurora::after {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #c9184a 0%, transparent 70%);
+            bottom: -150px; right: -100px;
+            animation-delay: -10s;
+            animation-duration: 18s;
+        }
+        .aurora-c {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #023e8a 0%, transparent 70%);
+            top: 40%; left: 50%;
+            transform: translate(-50%,-50%);
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+        @keyframes drift {
+            0%   { transform: translate(0,0) scale(1); }
+            33%  { transform: translate(60px,-40px) scale(1.1); }
+            66%  { transform: translate(-40px,60px) scale(.95); }
+            100% { transform: translate(30px,30px) scale(1.05); }
+        }
+        /* Noise texture */
+        body::after {
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 40%, rgba(255,107,107,.08), transparent 25%),
-                        radial-gradient(circle at 70% 60%, rgba(0,128,255,.06), transparent 30%);
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
             pointer-events: none;
-            z-index: 0;
-            animation: bgPulse 12s infinite alternate;
+            z-index: 1;
         }
-        @keyframes bgPulse {
-            0% { opacity: 0.8; }
-            100% { opacity: 1; }
-        }
+        /* ── NAV ── */
         nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
             display: flex;
             align-items: center;
-            padding: 10px 4%;
-            background: rgba(15,15,23,.85);
-            backdrop-filter: blur(20px);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255,255,255,.08);
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
+            gap: 16px;
+            padding: 0 3.5% ;
+            height: 64px;
+            background: rgba(7,7,26,.7);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 40px rgba(0,0,0,.5);
+        }
+        /* Glowing nav line */
+        nav::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--red) 30%, var(--blue) 70%, transparent 100%);
+            opacity: .5;
         }
         .logo {
-            font-size: 18px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 17px;
             font-weight: 800;
-            letter-spacing: 0.8px;
+            letter-spacing: .5px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, #fff, #e0e0ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .logo span {
-            background: linear-gradient(135deg, #ff6b6b, #c0392b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 900;
-        }
-        .nav-menu {
-            margin-left: auto;
-            margin-right: 20px;
-            display: flex;
-            gap: 8px;
-        }
-        .nav-menu a {
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 50px;
+            white-space: nowrap;
             display: flex;
             align-items: center;
-            gap: 6px;
-            transition: all .3s ease;
-            backdrop-filter: blur(10px);
+            gap: 8px;
         }
-        .live-tab {
-            background: rgba(255,107,107,.15);
-            color: #ff8a8a;
-            border: 1px solid rgba(255,107,107,.25);
+        .logo-icon {
+            width: 32px; height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--red-dark), var(--red));
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 16px rgba(201,24,74,.5);
+            flex-shrink: 0;
         }
-        .live-tab.active, .live-tab:hover {
-            background: linear-gradient(135deg, #ff6b6b, #c0392b);
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(255,77,77,.5);
-            border-color: transparent;
-            transform: translateY(-2px);
+        .logo-icon svg { width:16px; height:16px; fill:#fff; }
+        .logo-text { background: linear-gradient(135deg,#fff 30%,#c0bfff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .logo-accent { background: linear-gradient(135deg,var(--red),var(--red-dark)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .nav-center {
+            display: flex;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 4px;
+            gap: 2px;
+            margin: 0 auto;
         }
-        .movies-tab {
-            background: rgba(74,144,226,.15);
-            color: #6b9fff;
-            border: 1px solid rgba(74,144,226,.25);
-        }
-        .movies-tab.active, .movies-tab:hover {
-            background: linear-gradient(135deg, #4a90e2, #1e3c72);
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(74,144,226,.5);
-            border-color: transparent;
-            transform: translateY(-2px);
-        }
-        .nav-menu a .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-        }
-        .live-tab .dot { background: #ff6b6b; }
-        .live-tab.active .dot, .live-tab:hover .dot {
-            background: #fff;
-            animation: pulse-white 1.5s infinite;
-        }
-        .movies-tab .dot { background: #6b9fff; }
-        .movies-tab.active .dot, .movies-tab:hover .dot {
-            background: #fff;
-            animation: pulse-white 1.5s infinite;
-        }
-        @keyframes pulse-white {
-            0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
-            70% { box-shadow: 0 0 0 6px rgba(255,255,255,0); }
-            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-        }
-        .admin-btn {
-            background: rgba(255,255,255,.05);
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: 50%;
-            color: #7f8c9b;
+        .nav-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: none;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            transition: all .3s;
+            gap: 7px;
+            transition: all .35s cubic-bezier(.34,1.56,.64,1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            background: transparent;
+            color: var(--muted);
+        }
+        .nav-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        .nav-btn:hover { color: #fff; transform: scale(1.04); }
+        .nav-btn:hover::before { opacity: .12; }
+        .nav-btn.live-btn::before  { background: var(--red); }
+        .nav-btn.movie-btn::before { background: var(--blue); }
+        .nav-btn.active.live-btn {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255,77,109,.5), inset 0 1px 0 rgba(255,255,255,.2);
+        }
+        .nav-btn.active.movie-btn {
+            background: linear-gradient(135deg, var(--blue), #3a0ca3);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(67,97,238,.5), inset 0 1px 0 rgba(255,255,255,.2);
+        }
+        .pulse-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .live-btn .pulse-dot { background: var(--red); }
+        .live-btn.active .pulse-dot { background: #fff; animation: livePulse 1.4s ease infinite; }
+        .movie-btn .pulse-dot { background: var(--blue-lt); }
+        .movie-btn.active .pulse-dot { background: #fff; animation: none; }
+        @keyframes livePulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); transform: scale(1); }
+            50%      { box-shadow: 0 0 0 5px rgba(255,255,255,0); transform: scale(1.3); }
+        }
+        .admin-btn {
+            width: 38px; height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .3s ease;
+            flex-shrink: 0;
+            margin-left: auto;
         }
         .admin-btn:hover {
-            background: rgba(255,255,255,.15);
+            background: var(--surface2);
             color: #fff;
-            border-color: rgba(255,255,255,.3);
-            box-shadow: 0 0 14px rgba(255,255,255,.1);
+            border-color: rgba(255,255,255,.2);
+            transform: rotate(15deg);
+            box-shadow: 0 0 20px rgba(255,255,255,.08);
         }
+        /* ── CONTAINER ── */
         .container {
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 80px 4% 30px;
             position: relative;
-            z-index: 2;
+            z-index: 5;
+            width: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 84px 3.5% 40px;
+        }
+        /* ── PLAYER ── */
+        .player-shell {
+            position: relative;
+            width: 100%;
+            margin-bottom: 22px;
+        }
+        /* Decorative glow rings behind player */
+        .player-shell::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--red), var(--blue), var(--red));
+            background-size: 300% 300%;
+            animation: gradientSpin 6s linear infinite;
+            z-index: -1;
+            opacity: .7;
+        }
+        @keyframes gradientSpin {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
         .player-wrapper {
             width: 100%;
             background: #000;
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);
             aspect-ratio: 16/9;
-            margin-bottom: 20px;
-            max-height: 70vh;
-            transition: transform .3s ease;
+            max-height: 68vh;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0,0,0,.8);
+            transition: all .4s cubic-bezier(.25,.46,.45,.94);
         }
         .player-wrapper:hover {
-            transform: scale(1.01);
-            box-shadow: 0 25px 50px rgba(0,0,0,.8), 0 0 0 2px rgba(255,255,255,.15);
+            transform: scale(1.006);
+        }
+        /* Corner badges on player */
+        .player-corner {
+            position: absolute;
+            top: 14px; left: 14px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .player-live-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,77,109,.4);
+            border-radius: 50px;
+            padding: 5px 12px 5px 8px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: var(--red);
+            text-transform: uppercase;
+        }
+        .player-live-chip .blink {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+            animation: blink 1.2s ease infinite;
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: .4; transform: scale(.75); }
         }
         video, #embed-player {
             width: 100%;
@@ -179,569 +309,869 @@
             border: none;
             display: block;
         }
+        /* ── VIDEO INFO BAR ── */
         .video-info {
-            padding: 10px 0 15px;
-            border-bottom: 1px solid rgba(255,255,255,.1);
-            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-        }
-        .channel-title {
-            font-size: 22px;
-            font-weight: 700;
-            background: linear-gradient(to right, #fff, #d0d0ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 2px;
-        }
-        .channel-desc {
-            color: #a0a0c0;
-            font-size: 13px;
-        }
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 50px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,.15);
-        }
-        .status::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            animation: pulseStatus 1.5s infinite;
-        }
-        @keyframes pulseStatus {
-            0% { transform: scale(0.8); opacity: 0.8; }
-            50% { transform: scale(1.3); opacity: 1; }
-            100% { transform: scale(0.8); opacity: 0.8; }
-        }
-        .view-section { display: none; animation: fadeSlideIn .5s ease; }
-        .view-section.active { display: block; }
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 18px;
-            color: #e0e0ff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .section-title::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 22px;
-            background: linear-gradient(to bottom, #ff6b6b, #c0392b);
-            border-radius: 4px;
-        }
-        #page-movies .section-title::before {
-            background: linear-gradient(to bottom, #4a90e2, #1e3c72);
-        }
-        .channel-list {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-        .channel-card {
-            background: rgba(25,25,40,.8);
-            backdrop-filter: blur(10px);
-            border-radius: 14px;
-            padding: 18px 16px;
-            cursor: pointer;
+            gap: 12px;
+            padding: 14px 20px;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 28px;
             position: relative;
             overflow: hidden;
-            transition: all .3s ease;
-            border: 1px solid rgba(255,255,255,.08);
-            min-height: 100px;
-            box-shadow: 0 8px 16px rgba(0,0,0,.3);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            transition: all .4s ease;
         }
-        .channel-card:hover {
-            transform: translateY(-4px);
-            background: rgba(35,35,55,.9);
-            border-color: rgba(255,255,255,.2);
-            box-shadow: 0 14px 30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.15);
-            z-index: 5;
-        }
-        .card-info h3 {
-            font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-        .card-info small {
-            color: #b0b0d0;
-            font-size: 11px;
-        }
-        .badge {
+        .video-info::before {
+            content: "";
             position: absolute;
-            top: 12px;
-            right: 12px;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--red), var(--red-dark));
+            border-radius: 3px;
+        }
+        .video-info-left { display: flex; align-items: center; gap: 14px; }
+        .channel-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1a1a35, #2a2a50);
+            border: 1px solid rgba(255,255,255,.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .channel-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff 60%, #a0a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        .channel-desc {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 50px;
+            border: 1px solid;
+            transition: all .4s ease;
+            white-space: nowrap;
+        }
+        .status-pill .s-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            animation: sPulse 1.5s ease infinite;
+        }
+        @keyframes sPulse {
+            0%,100% { transform: scale(1); }
+            50%      { transform: scale(1.5); }
+        }
+        /* ── SECTION HEADER ── */
+        .section-header {
             display: flex;
             align-items: center;
-            gap: 4px;
-            font-size: 8px;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
             font-weight: 800;
-            letter-spacing: 1.2px;
-            background: rgba(0,0,0,.3);
-            padding: 3px 10px;
-            border-radius: 30px;
-            backdrop-filter: blur(4px);
+            color: #fff;
         }
-        .live-badge { color: #ff6b6b; border: 1px solid rgba(255,107,107,.3); }
-        .movie-badge { color: #6b9fff; border: 1px solid rgba(107,159,255,.3); }
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .live-pill {
+            background: rgba(255,77,109,.15);
+            border: 1px solid rgba(255,77,109,.3);
+            color: var(--red);
+        }
+        .movie-pill {
+            background: rgba(67,97,238,.15);
+            border: 1px solid rgba(67,97,238,.3);
+            color: var(--blue-lt);
+        }
+        /* ── CHANNEL GRID ── */
+        .channel-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 50px;
+        }
+        /* Channel card */
+        .channel-card {
+            position: relative;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 18px 18px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all .35s cubic-bezier(.34,1.56,.64,1);
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 2px;
+        }
+        /* Card shimmer on hover */
+        .channel-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        /* Top accent bar */
+        .channel-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 20px; right: 20px;
+            height: 2px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        .channel-card.live-card::after { background: linear-gradient(90deg, var(--red), transparent); }
+        .channel-card.movie-card::after { background: linear-gradient(90deg, var(--blue), transparent); }
+        .channel-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: var(--surface2);
+            border-color: rgba(255,255,255,.16);
+            box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
+        }
+        .channel-card:hover::before { opacity: 1; }
+        .channel-card:hover::after { opacity: 1; }
+        .channel-card:active { transform: translateY(-2px) scale(.99); }
+        /* Gradient background accent per card */
+        .card-glow {
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 120px; height: 120px;
             border-radius: 50%;
-            animation: pulse-dot-anim 1.5s infinite;
+            opacity: 0;
+            filter: blur(40px);
+            transition: opacity .4s;
+            pointer-events: none;
         }
-        .live-dot { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
-        .movie-dot { background: #4a90e2; box-shadow: 0 0 10px #4a90e2; animation: none; }
-        @keyframes pulse-dot-anim {
-            0% { transform: scale(0.8); opacity: 0.6; }
-            50% { transform: scale(1.4); opacity: 1; }
-            100% { transform: scale(0.8); opacity: 0.6; }
+        .live-card .card-glow  { background: var(--red); }
+        .movie-card .card-glow { background: var(--blue); }
+        .channel-card:hover .card-glow { opacity: .25; }
+        .card-badge {
+            position: absolute;
+            top: 14px; right: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 30px;
         }
-        footer {
-            text-align: center;
-            padding: 20px 15px;
-            color: #5a5a7a;
+        .live-badge  { background: rgba(255,77,109,.18); border:1px solid rgba(255,77,109,.3); color: var(--red); }
+        .movie-badge { background: rgba(67,97,238,.18); border:1px solid rgba(67,97,238,.3); color: var(--blue-lt); }
+        .card-badge .bd {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+        }
+        .live-badge .bd  { background: var(--red); box-shadow: 0 0 6px var(--red); animation: livePulse 1.4s ease infinite; }
+        .movie-badge .bd { background: var(--blue-lt); box-shadow: 0 0 6px var(--blue-lt); }
+        .card-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+            display: block;
+            line-height: 1;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,.5));
+        }
+        .card-info h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+        .card-info small {
             font-size: 11px;
-            border-top: 1px solid rgba(255,255,255,.08);
-            background: rgba(15,15,23,.8);
-            backdrop-filter: blur(10px);
+            color: var(--muted);
+            font-weight: 400;
         }
+        /* Play ripple effect */
+        .play-ripple {
+            position: absolute;
+            bottom: 16px; right: 16px;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0;
+            transform: scale(.7);
+            transition: all .3s cubic-bezier(.34,1.56,.64,1);
+            color: #fff;
+        }
+        .channel-card:hover .play-ripple { opacity: 1; transform: scale(1); }
+        .play-ripple svg { width: 13px; height: 13px; fill: currentColor; }
+        /* ── PAGE SECTIONS ── */
+        .view-section { display: none; animation: fadeUp .45s ease; }
+        .view-section.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(24px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+        /* ── SCROLL INDICATOR ── */
+        .scroll-indicator {
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-indicator::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            animation: scanLine 3s ease-in-out infinite;
+        }
+        @keyframes scanLine {
+            0%   { left: -60%; }
+            100% { left: 140%; }
+        }
+        /* ── FOOTER ── */
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 24px 20px;
+            color: rgba(200,200,230,.3);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+            background: rgba(7,7,26,.6);
+            backdrop-filter: blur(20px);
+            letter-spacing: .5px;
+        }
+        footer span { color: var(--red); }
+        /* ── MODALS ── */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,.8);
-            backdrop-filter: blur(15px);
-            z-index: 1000;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            backdrop-filter: blur(20px) saturate(150%);
+            z-index: 500;
             justify-content: center;
             align-items: center;
+            padding: 16px;
         }
-        .modal-content {
-            background: rgba(25,25,40,.95);
-            border: 1px solid rgba(255,255,255,.15);
-            border-radius: 18px;
-            padding: 25px 20px;
-            width: 90%;
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: rgba(12,12,30,.95);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            width: 100%;
             max-width: 580px;
-            max-height: 85vh;
+            max-height: 88vh;
             overflow-y: auto;
-            box-shadow: 0 20px 40px rgba(0,0,0,.7);
-            backdrop-filter: blur(20px);
-            font-size: 13px;
-            animation: scaleIn .3s ease;
+            box-shadow: 0 40px 100px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.05) inset;
+            animation: modalIn .35s cubic-bezier(.34,1.56,.64,1);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,.1) transparent;
         }
-        @keyframes scaleIn {
-            from { transform: scale(0.95); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .modal-box::-webkit-scrollbar { width: 4px; }
+        .modal-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 4px; }
+        @keyframes modalIn {
+            from { opacity:0; transform: scale(.9) translateY(20px); }
+            to   { opacity:1; transform: scale(1) translateY(0); }
         }
-        .modal-content h3 {
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
             color: #fff;
-            margin-bottom: 15px;
-            font-size: 17px;
-            font-weight: 700;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .modal-content label {
-            display: block;
-            color: #b0b0d0;
-            margin-bottom: 4px;
-            font-weight: 600;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+        .modal-sub {
+            color: var(--muted);
+            font-size: 11.5px;
+            margin-bottom: 20px;
+            line-height: 1.6;
         }
-        .modal-content input {
+        .form-label {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: rgba(200,200,230,.55);
+            margin-bottom: 5px;
+        }
+        .form-input {
             width: 100%;
-            padding: 10px 14px;
+            padding: 11px 15px;
             margin-bottom: 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,.15);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,.1);
             background: rgba(255,255,255,.05);
             color: #fff;
-            font-size: 13px;
+            font-size: 12.5px;
+            font-family: 'Inter', sans-serif;
             outline: none;
-            transition: all .3s;
+            transition: all .3s ease;
         }
-        .modal-content input:focus {
-            border-color: #ff6b6b;
-            background: rgba(255,255,255,.1);
-            box-shadow: 0 0 15px rgba(255,107,107,.3);
+        .form-input::placeholder { color: rgba(255,255,255,.25); }
+        .form-input:focus {
+            border-color: rgba(255,77,109,.6);
+            background: rgba(255,77,109,.06);
+            box-shadow: 0 0 0 3px rgba(255,77,109,.12);
         }
-        .modal-btn {
-            background: linear-gradient(135deg, #ff6b6b, #c0392b);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all .3s;
+        .btn {
+            display: block;
             width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 12.5px;
+            letter-spacing: .4px;
+            cursor: pointer;
+            transition: all .3s cubic-bezier(.34,1.56,.64,1);
             margin-bottom: 8px;
-            letter-spacing: 0.6px;
-            box-shadow: 0 8px 15px rgba(255,77,77,.4);
+            text-align: center;
         }
-        .modal-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(255,77,77,.6);
-            background: linear-gradient(135deg, #ff7b7b, #d14545);
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(201,24,74,.4);
         }
-        .close-btn {
-            background: rgba(255,255,255,.1);
-            box-shadow: none;
-            color: #ccc;
-            border: 1px solid rgba(255,255,255,.2);
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,24,74,.6); }
+        .btn-primary:active { transform: scale(.97); }
+        .btn-ghost {
+            background: rgba(255,255,255,.06);
+            color: rgba(255,255,255,.6);
+            border: 1px solid rgba(255,255,255,.12);
         }
-        .close-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
-        .save-all-btn {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
-            margin-top: 15px;
-            font-size: 14px;
-            padding: 12px 16px;
-            box-shadow: 0 8px 15px rgba(46,204,113,.4);
+        .btn-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+        .btn-save {
+            background: linear-gradient(135deg, var(--green), #038a6a);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(6,214,160,.35);
+            margin-top: 10px;
+            font-size: 13px;
+            padding: 14px;
         }
-        .save-all-btn:hover { background: linear-gradient(135deg, #3ddb84, #2ecc71); }
-        hr { border: 0; height: 1px; background: rgba(255,255,255,.1); margin: 20px 0; }
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(6,214,160,.55); }
+        /* Admin Groups */
+        .admin-section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin: 18px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .admin-divider {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
         .link-group {
             background: rgba(255,255,255,.03);
-            padding: 14px;
-            border-radius: 14px;
-            border-left: 3px solid #555;
-            margin-bottom: 12px;
+            border-radius: var(--radius);
+            border-left: 3px solid var(--border);
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            transition: border-color .3s;
         }
-        .link-group.live-group { border-left-color: #ff6b6b; }
-        .link-group.movie-group { border-left-color: #4a90e2; }
+        .link-group:hover { border-left-color: rgba(255,255,255,.3); }
+        .link-group.live-group  { border-left-color: rgba(255,77,109,.5); }
+        .link-group.movie-group { border-left-color: rgba(67,97,238,.5); }
         .link-group-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
         .link-group-header .name-input {
             flex: 1;
             margin-bottom: 0;
-            margin-right: 10px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             background: rgba(0,0,0,.3);
-            border-color: rgba(255,255,255,.1);
         }
-        .url-inputs-container {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .url-inputs-container { display: flex; flex-direction: column; gap: 6px; }
+        .url-inputs-container .form-input { margin-bottom: 0; }
         .delete-btn {
-            background: rgba(255,77,77,.15);
-            color: #ff6b6b;
-            border: 1px solid rgba(255,77,77,.3);
-            border-radius: 10px;
-            width: 34px;
-            height: 34px;
+            width: 34px; height: 34px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,77,109,.25);
+            background: rgba(255,77,109,.1);
+            color: var(--red);
             cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: .3s;
+            font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .3s;
             flex-shrink: 0;
         }
-        .delete-btn:hover {
-            background: #ff4d4d;
-            color: #fff;
-            box-shadow: 0 0 12px rgba(255,77,77,.5);
-        }
+        .delete-btn:hover { background: var(--red); color: #fff; box-shadow: 0 0 14px rgba(255,77,109,.5); }
         .add-new-box {
+            border: 1px dashed rgba(255,255,255,.15);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-top: 8px;
             background: rgba(255,255,255,.02);
-            padding: 14px;
-            border-radius: 14px;
-            border: 1px dashed rgba(255,255,255,.2);
-            margin-top: 10px;
+            transition: border-color .3s;
         }
-        .add-new-btn {
-            background: rgba(255,255,255,.1);
-            padding: 10px;
-            margin-top: 6px;
+        .add-new-box:focus-within { border-color: rgba(255,255,255,.3); }
+        .add-new-label {
+            font-size: 11px;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: rgba(255,255,255,.4);
+            margin-bottom: 10px;
+            display: block;
         }
-        .add-new-btn:hover { background: rgba(255,255,255,.2); }
-
-        @media(max-width:768px) {
-            nav { padding: 8px 3%; }
+        .btn-add {
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50px;
+            font-size: 12px;
+            padding: 10px;
+            margin-top: 8px;
+        }
+        .btn-add:hover { background: rgba(255,255,255,.16); }
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { height: 56px; padding: 0 4%; }
+            .logo-icon { width: 28px; height: 28px; border-radius: 8px; }
+            .logo-icon svg { width: 13px; height: 13px; }
             .logo { font-size: 14px; }
-            .nav-menu { gap: 4px; margin-right: 4px; }
-            .nav-menu a { font-size: 10px; padding: 6px 10px; gap: 4px; }
-            .admin-btn { width: 28px; height: 28px; }
-            .admin-btn svg { width: 14px; height: 14px; }
-            .container { padding: 70px 3% 20px; }
-            .player-wrapper { border-radius: 12px; max-height: 55vh; }
+            .nav-btn { font-size: 10px; padding: 6px 13px; }
+            .admin-btn { width: 34px; height: 34px; border-radius: 10px; }
+            .container { padding: 68px 4% 30px; }
+            .player-wrapper { border-radius: 14px; max-height: 50vw; }
             .channel-title { font-size: 16px; }
-            .channel-desc { font-size: 11px; }
-            .status { font-size: 8px; padding: 4px 10px; }
-            .channel-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .channel-card { padding: 14px 12px; min-height: 80px; border-radius: 12px; }
-            .card-info h3 { font-size: 12px; }
-            .card-info small { font-size: 10px; }
-            .badge { font-size: 7px; top: 8px; right: 8px; padding: 2px 8px; }
-            .section-title { font-size: 15px; margin-bottom: 12px; }
-            .section-title::before { height: 16px; width: 3px; }
-            .modal-content { padding: 18px 14px; border-radius: 14px; font-size: 11px; }
-            .modal-content h3 { font-size: 15px; }
-            .modal-content input { padding: 8px 10px; font-size: 11px; }
-            .modal-btn { padding: 8px 14px; font-size: 11px; }
-            .link-group-header { flex-direction: column; gap: 8px; }
-            .link-group-header .name-input { margin-right: 0; }
-            .delete-btn { width: 100%; height: 32px; }
+            .channel-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .channel-card { padding: 14px 14px 14px; min-height: 90px; border-radius: 14px; }
+            .card-icon { font-size: 22px; margin-bottom: 6px; }
+            .card-info h3 { font-size: 13px; }
+            .section-title { font-size: 16px; }
+            .modal-box { padding: 20px 16px; border-radius: 20px; }
+        }
+        @media (max-width: 420px) {
+            .nav-center { gap: 0; }
+            .nav-btn span.btn-label { display: none; }
+            .nav-btn { padding: 8px 14px; }
+        }
+        /* ── TOOLTIP ── */
+        [data-tip] { position: relative; }
+        [data-tip]::before {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(.9);
+            background: rgba(10,10,30,.95);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: all .2s;
+        }
+        [data-tip]:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
         }
     </style>
 </head>
+<body>placeholder</body>
+</html>
 <body>
-
+<!-- Aurora background -->
+<div class="aurora"><div class="aurora-c"></div></div>
+<!-- ── NAV ── -->
 <nav>
-    <div class="logo">Shaikat <span>Zaman's</span> TV</div>
-    <div class="nav-menu">
-        <a id="tab-live" class="live-tab active" onclick="switchPage('live')"><span class="dot"></span> Live TV</a>
-        <a id="tab-movies" class="movies-tab" onclick="switchPage('movies')"><span class="dot"></span> Movies</a>
+    <div class="logo">
+        <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H7v2h10v-2h-1v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/><polygon points="10,8 16,12 10,16"/></svg>
+        </div>
+        <span>
+            <span class="logo-text">Shaikat </span><span class="logo-accent">TV</span>
+        </span>
     </div>
-    <button class="admin-btn" onclick="openLoginModal()" title="Admin Login">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    <div class="nav-center">
+        <a id="tab-live" class="nav-btn live-btn active" onclick="switchPage('live')">
+            <span class="pulse-dot"></span>
+            <span class="btn-label">Live TV</span>
+        </a>
+        <a id="tab-movies" class="nav-btn movie-btn" onclick="switchPage('movies')">
+            <span class="pulse-dot"></span>
+            <span class="btn-label">Movies</span>
+        </a>
+    </div>
+    <button class="admin-btn" onclick="openLoginModal()" data-tip="Admin Panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
     </button>
 </nav>
-
+<!-- ── LOGIN MODAL ── -->
 <div class="modal-overlay" id="login-modal">
-    <div class="modal-content" style="max-width:340px">
-        <h3>🔐 Admin Access</h3>
-        <p style="color:#b0b0d0;margin-bottom:18px;font-size:11px">Restricted area. Enter password to continue.</p>
-        <input type="password" id="admin-password" placeholder="Enter Password">
-        <button class="modal-btn" onclick="verifyPassword()">Login</button>
-        <button class="modal-btn close-btn" onclick="closeModal('login-modal')">Cancel</button>
+    <div class="modal-box" style="max-width:360px">
+        <div class="modal-title">🔐 Admin Access</div>
+        <p class="modal-sub">Restricted area. Enter your admin password to manage streams and content.</p>
+        <label class="form-label">Password</label>
+        <input type="password" id="admin-password" class="form-input" placeholder="Enter admin password" autocomplete="current-password">
+        <button class="btn btn-primary" onclick="verifyPassword()">Authenticate</button>
+        <button class="btn btn-ghost" onclick="closeModal('login-modal')">Cancel</button>
     </div>
 </div>
-
+<!-- ── DASHBOARD MODAL ── -->
 <div class="modal-overlay" id="dashboard-modal">
-    <div class="modal-content">
-        <h3>⚙️ Main TV Configuration</h3>
-        <p style="color:#b0b0d0;font-size:10px;margin-bottom:12px">Up to 3 fallback links. Auto switches to next if one fails.</p>
+    <div class="modal-box">
+        <div class="modal-title">⚙️ Stream Configuration</div>
+        <p class="modal-sub">Manage stream links with up to 3 fallback URLs per channel. Auto-switches on failure.</p>
+        <div class="admin-section-title" style="color:#ff8a8a">📡 Main Live Channels</div>
         <div class="link-group live-group">
-            <label style="color:#fff;font-weight:700;font-size:13px">Somoy TV HD</label>
+            <label class="form-label" style="color:#ff8a8a">Somoy TV HD</label>
             <div class="url-inputs-container">
-                <input type="text" id="input-somoy-1" placeholder="Link 1 (Main m3u8)">
-                <input type="text" id="input-somoy-2" placeholder="Link 2 (Backup 1)">
-                <input type="text" id="input-somoy-3" placeholder="Link 3 (Backup 2)">
+                <input type="text" id="input-somoy-1" class="form-input" placeholder="Link 1 — Primary">
+                <input type="text" id="input-somoy-2" class="form-input" placeholder="Link 2 — Backup">
+                <input type="text" id="input-somoy-3" class="form-input" placeholder="Link 3 — Fallback">
             </div>
         </div>
         <div class="link-group live-group">
-            <label style="color:#fff;font-weight:700;font-size:13px">BTV National</label>
+            <label class="form-label" style="color:#ff8a8a">BTV National</label>
             <div class="url-inputs-container">
-                <input type="text" id="input-btv-1" placeholder="Link 1 (Main m3u8)">
-                <input type="text" id="input-btv-2" placeholder="Link 2 (Backup 1)">
-                <input type="text" id="input-btv-3" placeholder="Link 3 (Backup 2)">
+                <input type="text" id="input-btv-1" class="form-input" placeholder="Link 1 — Primary">
+                <input type="text" id="input-btv-2" class="form-input" placeholder="Link 2 — Backup">
+                <input type="text" id="input-btv-3" class="form-input" placeholder="Link 3 — Fallback">
             </div>
         </div>
         <div class="link-group live-group">
-            <label style="color:#fff;font-weight:700;font-size:13px">T-Sports HD</label>
+            <label class="form-label" style="color:#ff8a8a">T-Sports HD</label>
             <div class="url-inputs-container">
-                <input type="text" id="input-tsports-1" placeholder="Link 1 (Main m3u8)">
-                <input type="text" id="input-tsports-2" placeholder="Link 2 (Backup 1)">
-                <input type="text" id="input-tsports-3" placeholder="Link 3 (Backup 2)">
+                <input type="text" id="input-tsports-1" class="form-input" placeholder="Link 1 — Primary">
+                <input type="text" id="input-tsports-2" class="form-input" placeholder="Link 2 — Backup">
+                <input type="text" id="input-tsports-3" class="form-input" placeholder="Link 3 — Fallback">
             </div>
         </div>
-        <hr>
-        <h3 style="color:#ff8a8a">📺 Manage Custom Live TV</h3>
+        <hr class="admin-divider">
+        <div class="admin-section-title" style="color:#ff8a8a">📺 Custom Live Channels</div>
         <div id="admin-custom-tv-list"></div>
         <div class="add-new-box">
-            <label style="color:#fff;margin-bottom:8px;font-weight:700">➕ Add New Live Channel</label>
-            <input type="text" id="input-new-tv-name" placeholder="Channel Name">
-            <input type="text" id="input-new-tv-url1" placeholder="Link 1 (Main)">
-            <input type="text" id="input-new-tv-url2" placeholder="Link 2 (Backup 1)">
-            <input type="text" id="input-new-tv-url3" placeholder="Link 3 (Backup 2)">
-            <button class="modal-btn add-new-btn" onclick="addNewCustomChannel()">Add Channel</button>
+            <span class="add-new-label">➕ Add New Live Channel</span>
+            <input type="text" id="input-new-tv-name" class="form-input" placeholder="Channel Name">
+            <input type="text" id="input-new-tv-url1" class="form-input" placeholder="Link 1 — Primary">
+            <input type="text" id="input-new-tv-url2" class="form-input" placeholder="Link 2 — Backup">
+            <input type="text" id="input-new-tv-url3" class="form-input" placeholder="Link 3 — Fallback">
+            <button class="btn btn-add" onclick="addNewCustomChannel()">+ Add Channel</button>
         </div>
-        <hr>
-        <h3 style="color:#6b9fff">🎬 Manage Movies</h3>
+        <hr class="admin-divider">
+        <div class="admin-section-title" style="color:#7b9cff">🎬 Movies</div>
         <div id="admin-movie-list"></div>
         <div class="add-new-box">
-            <label style="color:#fff;margin-bottom:8px;font-weight:700">➕ Add New Movie</label>
-            <input type="text" id="input-movie-name" placeholder="Movie Name">
-            <input type="text" id="input-movie-url1" placeholder="Link 1 (Main)">
-            <input type="text" id="input-movie-url2" placeholder="Link 2 (Backup 1)">
-            <input type="text" id="input-movie-url3" placeholder="Link 3 (Backup 2)">
-            <button class="modal-btn add-new-btn" onclick="addNewMovie()">Add Movie</button>
+            <span class="add-new-label">➕ Add New Movie</span>
+            <input type="text" id="input-movie-name" class="form-input" placeholder="Movie Title">
+            <input type="text" id="input-movie-url1" class="form-input" placeholder="Link 1 — Primary">
+            <input type="text" id="input-movie-url2" class="form-input" placeholder="Link 2 — Backup">
+            <input type="text" id="input-movie-url3" class="form-input" placeholder="Link 3 — Fallback">
+            <button class="btn btn-add" onclick="addNewMovie()">+ Add Movie</button>
         </div>
-        <hr>
-        <button class="modal-btn save-all-btn" onclick="saveLinksToCloud()">💾 Save All Changes</button>
-        <button class="modal-btn close-btn" onclick="closeModal('dashboard-modal')">Cancel</button>
+        <hr class="admin-divider">
+        <button class="btn btn-save" onclick="saveLinksToCloud(event)">💾 Save All Changes</button>
+        <button class="btn btn-ghost" onclick="closeModal('dashboard-modal')">Close</button>
     </div>
 </div>
-
+<!-- ── MAIN CONTENT ── -->
 <div class="container">
-    <div class="player-wrapper" id="main-player-wrapper">
-        <video id="video" controls autoplay playsinline oncontextmenu="return false;"></video>
-        <iframe id="embed-player" allow="autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none"></iframe>
-    </div>
-    <div class="video-info" id="main-video-info">
-        <div>
-            <h1 class="channel-title" id="current-title">Initializing Stream...</h1>
-            <p class="channel-desc" id="current-desc">Establishing secure connection</p>
+    <!-- Player -->
+    <div class="player-shell" id="main-player-shell">
+        <div class="player-wrapper" id="main-player-wrapper">
+            <div class="player-corner" id="player-corner">
+                <div class="player-live-chip" id="player-live-chip">
+                    <div class="blink"></div> LIVE
+                </div>
+            </div>
+            <video id="video" controls autoplay playsinline oncontextmenu="return false;"></video>
+            <iframe id="embed-player" allow="autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none"></iframe>
         </div>
-        <div class="status" id="status" style="background:rgba(255,215,0,.15);color:#FFD700;border-color:rgba(255,215,0,.3)">CONNECTING...</div>
     </div>
+    <!-- Info bar -->
+    <div class="video-info" id="main-video-info">
+        <div class="video-info-left">
+            <div class="channel-icon" id="channel-icon">📺</div>
+            <div>
+                <div class="channel-title" id="current-title">Initializing Stream...</div>
+                <div class="channel-desc" id="current-desc">Establishing secure connection</div>
+            </div>
+        </div>
+        <div class="status-pill" id="status" style="background:rgba(255,209,102,.1);color:var(--gold);border-color:rgba(255,209,102,.3)">
+            <div class="s-dot" style="background:var(--gold)"></div>
+            CONNECTING
+        </div>
+    </div>
+    <!-- Scan line -->
+    <div class="scroll-indicator"></div>
+    <!-- Live page -->
     <div id="page-live" class="view-section active">
-        <h2 class="section-title">📺 Live Channels</h2>
-        <div class="channel-list" id="tv-container">Loading live channels...</div>
+        <div class="section-header">
+            <div class="section-title">
+                📡 Live Channels
+                <span class="section-pill live-pill"><span style="width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block;animation:livePulse 1.4s infinite"></span> ON AIR</span>
+            </div>
+        </div>
+        <div class="channel-list" id="tv-container">
+            <div style="color:var(--muted);font-size:12px;grid-column:1/-1;padding:10px 0">Loading channels…</div>
+        </div>
     </div>
+    <!-- Movies page -->
     <div id="page-movies" class="view-section">
-        <h2 class="section-title">🎬 Premium Movies</h2>
-        <div class="channel-list" id="movies-container">Loading movies...</div>
+        <div class="section-header">
+            <div class="section-title">
+                🎬 Premium Movies
+                <span class="section-pill movie-pill">HD VAULT</span>
+            </div>
+        </div>
+        <div class="channel-list" id="movies-container">
+            <div style="color:var(--muted);font-size:12px;grid-column:1/-1;padding:10px 0">Loading movies…</div>
+        </div>
     </div>
 </div>
-
-<footer>© 2026 Shaikat Zaman TV Platform • Encrypted Streaming Technology</footer>
-
+<!-- ── FOOTER ── -->
+<footer>
+    © 2026 <span>Shaikat Zaman</span> TV Platform &nbsp;·&nbsp; Encrypted Streaming Technology &nbsp;·&nbsp; All Rights Reserved
+</footer>
+<!-- ── SCRIPTS (original logic preserved exactly) ── -->
 <script>
-// Anti‑Inspect (same functionality, lighter syntax)
+/* Anti‑inspect */
 document.oncontextmenu = e => e.preventDefault();
 document.onkeydown = e => {
     if (e.keyCode===123 || (e.ctrlKey&&e.shiftKey&&[73,74,67].includes(e.keyCode)) || (e.ctrlKey&&e.keyCode===85)) {
-        window.location.href="https://shaikatzaman.com.bd";
-        return false;
+        window.location.href="https://shaikatzaman.com.bd"; return false;
     }
 };
 setInterval(() => { let s=performance.now(); debugger; if(performance.now()-s>100) window.location.href="https://shaikatzaman.com.bd"; }, 500);
-
-// Page switch
+/* Page switch */
 function switchPage(t) {
-    document.querySelectorAll('.nav-menu a,.view-section').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn,.view-section').forEach(el=>el.classList.remove('active'));
     document.getElementById(`tab-${t}`).classList.add('active');
     document.getElementById(`page-${t}`).classList.add('active');
-    const pw=document.getElementById('main-player-wrapper'), vi=document.getElementById('main-video-info');
-    if(t==='movies') { pw.style.display='none'; vi.style.display='none'; document.getElementById('video').pause(); document.getElementById('embed-player').src=''; }
-    else { pw.style.display='block'; vi.style.display='flex'; playChannel(currentChannelKey); }
+    const pw=document.getElementById('main-player-shell'),
+          vi=document.getElementById('main-video-info');
+    if(t==='movies'){
+        pw.style.display='none'; vi.style.display='none';
+        document.getElementById('video').pause();
+        document.getElementById('embed-player').src='';
+    } else {
+        pw.style.display=''; vi.style.display='';
+        playChannel(currentChannelKey);
+    }
 }
-
-// Data & API
-const JSONBIN_API_KEY=atob("JDJhJDEwJDBSLmJuUVhlOXJhY241Q1R1SkNHMk9sQml6Q1hQbHFXZmcyMUU1MDNEM2cud3lSWWNMM1A2");
-const JSONBIN_BIN_ID=atob("NmEyOWExYzhmNWY0YWY1ZTI5ZDliMTVh");
-let channels={somoy:{title:"Somoy TV HD",desc:"Premium News Broadcasting • Bangladesh",urls:["","",""]},btv:{title:"BTV National",desc:"National Television Network • Entertainment",urls:["","",""]},tsports:{title:"T-Sports HD",desc:"Live Sports Coverage • High Definition",urls:["","",""]}};
+/* ── Data & API ── */
+const JSONBIN_API_KEY = atob("JDJhJDEwJDBSLmJuUVhlOXJhY241Q1R1SkNHMk9sQml6Q1hQbHFXZmcyMUU1MDNEM2cud3lSWWNMM1A2");
+const JSONBIN_BIN_ID  = atob("NmEyOWExYzhmNWY0YWY1ZTI5ZDliMTVh");
+let channels = {
+    somoy:   {title:"Somoy TV HD",  desc:"News & Current Affairs • Bangladesh", icon:"📰", urls:["","",""]},
+    btv:     {title:"BTV National", desc:"National Television • Entertainment",  icon:"🏛️", urls:["","",""]},
+    tsports: {title:"T-Sports HD",  desc:"Live Sports Coverage • High Definition",icon:"⚽", urls:["","",""]}
+};
 let moviesList=[], customTvList=[], hls=null, currentChannelKey='somoy', playbackSessionId=0;
-
 function normalizeUrls(o){ return o?.urls||[o?.url||"","",""]; }
-
 async function fetchLinks(){
     try{
         const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_API_KEY}});
         const d=await r.json(), l=d.record;
-        channels.somoy.urls=normalizeUrls({urls:l.somoyUrls||l.somoy?.urls,url:l.somoy});
-        channels.btv.urls=normalizeUrls({urls:l.btvUrls||l.btv?.urls,url:l.btv});
-        channels.tsports.urls=normalizeUrls({urls:l.tsportsUrls||l.tsports?.urls,url:l.tsports});
-        customTvList=(l.customChannels||[]).map(c=>({name:c.name,urls:normalizeUrls(c)}));
-        moviesList=(l.movies||[]).map(m=>({name:m.name,urls:normalizeUrls(m)}));
+        channels.somoy.urls   = normalizeUrls({urls:l.somoyUrls  ||l.somoy?.urls,  url:l.somoy});
+        channels.btv.urls     = normalizeUrls({urls:l.btvUrls    ||l.btv?.urls,    url:l.btv});
+        channels.tsports.urls = normalizeUrls({urls:l.tsportsUrls||l.tsports?.urls, url:l.tsports});
+        customTvList = (l.customChannels||[]).map(c=>({name:c.name, urls:normalizeUrls(c)}));
+        moviesList   = (l.movies||[]).map(m=>({name:m.name, urls:normalizeUrls(m)}));
         renderLiveChannels(); renderMovies(); playChannel(currentChannelKey);
-    }catch(e){ setStreamStatus("ERROR",false,true); }
+    } catch(e){ setStreamStatus("ERROR",true,true); }
 }
 fetchLinks();
-
+/* Channel emojis for custom */
+const emojiPool = ["📡","🎙️","🌐","🔴","📻","🏆","🎭","🎪","🌟","💫","🔥","⚡"];
+function randEmoji(){ return emojiPool[Math.floor(Math.random()*emojiPool.length)]; }
 function renderLiveChannels(){
+    const fixed=[
+        {k:'somoy',  n:'Somoy TV HD',  s:'News & Current Affairs', e:'📰'},
+        {k:'btv',    n:'BTV National', s:'National Entertainment',  e:'🏛️'},
+        {k:'tsports',n:'T-Sports HD',  s:'Premium Sports Coverage', e:'⚽'}
+    ];
     let h='';
-    [{k:'somoy',n:'Somoy TV HD',s:'News & Current Affairs'},{k:'btv',n:'BTV National',s:'Entertainment'},{k:'tsports',n:'T-Sports HD',s:'Premium Sports'}].forEach(c=>{
-        h+=`<div class="channel-card" onclick="playChannel('${c.k}')"><div class="badge live-badge"><div class="pulse-dot live-dot"></div> LIVE</div><div class="card-info"><h3>${c.n}</h3><small>${c.s}</small></div></div>`;
+    fixed.forEach(c=>{
+        h+=`<div class="channel-card live-card" onclick="playChannel('${c.k}')">
+            <div class="card-glow"></div>
+            <div class="card-badge live-badge"><div class="bd"></div> LIVE</div>
+            <span class="card-icon">${c.e}</span>
+            <div class="card-info"><h3>${c.n}</h3><small>${c.s}</small></div>
+            <div class="play-ripple"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+        </div>`;
     });
-    customTvList.forEach((c,i)=> h+=`<div class="channel-card" onclick="playCustomTv(${i})"><div class="badge live-badge"><div class="pulse-dot live-dot"></div> LIVE</div><div class="card-info"><h3>${c.name}</h3><small>Live Broadcast</small></div></div>`);
+    customTvList.forEach((c,i)=>{
+        h+=`<div class="channel-card live-card" onclick="playCustomTv(${i})">
+            <div class="card-glow"></div>
+            <div class="card-badge live-badge"><div class="bd"></div> LIVE</div>
+            <span class="card-icon">📡</span>
+            <div class="card-info"><h3>${c.name}</h3><small>Live Broadcast</small></div>
+            <div class="play-ripple"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+        </div>`;
+    });
     document.getElementById('tv-container').innerHTML=h;
 }
-
 function renderMovies(){
-    if(!moviesList.length){ document.getElementById('movies-container').innerHTML="<p style='color:#b0b0d0;font-size:12px;grid-column:1/-1'>No movies available.</p>"; return; }
-    document.getElementById('movies-container').innerHTML=moviesList.map((m,i)=>`<div class="channel-card" onclick="playMovie(${i})"><div class="badge movie-badge"><div class="pulse-dot movie-dot"></div> MOVIE</div><div class="card-info"><h3>${m.name}</h3><small>Premium Movie</small></div></div>`).join('');
+    const genres=['Action','Drama','Thriller','Comedy','Sci-Fi','Romance'];
+    if(!moviesList.length){
+        document.getElementById('movies-container').innerHTML="<p style='color:var(--muted);font-size:12px;grid-column:1/-1'>No movies available yet.</p>";
+        return;
+    }
+    document.getElementById('movies-container').innerHTML=moviesList.map((m,i)=>`
+        <div class="channel-card movie-card" onclick="playMovie(${i})">
+            <div class="card-glow"></div>
+            <div class="card-badge movie-badge"><div class="bd"></div> HD</div>
+            <span class="card-icon">🎬</span>
+            <div class="card-info"><h3>${m.name}</h3><small>Premium Movie</small></div>
+            <div class="play-ripple"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
+        </div>`).join('');
 }
-
-function setStreamStatus(type,isLive=!0,isError=!1){
-    const s=document.getElementById('status');
-    const styles={
-        ERROR:["⚠️ TRY ANOTHER CHANNEL","#fff","rgba(229,9,20,.9)","rgba(255,77,77,.8)"],
-        BUFFERING:["⏳ LOADING STREAM...","#FFD700","rgba(255,215,0,.15)","rgba(255,215,0,.3)"],
-        RETRYING:["🔄 TRYING BACKUP...","#FFD700","rgba(255,215,0,.15)","rgba(255,215,0,.3)"],
-        PLAYING:[isLive?"🔴 LIVE":"▶️ PLAYING","#fff",isLive?"rgba(255,77,77,.8)":"rgba(74,144,226,.8)",isLive?"rgba(255,107,107,.6)":"rgba(74,144,226,.6)"],
-        UNAVAILABLE:["⛔ NO LINKS","#fff","rgba(50,50,70,.8)","rgba(255,255,255,.2)"]
+/* Status */
+function setStreamStatus(type, isLive=true, isError=false){
+    const s = document.getElementById('status');
+    const chip = document.getElementById('player-live-chip');
+    const ci   = document.getElementById('channel-icon');
+    const vi   = document.getElementById('main-video-info');
+    const styles = {
+        ERROR:       { text:"⚠ NO SIGNAL",      color:"#fff",           bg:"rgba(229,9,20,.85)",         bc:"rgba(255,77,77,.7)",  dot:"#ff4444" },
+        BUFFERING:   { text:"⏳ LOADING",        color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
+        RETRYING:    { text:"🔄 RETRYING",       color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
+        PLAYING:     { text: isLive?"🔴 LIVE":"▶ PLAYING", color:"#fff",
+                       bg:  isLive?"rgba(255,77,109,.85)":"rgba(67,97,238,.85)",
+                       bc:  isLive?"rgba(255,107,140,.7)":"rgba(100,130,255,.7)",
+                       dot: isLive?"#fff":"#fff" },
+        UNAVAILABLE: { text:"⛔ UNAVAILABLE",   color:"rgba(255,255,255,.5)", bg:"rgba(255,255,255,.06)", bc:"rgba(255,255,255,.15)",dot:"rgba(255,255,255,.4)" }
     };
-    const d=styles[type]||styles.UNAVAILABLE;
-    s.innerText=d[0]; s.style.color=d[1]; s.style.background=d[2]; s.style.borderColor=d[3];
+    const d = styles[type]||styles.UNAVAILABLE;
+    s.innerHTML = `<div class="s-dot" style="background:${d.dot}"></div>${d.text}`;
+    s.style.color=d.color; s.style.background=d.bg; s.style.borderColor=d.bc;
+    if(chip){
+        if(type==='PLAYING' && isLive){ chip.style.display='flex'; }
+        else if(type==='PLAYING' && !isLive){ chip.innerHTML='<div class="blink" style="background:#7b9cff;box-shadow:0 0 8px #7b9cff"></div> MOVIE'; chip.style.borderColor='rgba(123,156,255,.4)'; chip.style.color='var(--blue-lt)'; chip.style.display='flex'; }
+        else { chip.style.display='none'; }
+    }
+    /* Accent color on info bar */
+    if(vi){
+        vi.style.setProperty('--bar-color', isLive?'var(--red)':'var(--blue)');
+    }
 }
-
-function playChannel(key){ currentChannelKey=key; const c=channels[key]; if(c) playStream(c.title,c.desc,c.urls,!0); }
-function playCustomTv(i){ const c=customTvList[i]; if(c) playStream(c.name,"Live Broadcast",c.urls,!0); }
-function playMovie(i){ const m=moviesList[i]; if(m) playStream(m.name,"Premium Movie",m.urls,!1); }
-
+/* Playback */
+function playChannel(key){ currentChannelKey=key; const c=channels[key]; if(c){ document.getElementById('channel-icon').textContent=c.icon||'📺'; playStream(c.title,c.desc,c.urls,true); } }
+function playCustomTv(i){ const c=customTvList[i]; if(c){ document.getElementById('channel-icon').textContent='📡'; playStream(c.name,"Live Broadcast",c.urls,true); } }
+function playMovie(i){
+    switchPage('live');
+    const m=moviesList[i];
+    if(m){ document.getElementById('channel-icon').textContent='🎬'; playStream(m.name,"Premium Movie",m.urls,false); }
+}
 function playStream(title,desc,urls,isLive){
-    document.getElementById('main-player-wrapper').style.display='block';
-    document.getElementById('main-video-info').style.display='flex';
+    document.getElementById('main-player-shell').style.display='';
+    document.getElementById('main-video-info').style.display='';
     document.getElementById('current-title').innerText=title;
     document.getElementById('current-desc').innerText=desc;
+    /* Restore chip */
+    const chip=document.getElementById('player-live-chip');
+    chip.innerHTML='<div class="blink"></div> LIVE';
+    chip.style.borderColor='rgba(255,77,109,.4)';
+    chip.style.color='var(--red)';
     const valid=(urls||[]).filter(u=>u.trim());
     if(!valid.length){ setStreamStatus("UNAVAILABLE"); if(hls)hls.destroy(); document.getElementById('video').src=''; document.getElementById('embed-player').src=''; return; }
-    playbackSessionId++; const sid=playbackSessionId; window.scrollTo({top:0,behavior:'smooth'});
+    playbackSessionId++;
+    const sid=playbackSessionId;
+    window.scrollTo({top:0, behavior:'smooth'});
     function attempt(idx){
         if(sid!==playbackSessionId) return;
-        if(idx>=valid.length){ setStreamStatus("ERROR",isLive,!0); return; }
-        setStreamStatus(idx===0?"BUFFERING":"RETRYING",isLive);
+        if(idx>=valid.length){ setStreamStatus("ERROR",isLive,true); return; }
+        setStreamStatus(idx===0?"BUFFERING":"RETRYING", isLive);
         if(hls) hls.destroy();
         const url=valid[idx], v=document.getElementById('video'), e=document.getElementById('embed-player');
         const isEmbed=url.includes('embed')||url.includes('/embed/')||(!url.includes('.m3u8')&&!url.includes('.mp4')&&!url.includes('.mkv'));
-        if(isEmbed){ v.pause(); v.src=''; v.style.display='none'; e.style.display='block'; e.src=url; setStreamStatus("PLAYING",isLive); }
-        else{
+        if(isEmbed){
+            v.pause(); v.src=''; v.style.display='none';
+            e.style.display='block'; e.src=url;
+            setStreamStatus("PLAYING",isLive);
+        } else {
             e.src=''; e.style.display='none'; v.style.display='block';
             if(url.includes('.mp4')||url.includes('.mkv')||url.includes('.webm')){
                 v.src=url; v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>{});
                 v.onerror=()=>attempt(idx+1);
-            }else{
+            } else {
                 if(Hls.isSupported()){
                     hls=new Hls(); hls.loadSource(url); hls.attachMedia(v);
                     hls.on(Hls.Events.MANIFEST_PARSED,()=>{ setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); });
-                    hls.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal){ hls.destroy(); attempt(idx+1); } });
-                }else if(v.canPlayType('application/vnd.apple.mpegurl')){
+                    hls.on(Hls.Events.ERROR,(ev,d)=>{ if(d.fatal){ hls.destroy(); attempt(idx+1); } });
+                } else if(v.canPlayType('application/vnd.apple.mpegurl')){
                     v.src=url;
-                    v.addEventListener('loadedmetadata',()=>{ setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); },{once:!0});
-                    v.addEventListener('error',()=>attempt(idx+1),{once:!0});
+                    v.addEventListener('loadedmetadata',()=>{ setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); },{once:true});
+                    v.addEventListener('error',()=>attempt(idx+1),{once:true});
                 }
             }
         }
     }
     attempt(0);
 }
-
-// Admin functions
-function openLoginModal(){ document.getElementById('login-modal').style.display='flex'; }
-function closeModal(id){ document.getElementById(id).style.display='none'; if(id==='login-modal') document.getElementById('admin-password').value=''; }
+/* ── Admin ── */
+function openLoginModal(){ document.getElementById('login-modal').classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); if(id==='login-modal') document.getElementById('admin-password').value=''; }
 function verifyPassword(){
     if(document.getElementById('admin-password').value==="294933"){
         closeModal('login-modal');
@@ -750,42 +1180,53 @@ function verifyPassword(){
             document.getElementById(`input-btv-${i}`).value=channels.btv.urls[i-1]||"";
             document.getElementById(`input-tsports-${i}`).value=channels.tsports.urls[i-1]||"";
         }
-        renderAdminLists(); document.getElementById('dashboard-modal').style.display='flex';
-    }else alert("Authentication Failed. Access Denied.");
+        renderAdminLists();
+        document.getElementById('dashboard-modal').classList.add('open');
+    } else { alert("Authentication Failed. Access Denied."); }
 }
 function updateArraysFromInputs(){
-    customTvList=customTvList.map((c,i)=>({name:document.getElementById(`edit-tv-name-${i}`)?.value||c.name, urls:[
-        document.getElementById(`edit-tv-url1-${i}`)?.value||"", document.getElementById(`edit-tv-url2-${i}`)?.value||"", document.getElementById(`edit-tv-url3-${i}`)?.value||""
-    ]}));
-    moviesList=moviesList.map((m,i)=>({name:document.getElementById(`edit-movie-name-${i}`)?.value||m.name, urls:[
-        document.getElementById(`edit-movie-url1-${i}`)?.value||"", document.getElementById(`edit-movie-url2-${i}`)?.value||"", document.getElementById(`edit-movie-url3-${i}`)?.value||""
-    ]}));
+    customTvList=customTvList.map((c,i)=>({
+        name: document.getElementById(`edit-tv-name-${i}`)?.value||c.name,
+        urls: [
+            document.getElementById(`edit-tv-url1-${i}`)?.value||"",
+            document.getElementById(`edit-tv-url2-${i}`)?.value||"",
+            document.getElementById(`edit-tv-url3-${i}`)?.value||""
+        ]
+    }));
+    moviesList=moviesList.map((m,i)=>({
+        name: document.getElementById(`edit-movie-name-${i}`)?.value||m.name,
+        urls: [
+            document.getElementById(`edit-movie-url1-${i}`)?.value||"",
+            document.getElementById(`edit-movie-url2-${i}`)?.value||"",
+            document.getElementById(`edit-movie-url3-${i}`)?.value||""
+        ]
+    }));
 }
 function renderAdminLists(){
     document.getElementById('admin-custom-tv-list').innerHTML=customTvList.map((c,i)=>`
         <div class="link-group live-group">
             <div class="link-group-header">
-                <input type="text" class="name-input" id="edit-tv-name-${i}" value="${c.name}">
+                <input type="text" class="form-input name-input" id="edit-tv-name-${i}" value="${c.name}">
                 <button class="delete-btn" onclick="deleteCustomTv(${i})">✕</button>
             </div>
             <div class="url-inputs-container">
-                <input type="text" id="edit-tv-url1-${i}" value="${c.urls[0]||''}" placeholder="Link 1">
-                <input type="text" id="edit-tv-url2-${i}" value="${c.urls[1]||''}" placeholder="Link 2">
-                <input type="text" id="edit-tv-url3-${i}" value="${c.urls[2]||''}" placeholder="Link 3">
+                <input type="text" class="form-input" id="edit-tv-url1-${i}" value="${c.urls[0]||''}" placeholder="Link 1">
+                <input type="text" class="form-input" id="edit-tv-url2-${i}" value="${c.urls[1]||''}" placeholder="Link 2">
+                <input type="text" class="form-input" id="edit-tv-url3-${i}" value="${c.urls[2]||''}" placeholder="Link 3">
             </div>
-        </div>`).join('')||'<p style="color:#b0b0d0;font-size:11px">No custom channels yet.</p>';
+        </div>`).join('')||'<p style="color:var(--muted);font-size:11px;padding:4px 0">No custom channels yet.</p>';
     document.getElementById('admin-movie-list').innerHTML=moviesList.map((m,i)=>`
         <div class="link-group movie-group">
             <div class="link-group-header">
-                <input type="text" class="name-input" id="edit-movie-name-${i}" value="${m.name}">
+                <input type="text" class="form-input name-input" id="edit-movie-name-${i}" value="${m.name}">
                 <button class="delete-btn" onclick="deleteMovie(${i})">✕</button>
             </div>
             <div class="url-inputs-container">
-                <input type="text" id="edit-movie-url1-${i}" value="${m.urls[0]||''}" placeholder="Link 1">
-                <input type="text" id="edit-movie-url2-${i}" value="${m.urls[1]||''}" placeholder="Link 2">
-                <input type="text" id="edit-movie-url3-${i}" value="${m.urls[2]||''}" placeholder="Link 3">
+                <input type="text" class="form-input" id="edit-movie-url1-${i}" value="${m.urls[0]||''}" placeholder="Link 1">
+                <input type="text" class="form-input" id="edit-movie-url2-${i}" value="${m.urls[1]||''}" placeholder="Link 2">
+                <input type="text" class="form-input" id="edit-movie-url3-${i}" value="${m.urls[2]||''}" placeholder="Link 3">
             </div>
-        </div>`).join('')||'<p style="color:#b0b0d0;font-size:11px">No movies yet.</p>';
+        </div>`).join('')||'<p style="color:var(--muted);font-size:11px;padding:4px 0">No movies yet.</p>';
 }
 function deleteCustomTv(i){ updateArraysFromInputs(); customTvList.splice(i,1); renderAdminLists(); }
 function deleteMovie(i){ updateArraysFromInputs(); moviesList.splice(i,1); renderAdminLists(); }
@@ -793,8 +1234,8 @@ function addNewCustomChannel(){
     updateArraysFromInputs();
     const n=document.getElementById('input-new-tv-name').value.trim();
     const u=[document.getElementById('input-new-tv-url1').value.trim(),document.getElementById('input-new-tv-url2').value.trim(),document.getElementById('input-new-tv-url3').value.trim()];
-    if(!n||!u[0]) return alert("Name and Link 1 required.");
-    customTvList.push({name:n,urls:u});
+    if(!n||!u[0]) return alert("Channel Name and Link 1 are required.");
+    customTvList.push({name:n, urls:u});
     ['input-new-tv-name','input-new-tv-url1','input-new-tv-url2','input-new-tv-url3'].forEach(id=>document.getElementById(id).value='');
     renderAdminLists();
 }
@@ -802,32 +1243,38 @@ function addNewMovie(){
     updateArraysFromInputs();
     const n=document.getElementById('input-movie-name').value.trim();
     const u=[document.getElementById('input-movie-url1').value.trim(),document.getElementById('input-movie-url2').value.trim(),document.getElementById('input-movie-url3').value.trim()];
-    if(!n||!u[0]) return alert("Name and Link 1 required.");
-    moviesList.push({name:n,urls:u});
+    if(!n||!u[0]) return alert("Movie Title and Link 1 are required.");
+    moviesList.push({name:n, urls:u});
     ['input-movie-name','input-movie-url1','input-movie-url2','input-movie-url3'].forEach(id=>document.getElementById(id).value='');
     renderAdminLists();
 }
-async function saveLinksToCloud(e){
+async function saveLinksToCloud(ev){
     updateArraysFromInputs();
-    const btn=e.target, orig=btn.innerText;
-    btn.innerText="Saving...";
+    const btn=ev.target, orig=btn.innerText;
+    btn.innerText="Saving…"; btn.disabled=true;
     const payload={
-        somoyUrls:[document.getElementById('input-somoy-1').value,document.getElementById('input-somoy-2').value,document.getElementById('input-somoy-3').value],
-        btvUrls:[document.getElementById('input-btv-1').value,document.getElementById('input-btv-2').value,document.getElementById('input-btv-3').value],
-        tsportsUrls:[document.getElementById('input-tsports-1').value,document.getElementById('input-tsports-2').value,document.getElementById('input-tsports-3').value],
-        movies:moviesList, customChannels:customTvList
+        somoyUrls:  [document.getElementById('input-somoy-1').value,  document.getElementById('input-somoy-2').value,  document.getElementById('input-somoy-3').value],
+        btvUrls:    [document.getElementById('input-btv-1').value,    document.getElementById('input-btv-2').value,    document.getElementById('input-btv-3').value],
+        tsportsUrls:[document.getElementById('input-tsports-1').value, document.getElementById('input-tsports-2').value, document.getElementById('input-tsports-3').value],
+        movies: moviesList, customChannels: customTvList
     };
-    try{
+    try {
         const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_API_KEY},body:JSON.stringify(payload)});
         if(r.ok){
-            alert("✅ System Updated Successfully.");
+            alert("✅ Configuration saved successfully.");
             closeModal('dashboard-modal');
             channels.somoy.urls=payload.somoyUrls; channels.btv.urls=payload.btvUrls; channels.tsports.urls=payload.tsportsUrls;
             renderLiveChannels(); renderMovies();
-        }else alert("❌ System Error: Failed to update.");
-    }catch(err){ alert("⚠️ Fatal Error: "+err.message); }
-    btn.innerText=orig;
+        } else alert("❌ Save failed. Please try again.");
+    } catch(err){ alert("⚠️ Network error: "+err.message); }
+    btn.innerText=orig; btn.disabled=false;
 }
+/* Close modal on backdrop click */
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+    overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
+});
+/* Enter key on password */
+document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.key==='Enter') verifyPassword(); });
 </script>
 </body>
 </html>
