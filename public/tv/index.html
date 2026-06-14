@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaikat Zaman TV</title>
     <title>Shaikat Zaman's TV | Premium Streaming</title>
     <meta name="description" content="Premium live TV and movie streaming platform by Shaikat Zaman.">
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -805,10 +804,12 @@
             .section-title { font-size: 16px; }
             .modal-box { padding: 20px 16px; border-radius: 20px; }
         }
+        /* Mobile View Navigation Fixes */
         @media (max-width: 420px) {
-            .nav-center { gap: 0; }
-            .nav-btn span.btn-label { display: none; }
-            .nav-btn { padding: 8px 14px; }
+            .nav-center { gap: 4px; }
+            .nav-btn span.btn-label { display: block; } /* Show Text */
+            .nav-btn .pulse-dot { display: none; } /* Hide Dot */
+            .nav-btn { padding: 8px 14px; font-size: 11px; }
         }
         /* ── TOOLTIP ── */
         [data-tip] { position: relative; }
@@ -836,12 +837,8 @@
         }
     </style>
 </head>
-<body>placeholder</body>
-</html>
 <body>
-<!-- Aurora background -->
 <div class="aurora"><div class="aurora-c"></div></div>
-<!-- ── NAV ── -->
 <nav>
     <div class="logo">
         <div class="logo-icon">
@@ -865,7 +862,6 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
     </button>
 </nav>
-<!-- ── LOGIN MODAL ── -->
 <div class="modal-overlay" id="login-modal">
     <div class="modal-box" style="max-width:360px">
         <div class="modal-title">🔐 Admin Access</div>
@@ -876,7 +872,6 @@
         <button class="btn btn-ghost" onclick="closeModal('login-modal')">Cancel</button>
     </div>
 </div>
-<!-- ── DASHBOARD MODAL ── -->
 <div class="modal-overlay" id="dashboard-modal">
     <div class="modal-box">
         <div class="modal-title">⚙️ Stream Configuration</div>
@@ -933,9 +928,7 @@
         <button class="btn btn-ghost" onclick="closeModal('dashboard-modal')">Close</button>
     </div>
 </div>
-<!-- ── MAIN CONTENT ── -->
 <div class="container">
-    <!-- Player -->
     <div class="player-shell" id="main-player-shell">
         <div class="player-wrapper" id="main-player-wrapper">
             <div class="player-corner" id="player-corner">
@@ -947,7 +940,6 @@
             <iframe id="embed-player" allow="autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none"></iframe>
         </div>
     </div>
-    <!-- Info bar -->
     <div class="video-info" id="main-video-info">
         <div class="video-info-left">
             <div class="channel-icon" id="channel-icon">📺</div>
@@ -961,9 +953,7 @@
             CONNECTING
         </div>
     </div>
-    <!-- Scan line -->
     <div class="scroll-indicator"></div>
-    <!-- Live page -->
     <div id="page-live" class="view-section active">
         <div class="section-header">
             <div class="section-title">
@@ -975,7 +965,6 @@
             <div style="color:var(--muted);font-size:12px;grid-column:1/-1;padding:10px 0">Loading channels…</div>
         </div>
     </div>
-    <!-- Movies page -->
     <div id="page-movies" class="view-section">
         <div class="section-header">
             <div class="section-title">
@@ -988,11 +977,9 @@
         </div>
     </div>
 </div>
-<!-- ── FOOTER ── -->
 <footer>
     © 2026 <span>Shaikat Zaman</span> TV Platform &nbsp;·&nbsp; Encrypted Streaming Technology &nbsp;·&nbsp; All Rights Reserved
 </footer>
-<!-- ── SCRIPTS (original logic preserved exactly) ── -->
 <script>
 /* Anti‑inspect */
 document.oncontextmenu = e => e.preventDefault();
@@ -1002,6 +989,7 @@ document.onkeydown = e => {
     }
 };
 setInterval(() => { let s=performance.now(); debugger; if(performance.now()-s>100) window.location.href="https://shaikatzaman.com.bd"; }, 500);
+
 /* Page switch */
 function switchPage(t) {
     document.querySelectorAll('.nav-btn,.view-section').forEach(el=>el.classList.remove('active'));
@@ -1018,6 +1006,7 @@ function switchPage(t) {
         playChannel(currentChannelKey);
     }
 }
+
 /* ── Data & API ── */
 const JSONBIN_API_KEY = atob("JDJhJDEwJDBSLmJuUVhlOXJhY241Q1R1SkNHMk9sQml6Q1hQbHFXZmcyMUU1MDNEM2cud3lSWWNMM1A2");
 const JSONBIN_BIN_ID  = atob("NmEyOWExYzhmNWY0YWY1ZTI5ZDliMTVh");
@@ -1027,7 +1016,9 @@ let channels = {
     tsports: {title:"T-Sports HD",  desc:"Live Sports Coverage • High Definition",icon:"⚽", urls:["","",""]}
 };
 let moviesList=[], customTvList=[], hls=null, currentChannelKey='somoy', playbackSessionId=0;
+
 function normalizeUrls(o){ return o?.urls||[o?.url||"","",""]; }
+
 async function fetchLinks(){
     try{
         const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_API_KEY}});
@@ -1041,9 +1032,11 @@ async function fetchLinks(){
     } catch(e){ setStreamStatus("ERROR",true,true); }
 }
 fetchLinks();
+
 /* Channel emojis for custom */
 const emojiPool = ["📡","🎙️","🌐","🔴","📻","🏆","🎭","🎪","🌟","💫","🔥","⚡"];
 function randEmoji(){ return emojiPool[Math.floor(Math.random()*emojiPool.length)]; }
+
 function renderLiveChannels(){
     const fixed=[
         {k:'somoy',  n:'Somoy TV HD',  s:'News & Current Affairs', e:'📰'},
@@ -1071,8 +1064,8 @@ function renderLiveChannels(){
     });
     document.getElementById('tv-container').innerHTML=h;
 }
+
 function renderMovies(){
-    const genres=['Action','Drama','Thriller','Comedy','Sci-Fi','Romance'];
     if(!moviesList.length){
         document.getElementById('movies-container').innerHTML="<p style='color:var(--muted);font-size:12px;grid-column:1/-1'>No movies available yet.</p>";
         return;
@@ -1086,6 +1079,7 @@ function renderMovies(){
             <div class="play-ripple"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></div>
         </div>`).join('');
 }
+
 /* Status */
 function setStreamStatus(type, isLive=true, isError=false){
     const s = document.getElementById('status');
@@ -1110,41 +1104,51 @@ function setStreamStatus(type, isLive=true, isError=false){
         else if(type==='PLAYING' && !isLive){ chip.innerHTML='<div class="blink" style="background:#7b9cff;box-shadow:0 0 8px #7b9cff"></div> MOVIE'; chip.style.borderColor='rgba(123,156,255,.4)'; chip.style.color='var(--blue-lt)'; chip.style.display='flex'; }
         else { chip.style.display='none'; }
     }
-    /* Accent color on info bar */
     if(vi){
         vi.style.setProperty('--bar-color', isLive?'var(--red)':'var(--blue)');
     }
 }
+
 /* Playback */
 function playChannel(key){ currentChannelKey=key; const c=channels[key]; if(c){ document.getElementById('channel-icon').textContent=c.icon||'📺'; playStream(c.title,c.desc,c.urls,true); } }
 function playCustomTv(i){ const c=customTvList[i]; if(c){ document.getElementById('channel-icon').textContent='📡'; playStream(c.name,"Live Broadcast",c.urls,true); } }
+
+/* Fixed playMovie function: removed switchPage('live') so it stays on the movie tab */
 function playMovie(i){
-    switchPage('live');
     const m=moviesList[i];
-    if(m){ document.getElementById('channel-icon').textContent='🎬'; playStream(m.name,"Premium Movie",m.urls,false); }
+    if(m){ 
+        document.getElementById('channel-icon').textContent='🎬'; 
+        playStream(m.name,"Premium Movie",m.urls,false); 
+    }
 }
+
 function playStream(title,desc,urls,isLive){
     document.getElementById('main-player-shell').style.display='';
     document.getElementById('main-video-info').style.display='';
     document.getElementById('current-title').innerText=title;
     document.getElementById('current-desc').innerText=desc;
-    /* Restore chip */
+    
     const chip=document.getElementById('player-live-chip');
     chip.innerHTML='<div class="blink"></div> LIVE';
     chip.style.borderColor='rgba(255,77,109,.4)';
     chip.style.color='var(--red)';
+    
     const valid=(urls||[]).filter(u=>u.trim());
     if(!valid.length){ setStreamStatus("UNAVAILABLE"); if(hls)hls.destroy(); document.getElementById('video').src=''; document.getElementById('embed-player').src=''; return; }
+    
     playbackSessionId++;
     const sid=playbackSessionId;
     window.scrollTo({top:0, behavior:'smooth'});
+    
     function attempt(idx){
         if(sid!==playbackSessionId) return;
         if(idx>=valid.length){ setStreamStatus("ERROR",isLive,true); return; }
         setStreamStatus(idx===0?"BUFFERING":"RETRYING", isLive);
+        
         if(hls) hls.destroy();
         const url=valid[idx], v=document.getElementById('video'), e=document.getElementById('embed-player');
         const isEmbed=url.includes('embed')||url.includes('/embed/')||(!url.includes('.m3u8')&&!url.includes('.mp4')&&!url.includes('.mkv'));
+        
         if(isEmbed){
             v.pause(); v.src=''; v.style.display='none';
             e.style.display='block'; e.src=url;
@@ -1169,9 +1173,11 @@ function playStream(title,desc,urls,isLive){
     }
     attempt(0);
 }
+
 /* ── Admin ── */
 function openLoginModal(){ document.getElementById('login-modal').classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); if(id==='login-modal') document.getElementById('admin-password').value=''; }
+
 function verifyPassword(){
     if(document.getElementById('admin-password').value==="294933"){
         closeModal('login-modal');
@@ -1184,6 +1190,7 @@ function verifyPassword(){
         document.getElementById('dashboard-modal').classList.add('open');
     } else { alert("Authentication Failed. Access Denied."); }
 }
+
 function updateArraysFromInputs(){
     customTvList=customTvList.map((c,i)=>({
         name: document.getElementById(`edit-tv-name-${i}`)?.value||c.name,
@@ -1202,6 +1209,7 @@ function updateArraysFromInputs(){
         ]
     }));
 }
+
 function renderAdminLists(){
     document.getElementById('admin-custom-tv-list').innerHTML=customTvList.map((c,i)=>`
         <div class="link-group live-group">
@@ -1215,6 +1223,7 @@ function renderAdminLists(){
                 <input type="text" class="form-input" id="edit-tv-url3-${i}" value="${c.urls[2]||''}" placeholder="Link 3">
             </div>
         </div>`).join('')||'<p style="color:var(--muted);font-size:11px;padding:4px 0">No custom channels yet.</p>';
+        
     document.getElementById('admin-movie-list').innerHTML=moviesList.map((m,i)=>`
         <div class="link-group movie-group">
             <div class="link-group-header">
@@ -1228,8 +1237,10 @@ function renderAdminLists(){
             </div>
         </div>`).join('')||'<p style="color:var(--muted);font-size:11px;padding:4px 0">No movies yet.</p>';
 }
+
 function deleteCustomTv(i){ updateArraysFromInputs(); customTvList.splice(i,1); renderAdminLists(); }
 function deleteMovie(i){ updateArraysFromInputs(); moviesList.splice(i,1); renderAdminLists(); }
+
 function addNewCustomChannel(){
     updateArraysFromInputs();
     const n=document.getElementById('input-new-tv-name').value.trim();
@@ -1239,6 +1250,7 @@ function addNewCustomChannel(){
     ['input-new-tv-name','input-new-tv-url1','input-new-tv-url2','input-new-tv-url3'].forEach(id=>document.getElementById(id).value='');
     renderAdminLists();
 }
+
 function addNewMovie(){
     updateArraysFromInputs();
     const n=document.getElementById('input-movie-name').value.trim();
@@ -1248,6 +1260,7 @@ function addNewMovie(){
     ['input-movie-name','input-movie-url1','input-movie-url2','input-movie-url3'].forEach(id=>document.getElementById(id).value='');
     renderAdminLists();
 }
+
 async function saveLinksToCloud(ev){
     updateArraysFromInputs();
     const btn=ev.target, orig=btn.innerText;
@@ -1269,10 +1282,12 @@ async function saveLinksToCloud(ev){
     } catch(err){ alert("⚠️ Network error: "+err.message); }
     btn.innerText=orig; btn.disabled=false;
 }
+
 /* Close modal on backdrop click */
 document.querySelectorAll('.modal-overlay').forEach(overlay=>{
     overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
 });
+
 /* Enter key on password */
 document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.key==='Enter') verifyPassword(); });
 </script>
