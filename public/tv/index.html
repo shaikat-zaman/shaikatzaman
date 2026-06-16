@@ -1262,6 +1262,14 @@ function addNewMovie(){
 }
 
 async function saveLinksToCloud(ev){
+    // অটোমেটিকভাবে চেক করবে নতুন চ্যানেল বা মুভির ইনপুট বক্সে কোনো ডেটা আছে কি না
+    if(document.getElementById('input-new-tv-name').value.trim() !== '' && document.getElementById('input-new-tv-url1').value.trim() !== '') {
+        addNewCustomChannel();
+    }
+    if(document.getElementById('input-movie-name').value.trim() !== '' && document.getElementById('input-movie-url1').value.trim() !== '') {
+        addNewMovie();
+    }
+
     updateArraysFromInputs();
     const btn=ev.target, orig=btn.innerText;
     btn.innerText="Saving…"; btn.disabled=true;
@@ -1272,17 +1280,27 @@ async function saveLinksToCloud(ev){
         movies: moviesList, customChannels: customTvList
     };
     try {
-        const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_API_KEY},body:JSON.stringify(payload)});
+        const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`,{
+            method:'PUT',
+            headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_API_KEY},
+            body:JSON.stringify(payload)
+        });
         if(r.ok){
             alert("✅ Configuration saved successfully.");
             closeModal('dashboard-modal');
-            channels.somoy.urls=payload.somoyUrls; channels.btv.urls=payload.btvUrls; channels.tsports.urls=payload.tsportsUrls;
-            renderLiveChannels(); renderMovies();
-        } else alert("❌ Save failed. Please try again.");
-    } catch(err){ alert("⚠️ Network error: "+err.message); }
+            channels.somoy.urls=payload.somoyUrls; 
+            channels.btv.urls=payload.btvUrls; 
+            channels.tsports.urls=payload.tsportsUrls;
+            renderLiveChannels(); 
+            renderMovies();
+        } else {
+            alert("❌ Save failed. Please try again.");
+        }
+    } catch(err){ 
+        alert("⚠️ Network error: "+err.message); 
+    }
     btn.innerText=orig; btn.disabled=false;
 }
-
 /* Close modal on backdrop click */
 document.querySelectorAll('.modal-overlay').forEach(overlay=>{
     overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
