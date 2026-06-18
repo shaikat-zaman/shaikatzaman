@@ -6,6 +6,7 @@
     <title>Shaikat Zaman's TV | Premium Streaming</title>
     <meta name="description" content="Premium live TV and movie streaming platform by Shaikat Zaman.">
     
+    <!-- Streaming Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dashjs/3.2.2/dash.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest"></script>
@@ -1036,10 +1037,6 @@ async function fetchLinks(){
 }
 fetchLinks();
 
-/* Channel emojis for custom */
-const emojiPool = ["📡","🎙️","🌐","📻","🎭"];
-function randEmoji(){ return emojiPool[Math.floor(Math.random()*emojiPool.length)]; }
-
 function renderLiveChannels(){
     const fixed=[
         {k:'somoy',  n:'Somoy TV HD',  s:'News & Current Affairs', e:'📡'},
@@ -1173,14 +1170,13 @@ function playStream(title,desc,urls,isLive){
         const u = url.toLowerCase();
         const isM3u8 = u.includes('.m3u8');
         const isMpd = u.includes('.mpd');
-        const isTs = u.includes('.ts');
+        const isTs = u.includes('.ts') || u.includes('.ts?');
         const isVideoExt = u.includes('.mp4') || u.includes('.mkv') || u.includes('.webm') || u.includes('.ogg');
         
-        // If the URL has an explicit embed keyword, or is a generic API/Play path WITHOUT any stream extensions
         const isEmbed = u.includes('/embed') || u.includes('iframe') || (u.includes('/play/') && !isM3u8 && !isMpd && !isTs && !isVideoExt) || (!isM3u8 && !isMpd && !isTs && !isVideoExt);
         
         if(isEmbed && !isVideoExt){
-            // Embed or generic direct stream link via API page
+            // Embed or generic direct stream link
             v.style.display='none';
             e.style.display='block'; 
             e.src=url;
@@ -1214,14 +1210,43 @@ function playStream(title,desc,urls,isLive){
                 } else attempt(idx+1);
             } 
             else if(isTs) {
-                // MPEG-TS (.ts) Support
-                if(typeof mpegts !== 'undefined' && mpegts.getFeatureList().mseLivePlayback){
-                    tsPlayer = mpegts.createPlayer({ type: 'mse', isLive: isLive, url: url });
-                    tsPlayer.attachMediaElement(v);
-                    tsPlayer.load();
-                    tsPlayer.play().then(() => setStreamStatus("PLAYING",isLive)).catch(() => attempt(idx+1));
-                    tsPlayer.on(mpegts.Events.ERROR, () => attempt(idx+1));
-                } else attempt(idx+1);
+                // MPEG-TS (.ts) Support with Native Fallback
+                if(typeof mpegts !== 'undefined' && mpegts.isSupported()){
+                    try {
+                        tsPlayer = mpegts.createPlayer({
+                            type: 'mpegts',  // <-- Updated to correct raw TS type
+                            isLive: isLive,
+                            url: url
+                        });
+                        tsPlayer.attachMediaElement(v);
+                        tsPlayer.load();
+                        
+                        let isFailed = false;
+                        tsPlayer.play().then(() => {
+                            setStreamStatus("PLAYING", isLive);
+                        }).catch(() => {
+                            // Native Fallback
+                            isFailed = true;
+                            v.src = url;
+                            v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                        });
+
+                        tsPlayer.on(mpegts.Events.ERROR, () => {
+                            if(!isFailed){
+                                isFailed = true;
+                                tsPlayer.destroy();
+                                v.src = url;
+                                v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                            }
+                        });
+                    } catch(err) {
+                        v.src = url;
+                        v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                    }
+                } else {
+                    v.src = url;
+                    v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(() => attempt(idx+1));
+                }
             } 
             else {
                 // Native Supported Video Formats (MP4, MKV, WEBM)
