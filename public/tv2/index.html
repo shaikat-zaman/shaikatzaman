@@ -84,9 +84,23 @@
         .badge-hd::after { content: 'HD'; position: absolute; top: -6px; right: -4px; background: #00d2ff; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
         .badge-4k::after { content: '4K'; position: absolute; top: -6px; right: -4px; background: #FFD700; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(255,215,0,0.5); }
 
+        /* ================= MOBILE RESPONSIVE TWEAKS ================= */
         @media (max-width:768px){
-            .server-box{top:auto;bottom:80px;right:50%;transform:translateX(50%);max-width:95%;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch}
-            .server-box::-webkit-scrollbar{display:none}.server-btn{white-space:nowrap; margin-top:5px;}
+            /* Fixed Server Box Alignment */
+            .server-box {
+                top: auto;
+                bottom: 80px;
+                left: 15px;
+                right: 15px;
+                transform: none;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .server-box::-webkit-scrollbar { display:none; }
+            .server-btn { white-space:nowrap; margin-top:5px; }
             
             .video-js .vjs-control-bar{width:96%!important;bottom:15px!important;height:48px!important;padding:0 5px!important}
             .video-js .vjs-button{width:30px!important;height:30px!important;margin:0 2px!important}
@@ -133,18 +147,7 @@
     const isCounterEnabled = true;
     const baseViewsAmount = 1366;
 
-    const nukePage = () => { document.body.innerHTML = ''; document.body.style.backgroundColor = 'black'; document.head.innerHTML = ''; };
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('keydown', e => {
-        if (123 === e.keyCode || (e.ctrlKey && e.shiftKey && (73 === e.keyCode || 74 === e.keyCode || 67 === e.keyCode)) || (e.ctrlKey && 85 === e.keyCode)) {
-            e.preventDefault();
-            nukePage();
-        }
-    });
-    window.addEventListener('resize', () => {
-        const e = window.outerWidth - window.innerWidth, n = window.outerHeight - window.innerHeight;
-        (e > 160 || n > 160) && nukePage();
-    });
+    // Removed aggressive anti-inspect scripts (nukePage) that were causing issues with fullscreen exit/screen rotation.
 
     var hlsFluid = null;
     var fluidPlayerInstance = null;
@@ -211,6 +214,13 @@
                     setTimeout(updateCounter, 3e3 + 4e3 * Math.random());
                 }
                 updateCounter();
+            }
+        });
+
+        // Ensure playback continues when exiting fullscreen
+        player.on('fullscreenchange', function() {
+            if (!player.isFullscreen()) {
+                player.play().catch(e => console.log("Failed to resume after fullscreen exit:", e));
             }
         });
 
