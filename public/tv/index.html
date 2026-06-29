@@ -10,16 +10,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dashjs/3.2.2/dash.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest"></script>
 
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            var(--red):      #cc0000;
-            --red-dark: #8b0000;
-            --blue:     #000080;
-            --blue-lt:  #4d4dff;
+            --red:      #ff4d6d;
+            --red-dark: #c9184a;
+            --blue:     #4361ee;
+            --blue-lt:  #7b9cff;
             --gold:     #ffd166;
             --green:    #06d6a0;
             --bg:       #07071a;
@@ -68,14 +65,14 @@
         }
         .aurora::after {
             width: 600px; height: 600px;
-            background: radial-gradient(circle, var(--red-dark) 0%, transparent 70%);
+            background: radial-gradient(circle, #c9184a 0%, transparent 70%);
             bottom: -150px; right: -100px;
             animation-delay: -10s;
             animation-duration: 18s;
         }
         .aurora-c {
             width: 500px; height: 500px;
-            background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+            background: radial-gradient(circle, #023e8a 0%, transparent 70%);
             top: 40%; left: 50%;
             transform: translate(-50%,-50%);
             animation-delay: -5s;
@@ -135,7 +132,7 @@
             border-radius: 9px;
             background: linear-gradient(135deg, var(--red-dark), var(--red));
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 16px rgba(139,0,0,.5);
+            box-shadow: 0 4px 16px rgba(201,24,74,.5);
             flex-shrink: 0;
         }
         .logo-icon svg { width:16px; height:16px; fill:#fff; }
@@ -185,12 +182,12 @@
         .nav-btn.active.live-btn {
             background: linear-gradient(135deg, var(--red), var(--red-dark));
             color: #fff;
-            box-shadow: 0 4px 20px rgba(204,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2);
+            box-shadow: 0 4px 20px rgba(255,77,109,.5), inset 0 1px 0 rgba(255,255,255,.2);
         }
         .nav-btn.active.movie-btn {
             background: linear-gradient(135deg, var(--blue), #3a0ca3);
             color: #fff;
-            box-shadow: 0 4px 20px rgba(0,0,128,.5), inset 0 1px 0 rgba(255,255,255,.2);
+            box-shadow: 0 4px 20px rgba(67,97,238,.5), inset 0 1px 0 rgba(255,255,255,.2);
         }
         .pulse-dot {
             width: 7px; height: 7px;
@@ -284,7 +281,7 @@
             gap: 6px;
             background: rgba(0,0,0,.6);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(204,0,0,.4);
+            border: 1px solid rgba(255,77,109,.4);
             border-radius: 50px;
             padding: 5px 12px 5px 8px;
             font-size: 9.5px;
@@ -412,13 +409,13 @@
             border-radius: 50px;
         }
         .live-pill {
-            background: rgba(204,0,0,.15);
-            border: 1px solid rgba(204,0,0,.3);
+            background: rgba(255,77,109,.15);
+            border: 1px solid rgba(255,77,109,.3);
             color: var(--red);
         }
         .movie-pill {
-            background: rgba(0,0,128,.15);
-            border: 1px solid rgba(0,0,128,.3);
+            background: rgba(67,97,238,.15);
+            border: 1px solid rgba(67,97,238,.3);
             color: var(--blue-lt);
         }
         /* ── CHANNEL GRID ── */
@@ -499,8 +496,8 @@
             padding: 4px 10px;
             border-radius: 30px;
         }
-        .live-badge  { background: rgba(204,0,0,.18); border:1px solid rgba(204,0,0,.3); color: var(--red); }
-        .movie-badge { background: rgba(0,0,128,.18); border:1px solid rgba(0,0,128,.3); color: var(--blue-lt); }
+        .live-badge  { background: rgba(255,77,109,.18); border:1px solid rgba(255,77,109,.3); color: var(--red); }
+        .movie-badge { background: rgba(67,97,238,.18); border:1px solid rgba(67,97,238,.3); color: var(--blue-lt); }
         .card-badge .bd {
             width: 6px; height: 6px;
             border-radius: 50%;
@@ -659,9 +656,9 @@
         }
         .form-input::placeholder { color: rgba(255,255,255,.25); }
         .form-input:focus {
-            border-color: rgba(204,0,0,.6);
-            background: rgba(204,0,0,.06);
-            box-shadow: 0 0 0 3px rgba(204,0,0,.12);
+            border-color: rgba(255,77,109,.6);
+            background: rgba(255,77,109,.06);
+            box-shadow: 0 0 0 3px rgba(255,77,109,.12);
         }
         .btn {
             display: block;
@@ -681,9 +678,9 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--red), var(--red-dark));
             color: #fff;
-            box-shadow: 0 8px 24px rgba(139,0,0,.4);
+            box-shadow: 0 8px 24px rgba(201,24,74,.4);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(139,0,0,.6); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,24,74,.6); }
         .btn-primary:active { transform: scale(.97); }
         .btn-ghost {
             background: rgba(255,255,255,.06);
@@ -726,8 +723,8 @@
             transition: border-color .3s;
         }
         .link-group:hover { border-left-color: rgba(255,255,255,.3); }
-        .link-group.live-group  { border-left-color: rgba(204,0,0,.5); }
-        .link-group.movie-group { border-left-color: rgba(0,0,128,.5); }
+        .link-group.live-group  { border-left-color: rgba(255,77,109,.5); }
+        .link-group.movie-group { border-left-color: rgba(67,97,238,.5); }
         .link-group-header {
             display: flex;
             align-items: center;
@@ -746,8 +743,8 @@
         .delete-btn {
             width: 34px; height: 34px;
             border-radius: var(--radius-sm);
-            border: 1px solid rgba(204,0,0,.25);
-            background: rgba(204,0,0,.1);
+            border: 1px solid rgba(255,77,109,.25);
+            background: rgba(255,77,109,.1);
             color: var(--red);
             cursor: pointer;
             font-size: 16px;
@@ -755,7 +752,7 @@
             transition: all .3s;
             flex-shrink: 0;
         }
-        .delete-btn:hover { background: var(--red); color: #fff; box-shadow: 0 0 14px rgba(204,0,0,.5); }
+        .delete-btn:hover { background: var(--red); color: #fff; box-shadow: 0 0 14px rgba(255,77,109,.5); }
         .add-new-box {
             border: 1px dashed rgba(255,255,255,.15);
             border-radius: var(--radius);
@@ -832,6 +829,7 @@
             opacity: 1;
             transform: translateX(-50%) scale(1);
         }
+
         /* ── TOP ALERT BANNER ── */
         .match-alert-banner {
             position: fixed;
@@ -843,11 +841,11 @@
             font-weight: 700;
             font-size: 13px;
             z-index: 9999;
-            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
             animation: vanishBanner 0.5s ease-in 5s forwards;
             font-family: 'Inter', sans-serif;
             letter-spacing: 0.5px;
-            pointer-events: none; 
+            pointer-events: none; /* Allows clicking through after it's hidden */
         }
         @keyframes vanishBanner {
             0% { transform: translateY(0); opacity: 1; }
@@ -858,7 +856,7 @@
 <body>
 
 <div class="match-alert-banner" id="matchAlertBanner">
-    📢 সার্ভার ম্যাচ শুরু হওয়ার আগেই চালু হয়ে যাবে।তাই এখন শুধু চিল করুন, পপকর্ন রেডি রাখুন, আর ম্যাচ উপভোগের অপেক্ষা করুন!
+    📢 সার্ভার ম্যাচ শুরু হওয়ার আগেই চালু হয়ে যাবে।তাই এখন শুধু চিল করুন, পপকর্ন রেডি রাখুন, আর ম্যাচ উপভোগের অপেক্ষা করুন!
 </div>
 <script>setTimeout(() => document.getElementById('matchAlertBanner')?.remove(), 5500);</script>
 
@@ -1034,21 +1032,9 @@ function switchPage(t) {
     }
 }
 
-/* ── Firebase Configuration & Setup ── */
-const firebaseConfig = {
-    apiKey: "AIzaSyCCOz1sddoHxi52egVHWt3IQh_Oz_1PLgc",
-    authDomain: "shaikatstream.firebaseapp.com",
-    projectId: "shaikatstream",
-    storageBucket: "shaikatstream.firebasestorage.app",
-    messagingSenderId: "47984428342",
-    appId: "1:47984428342:web:5e43e3c21776e93ec0df97",
-    databaseURL: "https://shaikatstream-default-rtdb.asia-southeast1.firebasedatabase.app"
-};
-
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
-const dbRef = database.ref('streamingData');
+/* ── Data & API ── */
+const JSONBIN_API_KEY = atob("JDJhJDEwJDBSLmJuUVhlOXJhY241Q1R1SkNHMk9sQml6Q1hQbHFXZmcyMUU1MDNEM2cud3lSWWNMM1A2");
+const JSONBIN_BIN_ID  = atob("NmEyOWExYzhmNWY0YWY1ZTI5ZDliMTVh");
 
 let channels = {
     somoy:   {title:"FifaHD",  desc:"Current Affairs • Bangladesh", icon:"📡", urls:["","",""]},
@@ -1056,170 +1042,27 @@ let channels = {
     tsports: {title:"T-Sports HD",  desc:"Live Sports Coverage • High Definition",icon:"📡", urls:["","",""]}
 };
 let moviesList=[], customTvList=[], currentChannelKey='somoy', playbackSessionId=0;
-let currentPlayingUrlsString = "";
 
 /* Player Instances */
-let hls = null, dashPlayer = null, tsPlayer = null;
+let hls = null;
+let dashPlayer = null;
+let tsPlayer = null;
+
 function normalizeUrls(o){ return o?.urls||[o?.url||"","",""]; }
 
-/* ── Auto-Seeding (Runs ONLY if Database is Empty) ── */
-const initialDatabaseSeed = {
-  "somoyUrls": [
-    "https://shaikatzaman.com.bd/tv2",
-    "http://10.254.252.70:3255/TSportsHD_nk_bdix/index.m3u8",
-    "https://shaikatzaman.com.bd/tv2"
-  ],
-  "btvUrls": [
-    "https://trs1.aynaott.com/tsports/tracks-v1a1/mono.ts.m3u8",
-    "http://198.195.239.50:8095/somoyTv/tracks-v1a1/mono.m3u8",
-    "https://live05.msdht.app/live/24561735.m3u8"
-  ],
-  "tsportsUrls": [
-    "http://10.254.252.70:3255/TSportsHD_nk_bdix/index.m3u8",
-    "http://198.195.239.50:8095/ptv/tracks-v1a1/mono.m3u8",
-    "https://trs1.aynaott.com/ptvsports/tracks-v1a1/mono.ts.m3u8"
-  ],
-  "movies": [
-    {
-      "name": "KARA",
-      "urls": [
-        "https://pub-86798d806e5f495793f542bcb58782b7.r2.dev/CINEFREAK.TOP%20-%20Bonolota%20Express%20%282026%29%20WEB-DL%20%5BBengali%5D%20AMZN%201080p%20HEVC%20ESub.mkv",
-        "",
-        ""
-      ]
-    }
-  ],
-  "customChannels": [
-    {
-      "name": "FIFA",
-      "urls": [
-        "https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8",
-        "https://inproviszon.st/beinsportsmax2-sa.m3u8?md5=dbcbe5ba2cda0235516f4e513fdb99a3&exp=1782336730",
-        "https://1nyaler.streamhostingcdn.top/stream/94/index.m3u8"
-      ]
-    },
-    {
-      "name": "FIFA HD",
-      "urls": [
-        "https://live05.msdht.app/live/24561735.m3u8",
-        "https://1nyaler.streamhostingcdn.top/stream/32/index.m3u8",
-        "https://1nyaler.streamhostingcdn.top/stream/106/index.m3u8"
-      ]
-    },
-    {
-      "name": "Somoy tv 2",
-      "urls": [
-        "http://198.195.239.50:8095/somoyTv/tracks-v1a1/mono.m3u8",
-        "https://1nyaler.streamhostingcdn.top/stream/32/index.m3u8",
-        "https://1nyaler.streamhostingcdn.top/stream/106/index.m3u8"
-      ]
-    },
-    {
-      "name": "Fifa26",
-      "urls": [
-        "https://edge2.roarzone.net:8447/roarzone/edge1/3/index.m3u8?token=0222aec16d4d48f420bc8be237661f76834afd39-dced10a15fb8ff35e14767c225891f1a-1781276108-1781265308",
-        "https://edge2.roarzone.net:8447/roarzone/edge1/3/index.m3u8?token=0222aec16d4d48f420bc8be237661f76834afd39-dced10a15fb8ff35e14767c225891f1a-1781276108-1781265308",
-        "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8"
-      ]
-    },
-    {
-      "name": "T-Sports 2",
-      "urls": [
-        "http://10.254.252.70:3255/TSportsHD_sf_bdix/tracks-v1a1/mono.m3u8",
-        "http://10.99.99.99:8082/T-SPORTS-HD/tracks-v1a1/mono.m3u8?token=cd371dc67eb721b03ace7afe462d2481fb270eab-d0e6a2330d3e5b3d5f80e7a802fb34d4-1781386393-1781375593",
-        ""
-      ]
-    },
-    {
-      "name": "Fifa6",
-      "urls": [
-        "http://daleplaytv.vip:80//live/123MMM/654321/276334.ts",
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "Somoy Up",
-      "urls": [
-        "http://10.99.99.99:8082/SOMOY.TV.HD/tracks-v1a1/mono.m3u8?token=6168736d10d015ebb7db022f4e879c6c61c6d372-01d362b57b31931ac79dc47b97c1dc7c-1781667793-1781656993",
-        "https://1nyaler.streamhostingcdn.top/stream/94/index.m3u8",
-        ""
-      ]
-    },
-    {
-      "name": "Fifa bac",
-      "urls": [
-        "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8",
-        "http://10.99.99.99:8082/T-SPORTS-HD/tracks-v1a1/mono.m3u8?token=cd371dc67eb721b03ace7afe462d2481fb270eab-d0e6a2330d3e5b3d5f80e7a802fb34d4-1781386393-1781375593",
-        "http://10.254.252.70:3255/TSportsHD_sf_bdix/tracks-v1a1/mono.m3u8"
-      ]
-    },
-    {
-      "name": "FIFA bac2",
-      "urls": [
-        "https://fifalive.click/play",
-        "https://1nyaler.streamhostingcdn.top/stream/94/index.m3u8",
-        ""
-      ]
-    },
-    {
-      "name": "Toffe",
-      "urls": [
-        "https://tahmidx.gsmlead625.workers.dev/",
-        "",
-        ""
-      ]
-    }
-  ]
-};
-
-/* ── Firebase Real-Time Listener ── */
-dbRef.on('value', (snapshot) => {
-    const data = snapshot.val();
-    
-    // Auto-Seed Database if Empty
-    if (!data) {
-        dbRef.set(initialDatabaseSeed);
-        return; 
-    }
-
-    // Assign Fetched Data
-    channels.somoy.urls   = normalizeUrls({urls:data.somoyUrls});
-    channels.btv.urls     = normalizeUrls({urls:data.btvUrls});
-    channels.tsports.urls = normalizeUrls({urls:data.tsportsUrls});
-    customTvList = (data.customChannels||[]).map(c=>({name:c.name, urls:normalizeUrls(c)}));
-    moviesList   = (data.movies||[]).map(m=>({name:m.name, urls:normalizeUrls(m)}));
-    
-    renderLiveChannels(); 
-    renderMovies(); 
-    
-    // --- Seamless Background Streaming Update Logic ---
-    let currentTitle = document.getElementById('current-title')?.innerText;
-    let currentDesc = document.getElementById('current-desc')?.innerText;
-    let newUrlsForCurrent = [];
-    let isLive = true;
-
-    if (channels[currentChannelKey] && channels[currentChannelKey].title === currentTitle) {
-        newUrlsForCurrent = channels[currentChannelKey].urls;
-    } else {
-        const customMatch = customTvList.find(c => c.name === currentTitle);
-        if (customMatch) { newUrlsForCurrent = customMatch.urls; }
-        else {
-            const movieMatch = moviesList.find(m => m.name === currentTitle);
-            if (movieMatch) { newUrlsForCurrent = movieMatch.urls; isLive = false; }
-        }
-    }
-
-    const newValid = (newUrlsForCurrent || []).filter(u => u.trim());
-    const newValidString = JSON.stringify(newValid);
-
-    if (currentPlayingUrlsString && newValid.length > 0 && newValidString !== currentPlayingUrlsString) {
-        console.log("🔄 Background URL updated from Firebase! Reconnecting seamlessly...");
-        playStream(currentTitle, currentDesc, newUrlsForCurrent, isLive);
-    } else if (!currentPlayingUrlsString) {
-        playChannel(currentChannelKey);
-    }
-});
+async function fetchLinks(){
+    try{
+        const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_API_KEY}});
+        const d=await r.json(), l=d.record;
+        channels.somoy.urls   = normalizeUrls({urls:l.somoyUrls  ||l.somoy?.urls,  url:l.somoy});
+        channels.btv.urls     = normalizeUrls({urls:l.btvUrls    ||l.btv?.urls,    url:l.btv});
+        channels.tsports.urls = normalizeUrls({urls:l.tsportsUrls||l.tsports?.urls, url:l.tsports});
+        customTvList = (l.customChannels||[]).map(c=>({name:c.name, urls:normalizeUrls(c)}));
+        moviesList   = (l.movies||[]).map(m=>({name:m.name, urls:normalizeUrls(m)}));
+        renderLiveChannels(); renderMovies(); playChannel(currentChannelKey);
+    } catch(e){ setStreamStatus("ERROR",true,true); }
+}
+fetchLinks();
 
 function renderLiveChannels(){
     const fixed=[
@@ -1274,7 +1117,7 @@ function setStreamStatus(type, isLive=true, isError=false){
         BUFFERING:   { text:"⏳ LOADING",       color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
         RETRYING:    { text:"🔄 RETRYING",      color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
         PLAYING:     { text: isLive?"🔴 LIVE":"▶ PLAYING", color:"#fff",
-                       bg:  isLive?"rgba(204,0,0,.85)":"rgba(0,0,128,.85)",
+                       bg:  isLive?"rgba(255,77,109,.85)":"rgba(67,97,238,.85)",
                        bc:  isLive?"rgba(255,107,140,.7)":"rgba(100,130,255,.7)",
                        dot: isLive?"#fff":"#fff" },
         UNAVAILABLE: { text:"⛔ UNAVAILABLE",   color:"rgba(255,255,255,.5)", bg:"rgba(255,255,255,.06)", bc:"rgba(255,255,255,.15)",dot:"rgba(255,255,255,.4)" }
@@ -1284,7 +1127,7 @@ function setStreamStatus(type, isLive=true, isError=false){
     s.style.color=d.color; s.style.background=d.bg; s.style.borderColor=d.bc;
     if(chip){
         if(type==='PLAYING' && isLive){ chip.style.display='flex'; }
-        else if(type==='PLAYING' && !isLive){ chip.innerHTML='<div class="blink" style="background:#4d4dff;box-shadow:0 0 8px #4d4dff"></div> MOVIE'; chip.style.borderColor='rgba(123,156,255,.4)'; chip.style.color='var(--blue-lt)'; chip.style.display='flex'; }
+        else if(type==='PLAYING' && !isLive){ chip.innerHTML='<div class="blink" style="background:#7b9cff;box-shadow:0 0 8px #7b9cff"></div> MOVIE'; chip.style.borderColor='rgba(123,156,255,.4)'; chip.style.color='var(--blue-lt)'; chip.style.display='flex'; }
         else { chip.style.display='none'; }
     }
     if(vi){
@@ -1292,6 +1135,7 @@ function setStreamStatus(type, isLive=true, isError=false){
     }
 }
 
+/* Clear existing players gracefully */
 function destroyPlayers() {
     if(hls) { hls.destroy(); hls = null; }
     if(dashPlayer) { dashPlayer.reset(); dashPlayer = null; }
@@ -1304,9 +1148,17 @@ function destroyPlayers() {
     e.src = '';
 }
 
+/* Playback Functions */
 function playChannel(key){ currentChannelKey=key; const c=channels[key]; if(c){ document.getElementById('channel-icon').textContent=c.icon||'📺'; playStream(c.title,c.desc,c.urls,true); } }
 function playCustomTv(i){ const c=customTvList[i]; if(c){ document.getElementById('channel-icon').textContent='📡'; playStream(c.name,"Live Broadcast",c.urls,true); } }
-function playMovie(i){ const m=moviesList[i]; if(m){ document.getElementById('channel-icon').textContent='🎬'; playStream(m.name,"Premium Movie",m.urls,false); } }
+
+function playMovie(i){
+    const m=moviesList[i];
+    if(m){ 
+        document.getElementById('channel-icon').textContent='🎬'; 
+        playStream(m.name,"Premium Movie",m.urls,false); 
+    }
+}
 
 function playStream(title,desc,urls,isLive){
     document.getElementById('main-player-shell').style.display='';
@@ -1316,7 +1168,7 @@ function playStream(title,desc,urls,isLive){
     
     const chip=document.getElementById('player-live-chip');
     chip.innerHTML='<div class="blink"></div> LIVE';
-    chip.style.borderColor='rgba(204,0,0,.4)';
+    chip.style.borderColor='rgba(255,77,109,.4)';
     chip.style.color='var(--red)';
     
     const valid=(urls||[]).filter(u=>u.trim());
@@ -1325,9 +1177,6 @@ function playStream(title,desc,urls,isLive){
         destroyPlayers();
         return; 
     }
-    
-    // Save current URL list for background update checking
-    currentPlayingUrlsString = JSON.stringify(valid);
     
     playbackSessionId++;
     const sid=playbackSessionId;
@@ -1344,23 +1193,28 @@ function playStream(title,desc,urls,isLive){
         const v = document.getElementById('video');
         const e = document.getElementById('embed-player');
         
+        // Smart URL Parser
         const u = url.toLowerCase();
         const isM3u8 = u.includes('.m3u8');
         const isMpd = u.includes('.mpd');
         const isTs = u.includes('.ts') || u.includes('.ts?');
         const isVideoExt = u.includes('.mp4') || u.includes('.mkv') || u.includes('.webm') || u.includes('.ogg');
+        
         const isEmbed = u.includes('/embed') || u.includes('iframe') || (u.includes('/play/') && !isM3u8 && !isMpd && !isTs && !isVideoExt) || (!isM3u8 && !isMpd && !isTs && !isVideoExt);
         
         if(isEmbed && !isVideoExt){
+            // Embed or generic direct stream link
             v.style.display='none';
             e.style.display='block'; 
             e.src=url;
             setStreamStatus("PLAYING",isLive);
         } else {
+            // Standard media playing mechanism
             e.style.display='none'; 
             v.style.display='block';
             
             if(isM3u8) {
+                // HLS (.m3u8) Support
                 if(Hls.isSupported()){
                     hls = new Hls(); 
                     hls.loadSource(url); 
@@ -1374,6 +1228,7 @@ function playStream(title,desc,urls,isLive){
                 } else attempt(idx+1);
             } 
             else if(isMpd) {
+                // DASH (.mpd) Support
                 if(typeof dashjs !== 'undefined'){
                     dashPlayer = dashjs.MediaPlayer().create();
                     dashPlayer.initialize(v, url, true);
@@ -1382,30 +1237,46 @@ function playStream(title,desc,urls,isLive){
                 } else attempt(idx+1);
             } 
             else if(isTs) {
+                // MPEG-TS (.ts) Support with Native Fallback
                 if(typeof mpegts !== 'undefined' && mpegts.isSupported()){
                     try {
-                        tsPlayer = mpegts.createPlayer({ type: 'mpegts', isLive: isLive, url: url });
+                        tsPlayer = mpegts.createPlayer({
+                            type: 'mpegts',  // <-- Updated to correct raw TS type
+                            isLive: isLive,
+                            url: url
+                        });
                         tsPlayer.attachMediaElement(v);
                         tsPlayer.load();
+                        
                         let isFailed = false;
-                        tsPlayer.play().then(() => { setStreamStatus("PLAYING", isLive); }).catch(() => {
-                            isFailed = true; v.src = url;
+                        tsPlayer.play().then(() => {
+                            setStreamStatus("PLAYING", isLive);
+                        }).catch(() => {
+                            // Native Fallback
+                            isFailed = true;
+                            v.src = url;
                             v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
                         });
+
                         tsPlayer.on(mpegts.Events.ERROR, () => {
                             if(!isFailed){
-                                isFailed = true; tsPlayer.destroy(); v.src = url;
+                                isFailed = true;
+                                tsPlayer.destroy();
+                                v.src = url;
                                 v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
                             }
                         });
                     } catch(err) {
-                        v.src = url; v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                        v.src = url;
+                        v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
                     }
                 } else {
-                    v.src = url; v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(() => attempt(idx+1));
+                    v.src = url;
+                    v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(() => attempt(idx+1));
                 }
             } 
             else {
+                // Native Supported Video Formats (MP4, MKV, WEBM)
                 v.src = url;
                 v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(()=>{});
                 v.onerror = () => attempt(idx+1);
@@ -1503,7 +1374,6 @@ function addNewMovie(){
     renderAdminLists();
 }
 
-/* ── Save To Firebase Database ── */
 async function saveLinksToCloud(ev){
     if(document.getElementById('input-new-tv-name').value.trim() !== '' && document.getElementById('input-new-tv-url1').value.trim() !== '') {
         addNewCustomChannel();
@@ -1515,29 +1385,41 @@ async function saveLinksToCloud(ev){
     updateArraysFromInputs();
     const btn=ev.target, orig=btn.innerText;
     btn.innerText="Saving…"; btn.disabled=true;
-    
     const payload={
         somoyUrls:  [document.getElementById('input-somoy-1').value,  document.getElementById('input-somoy-2').value,  document.getElementById('input-somoy-3').value],
         btvUrls:    [document.getElementById('input-btv-1').value,    document.getElementById('input-btv-2').value,    document.getElementById('input-btv-3').value],
         tsportsUrls:[document.getElementById('input-tsports-1').value, document.getElementById('input-tsports-2').value, document.getElementById('input-tsports-3').value],
-        movies: moviesList, 
-        customChannels: customTvList
+        movies: moviesList, customChannels: customTvList
     };
-    
     try {
-        await dbRef.set(payload); // Updates Firebase in real-time
-        alert("✅ Configuration saved to Firebase successfully!");
-        closeModal('dashboard-modal');
+        const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`,{
+            method:'PUT',
+            headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_API_KEY},
+            body:JSON.stringify(payload)
+        });
+        if(r.ok){
+            alert("✅ Configuration saved successfully.");
+            closeModal('dashboard-modal');
+            channels.somoy.urls=payload.somoyUrls; 
+            channels.btv.urls=payload.btvUrls; 
+            channels.tsports.urls=payload.tsportsUrls;
+            renderLiveChannels(); 
+            renderMovies();
+        } else {
+            alert("❌ Save failed. Please try again.");
+        }
     } catch(err){ 
-        alert("⚠️ Error saving: " + err.message); 
+        alert("⚠️ Network error: "+err.message); 
     }
-    
     btn.innerText=orig; btn.disabled=false;
 }
 
+/* Close modal on backdrop click */
 document.querySelectorAll('.modal-overlay').forEach(overlay=>{
     overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
 });
+
+/* Enter key on password */
 document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.key==='Enter') verifyPassword(); });
 </script>
 </body>
