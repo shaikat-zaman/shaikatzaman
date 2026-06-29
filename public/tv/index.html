@@ -6,7 +6,6 @@
     <title>Shaikat Zaman's TV | Premium Streaming</title>
     <meta name="description" content="Premium live TV and movie streaming platform by Shaikat Zaman.">
     
-    <!-- Streaming Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dashjs/3.2.2/dash.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest"></script>
@@ -830,9 +829,37 @@
             opacity: 1;
             transform: translateX(-50%) scale(1);
         }
+
+        /* ── TOP ALERT BANNER ── */
+        .match-alert-banner {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: linear-gradient(135deg, var(--red-dark), var(--red));
+            color: #fff;
+            text-align: center;
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            animation: vanishBanner 0.5s ease-in 5s forwards;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+            pointer-events: none; /* Allows clicking through after it's hidden */
+        }
+        @keyframes vanishBanner {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+        }
     </style>
 </head>
 <body>
+
+<div class="match-alert-banner" id="matchAlertBanner">
+    📢 Keep calm! server will go live before kickoff. Save your panic for the match, not the server.
+</div>
+<script>setTimeout(() => document.getElementById('matchAlertBanner')?.remove(), 5500);</script>
+
 <div class="aurora"><div class="aurora-c"></div></div>
 <nav>
     <div class="logo">
