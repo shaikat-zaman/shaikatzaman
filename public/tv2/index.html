@@ -9,11 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link rel="preconnect" href="https://vjs.zencdn.net">
     <link rel="preconnect" href="https://cdn.fluidplayer.com">
-    <link rel="preconnect" href="https://www.googletagmanager.com">
 
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VTNHF7TQMV"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VTNHF7TQMV');</script>
-    
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.css" type="text/css">
@@ -76,7 +72,7 @@
 
         .fluid_controls_container{background:rgba(18,18,18,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:40px!important;bottom:30px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 60px)!important;max-width:850px!important;height:56px!important;box-shadow:0 15px 35px rgba(0,0,0,.5);padding:0 10px}
         
-        .server-box{position:absolute; top:30px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: top 0.3s ease;}
+        .server-box{position:absolute; top:25px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: top 0.3s ease;}
         .server-btn{background:0 0;color:#aaa;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;border:none;position:relative;}
         .server-btn:hover{background:rgba(255,255,255,.1);color:#fff}
         .server-btn.active{background:#ff2a2a;color:#fff;box-shadow:0 4px 15px rgba(255,42,42,.4);font-weight:700}
@@ -86,21 +82,23 @@
 
         /* ================= MOBILE RESPONSIVE TWEAKS ================= */
         @media (max-width:768px){
-            /* Fixed Server Box Alignment */
+            /* Server Box Top Right Alignment on Mobile */
             .server-box {
-                top: auto;
-                bottom: 80px;
-                left: 15px;
+                top: 15px;
+                bottom: auto;
+                left: auto;
                 right: 15px;
                 transform: none;
                 flex-direction: row;
                 flex-wrap: nowrap;
-                justify-content: flex-start;
+                justify-content: flex-end;
                 overflow-x: auto;
+                max-width: 80%;
                 -webkit-overflow-scrolling: touch;
+                padding: 4px 8px;
             }
             .server-box::-webkit-scrollbar { display:none; }
-            .server-btn { white-space:nowrap; margin-top:5px; }
+            .server-btn { white-space:nowrap; margin-top:0px; padding: 6px 12px; font-size: 11px;}
             
             .video-js .vjs-control-bar{width:96%!important;bottom:15px!important;height:48px!important;padding:0 5px!important}
             .video-js .vjs-button{width:30px!important;height:30px!important;margin:0 2px!important}
@@ -109,7 +107,8 @@
             
             .fluid_controls_container{width:96%!important;bottom:15px!important;height:48px!important}
             
-            .global-live-indicator-box { top: 15px; transform: translateX(-50%) scale(0.9); padding: 4px 8px; }
+            /* Live Indicator Top Left Alignment on Mobile to prevent overlap */
+            .global-live-indicator-box { top: 15px; left: 15px; transform: none; padding: 4px 8px; }
             .global-live-badge { height: 28px; padding: 0 10px; font-size: 11px; }
             .vjs-view-counter{padding:0 8px!important;font-size:11px!important;height:28px!important;margin-left:2px!important}
         }
@@ -146,8 +145,6 @@
 <script defer>
     const isCounterEnabled = true;
     const baseViewsAmount = 1366;
-
-    // Removed aggressive anti-inspect scripts (nukePage) that were causing issues with fullscreen exit/screen rotation.
 
     var hlsFluid = null;
     var fluidPlayerInstance = null;
@@ -271,8 +268,6 @@
         };
     });
 </script>
-
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1f7d8a56c34342eeb554f35d27094085","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 
 </body>
 </html>
