@@ -50,7 +50,7 @@
 
         .fluid_controls_container{background:rgba(18,18,18,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:40px!important;bottom:30px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 60px)!important;max-width:850px!important;height:56px!important;box-shadow:0 15px 35px rgba(0,0,0,.5);padding:0 10px}
         
-        .server-box{position:absolute; top:30px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: top 0.3s ease;}
+        .server-box{position:absolute; top:25px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: all 0.3s ease;}
         .server-btn{background:0 0;color:#aaa;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;border:none;position:relative;}
         .server-btn:hover{background:rgba(255,255,255,.1);color:#fff}
         .server-btn.active{background:#ff2a2a;color:#fff;box-shadow:0 4px 15px rgba(255,42,42,.4);font-weight:700}
@@ -62,10 +62,7 @@
         @media (max-width:768px){
             .server-box {
                 top: 15px;
-                bottom: auto;
-                left: auto;
                 right: 15px;
-                transform: none;
                 flex-direction: row;
                 flex-wrap: nowrap;
                 justify-content: flex-end;
@@ -89,7 +86,7 @@
 <body>
 
 <div class="server-box">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782752427~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AVXEwvdkVLnF_1m2Dju5_Xgh1D-kL5L0X8ufa91GQfkVr3DjRjxYfYqbnR4ALyZPp8vwBrwDhOgbfcF3q36IERFRSWsE', 0)">Server 1</button>
+    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782838978~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDB7vO2oyViNCjOCMidzogm8UKKSa_frTRIwafPn0mkGpSQCIqm0-Hvl9_NyWc5RmfhzCVel5z1jkX9isQV8EcN', 0)">Server 1</button>
     <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://binge.oolcaykarael.workers.dev/', 1)">Server 2</button>
     <button id="btn-2" class="server-btn badge-hd" onclick="changeServer('https://cdn011.viaplus.site/fox-usa.m3u8', 2)">Server 3</button>
     <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://cdn011.viaplus.site/telemundo-usa.m3u8', 3)">Server 4</button>
@@ -99,7 +96,7 @@
 
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin" controls autoplay muted playsinline preload="metadata">
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782752427~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AVXEwvdkVLnF_1m2Dju5_Xgh1D-kL5L0X8ufa91GQfkVr3DjRjxYfYqbnR4ALyZPp8vwBrwDhOgbfcF3q36IERFRSWsE" type="application/x-mpegURL">
+        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782838978~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDB7vO2oyViNCjOCMidzogm8UKKSa_frTRIwafPn0mkGpSQCIqm0-Hvl9_NyWc5RmfhzCVel5z1jkX9isQV8EcN" type="application/x-mpegURL">
     </video>
 </div>
 
@@ -141,7 +138,7 @@
 
     window.addEventListener('load', function() {
         window.serverList = [
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782752427~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AVXEwvdkVLnF_1m2Dju5_Xgh1D-kL5L0X8ufa91GQfkVr3DjRjxYfYqbnR4ALyZPp8vwBrwDhOgbfcF3q36IERFRSWsE",
+            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1750.m3u8?hdntl=Expires=1782838978~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDB7vO2oyViNCjOCMidzogm8UKKSa_frTRIwafPn0mkGpSQCIqm0-Hvl9_NyWc5RmfhzCVel5z1jkX9isQV8EcN",
             "https://binge.oolcaykarael.workers.dev/",
             "https://cdn011.viaplus.site/fox-usa.m3u8",
             "https://cdn011.viaplus.site/telemundo-usa.m3u8",
