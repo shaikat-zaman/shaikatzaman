@@ -45,31 +45,6 @@
         .video-js .vjs-load-progress { background: rgba(255,255,255,0.1) !important; border-radius: 4px; }
         .video-js .vjs-load-progress div { background: rgba(255,255,255,0.15) !important; border-radius: 4px; }
 
-        .global-live-indicator-box {
-            position: absolute; top: 25px; left: 50%; transform: translateX(-50%); z-index: 99999;
-            display: flex; align-items: center; gap: 8px; pointer-events: none;
-            background: rgba(0,0,0,0.4); padding: 5px 10px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.05);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: top 0.3s ease;
-        }
-        .global-live-badge {
-            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
-            padding: 0 14px; height: 32px; display: flex; align-items: center;
-            font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #fff; text-transform: uppercase;
-        }
-        .global-live-badge::before {
-            content: ''; display: inline-block; width: 8px; height: 8px; background-color: #ff2a2a;
-            border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
-            animation: pulse-dot 1.5s infinite;
-        }
-        .vjs-view-counter{
-            display:flex!important;align-items:center!important;color:#ff4d4d!important;font-size:13px!important;
-            font-weight:600!important;background:rgba(76, 175, 80, 0.05); padding:0 12px!important;height:32px!important;
-            border-radius:20px!important;border:1px solid rgba(255,77,77,.2)!important;
-        }
-        .vjs-view-counter svg{margin-right:6px}
-        @keyframes pulse-dot{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,42,42,.7)}70%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,42,42,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,42,42,0)}}
-
         .fluid_controls_container{background:rgba(18,18,18,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:40px!important;bottom:30px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 60px)!important;max-width:850px!important;height:56px!important;box-shadow:0 15px 35px rgba(0,0,0,.5);padding:0 10px}
         
         .server-box{position:absolute; top:30px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: top 0.3s ease;}
@@ -106,11 +81,6 @@
             .video-js .vjs-progress-control { margin: 0 4px !important; }
             
             .fluid_controls_container{width:96%!important;bottom:15px!important;height:48px!important}
-            
-            /* Live Indicator Top Left Alignment on Mobile to prevent overlap */
-            .global-live-indicator-box { top: 15px; left: 15px; transform: none; padding: 4px 8px; }
-            .global-live-badge { height: 28px; padding: 0 10px; font-size: 11px; }
-            .vjs-view-counter{padding:0 8px!important;font-size:11px!important;height:28px!important;margin-left:2px!important}
         }
     </style>
 </head>
@@ -123,14 +93,6 @@
     <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://cdn011.viaplus.site/telemundo-usa.m3u8', 3)">Server 4</button>
     <button id="btn-4" class="server-btn badge-4k" onclick="changeServer('https://cdn011.viaplus.site/fox4k-usa.m3u8', 4)">Server 5</button>
     <button id="btn-5" class="server-btn badge-4k" onclick="changeServer('https://cdn011.viaplus.site/tsn1-ca.m3u8', 5)">Server 6</button>
-</div>
-
-<div class="global-live-indicator-box" id="liveIndicator">
-    <div class="global-live-badge">Live</div>
-    <div class="vjs-view-counter" title="Watching Now">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg>
-        <span id="liveViewerCount">1.7K</span>
-    </div>
 </div>
 
 <div id="vjs-wrapper">
@@ -148,9 +110,6 @@
 <script defer src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
 
 <script defer>
-    const isCounterEnabled = true;
-    const baseViewsAmount = 1366;
-
     var hlsFluid = null;
     var fluidPlayerInstance = null;
 
@@ -212,17 +171,6 @@
                 playPromise.catch(error => {
                     console.log("Autoplay prevented by browser:", error);
                 });
-            }
-
-            if (isCounterEnabled) {
-                let n = baseViewsAmount + Math.floor(500 * Math.random());
-                const t = document.getElementById('liveViewerCount');
-                function updateCounter() {
-                    n += Math.floor(300 * Math.random()) - 80;
-                    if (t) t.innerText = n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : n.toString();
-                    setTimeout(updateCounter, 3e3 + 4e3 * Math.random());
-                }
-                updateCounter();
             }
         });
 
