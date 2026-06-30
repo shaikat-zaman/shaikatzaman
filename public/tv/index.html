@@ -1138,9 +1138,15 @@ function setStreamStatus(type, isLive=true, isError=false){
 
 /* Clear existing players gracefully */
 function destroyPlayers() {
-    if(hls) { hls.destroy(); hls = null; }
+    if(hls) { hls.stopLoad(); hls.destroy(); hls = null; }
     if(dashPlayer) { dashPlayer.reset(); dashPlayer = null; }
-    if(tsPlayer) { tsPlayer.destroy(); tsPlayer = null; }
+    if(tsPlayer) { 
+        tsPlayer.pause(); 
+        tsPlayer.unload(); 
+        tsPlayer.detachMediaElement(); 
+        tsPlayer.destroy(); 
+        tsPlayer = null; 
+    }
     const v = document.getElementById('video');
     const e = document.getElementById('embed-player');
     v.pause();
@@ -1204,24 +1210,41 @@ function playStream(title,desc,urls,isLive){
         const isEmbed = u.includes('/embed') || u.includes('iframe') || (u.includes('/play/') && !isM3u8 && !isMpd && !isTs && !isVideoExt) || (!isM3u8 && !isMpd && !isTs && !isVideoExt);
         
         if(isEmbed && !isVideoExt){
-            // Embed or generic direct stream link
             v.style.display='none';
             e.style.display='block'; 
             e.src=url;
             setStreamStatus("PLAYING",isLive);
         } else {
-            // Standard media playing mechanism
             e.style.display='none'; 
             v.style.display='block';
             
             if(isM3u8) {
-                // HLS (.m3u8) Support
+                // HLS (.m3u8) Support - With Auto Recovery & Low Latency Config
                 if(Hls.isSupported()){
-                    hls = new Hls(); 
+                    hls = new Hls({
+                        enableWorker: true,
+                        lowLatencyMode: isLive,
+                        liveSyncDurationCount: 3,
+                        maxMaxBufferLength: 30,
+                        fragLoadingMaxRetry: 6,
+                        manifestLoadingMaxRetry: 6,
+                        levelLoadingMaxRetry: 6
+                    }); 
                     hls.loadSource(url); 
                     hls.attachMedia(v);
                     hls.on(Hls.Events.MANIFEST_PARSED, () => { setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); });
-                    hls.on(Hls.Events.ERROR, (ev,d) => { if(d.fatal) attempt(idx+1); });
+                    hls.on(Hls.Events.ERROR, (ev,d) => { 
+                        if(d.fatal) {
+                            // Auto recover from network and media errors without refresh
+                            if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                                hls.startLoad();
+                            } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                                hls.recoverMediaError();
+                            } else {
+                                attempt(idx+1); 
+                            }
+                        }
+                    });
                 } else if(v.canPlayType('application/vnd.apple.mpegurl')){
                     v.src = url;
                     v.addEventListener('loadedmetadata', () => { setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); }, {once:true});
@@ -1232,19 +1255,28 @@ function playStream(title,desc,urls,isLive){
                 // DASH (.mpd) Support
                 if(typeof dashjs !== 'undefined'){
                     dashPlayer = dashjs.MediaPlayer().create();
+                    dashPlayer.updateSettings({
+                        streaming: { lowLatencyEnabled: isLive, retryAttempts: { MPD: 5 } }
+                    });
                     dashPlayer.initialize(v, url, true);
                     dashPlayer.on(dashjs.MediaPlayer.events.PLAYBACK_STARTED, () => setStreamStatus("PLAYING",isLive));
                     dashPlayer.on(dashjs.MediaPlayer.events.ERROR, () => attempt(idx+1));
                 } else attempt(idx+1);
             } 
             else if(isTs) {
-                // MPEG-TS (.ts) Support with Native Fallback
+                // MPEG-TS (.ts) Support with Live Optimized Buffer
                 if(typeof mpegts !== 'undefined' && mpegts.isSupported()){
                     try {
                         tsPlayer = mpegts.createPlayer({
-                            type: 'mpegts',  // <-- Updated to correct raw TS type
+                            type: 'mpegts',
                             isLive: isLive,
-                            url: url
+                            url: url,
+                            hasVideo: true,
+                            hasAudio: true
+                        }, {
+                            enableWorker: true,
+                            enableStashBuffer: false, // Prevents lag in live streaming
+                            stashInitialSize: 128
                         });
                         tsPlayer.attachMediaElement(v);
                         tsPlayer.load();
@@ -1253,7 +1285,6 @@ function playStream(title,desc,urls,isLive){
                         tsPlayer.play().then(() => {
                             setStreamStatus("PLAYING", isLive);
                         }).catch(() => {
-                            // Native Fallback
                             isFailed = true;
                             v.src = url;
                             v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
@@ -1277,7 +1308,7 @@ function playStream(title,desc,urls,isLive){
                 }
             } 
             else {
-                // Native Supported Video Formats (MP4, MKV, WEBM)
+                // Native Supported Video Formats
                 v.src = url;
                 v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(()=>{});
                 v.onerror = () => attempt(idx+1);
@@ -1287,7 +1318,6 @@ function playStream(title,desc,urls,isLive){
     }
     attempt(0);
 }
-
 /* ── Admin ── */
 function openLoginModal(){ document.getElementById('login-modal').classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); if(id==='login-modal') document.getElementById('admin-password').value=''; }
