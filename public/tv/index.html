@@ -212,7 +212,7 @@
             display: flex; align-items: center; justify-content: center;
             transition: all .3s ease;
             flex-shrink: 0;
-            margin-left: auto;
+            margin-left: 0;
         }
         .admin-btn:hover {
             background: var(--surface2);
@@ -221,6 +221,31 @@
             transform: rotate(15deg);
             box-shadow: 0 0 20px rgba(255,255,255,.08);
         }
+        
+        /* ── LIVE USER COUNT ── */
+        .live-user-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 77, 109, 0.15);
+            border: 1px solid rgba(255, 77, 109, 0.3);
+            color: var(--red);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-left: auto;
+            margin-right: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        .live-user-badge .user-pulse {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+            animation: blink 1.2s ease infinite;
+        }
+
         /* ── CONTAINER ── */
         .container {
             position: relative;
@@ -789,6 +814,7 @@
             .logo { font-size: 14px; }
             .nav-btn { font-size: 10px; padding: 6px 13px; }
             .admin-btn { width: 34px; height: 34px; border-radius: 10px; }
+            .live-user-badge { padding: 4px 10px; font-size: 10px; margin-right: 8px; }
             .container { padding: 68px 4% 30px; }
             .player-wrapper { border-radius: 14px; max-height: 50vw; }
             .channel-title { font-size: 16px; }
@@ -804,6 +830,7 @@
             .nav-btn span.btn-label { display: block; }
             .nav-btn .pulse-dot { display: none; }
             .nav-btn { padding: 8px 14px; font-size: 11px; }
+            .live-user-badge { display: none; }
         }
         /* ── TOOLTIP ── */
         [data-tip] { position: relative; }
@@ -881,6 +908,12 @@
             <span class="btn-label">Movies</span>
         </a>
     </div>
+    
+    <div class="live-user-badge" data-tip="Watching Now">
+        <span class="user-pulse"></span>
+        <span id="live-user-count">0</span>
+    </div>
+
     <button class="admin-btn" onclick="openLoginModal()" data-tip="Admin Panel">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
     </button>
@@ -1115,7 +1148,7 @@ function setStreamStatus(type, isLive=true, isError=false){
     const vi   = document.getElementById('main-video-info');
     const styles = {
         ERROR:       { text:"⚠ NO SIGNAL",     color:"#fff",           bg:"rgba(229,9,20,.85)",         bc:"rgba(255,77,77,.7)",  dot:"#ff4444" },
-        BUFFERING:   { text:"⏳ LOADING",       color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
+        BUFFERING:   { text:"⏳ LOADING",      color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
         RETRYING:    { text:"🔄 RETRYING",      color:"var(--gold)",    bg:"rgba(255,209,102,.12)",      bc:"rgba(255,209,102,.3)",dot:"var(--gold)" },
         PLAYING:     { text: isLive?"🔴 LIVE":"▶ PLAYING", color:"#fff",
                        bg:  isLive?"rgba(255,77,109,.85)":"rgba(67,97,238,.85)",
@@ -1453,5 +1486,45 @@ document.querySelectorAll('.modal-overlay').forEach(overlay=>{
 /* Enter key on password */
 document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.key==='Enter') verifyPassword(); });
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { getDatabase, ref, onValue, push, onDisconnect, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+  // 🔴 🔴 🔴 আপনার কপি করা firebaseConfig এখানে বসান 🔴 🔴 🔴
+  const firebaseConfig = {
+   apiKey: "AIzaSyCCOz1sddoHxi52egVHWt3IQh_Oz_1PLgc",
+  authDomain: "shaikatstream.firebaseapp.com",
+  databaseURL: "https://shaikatstream-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "shaikatstream",
+  storageBucket: "shaikatstream.firebasestorage.app",
+  messagingSenderId: "47984428342",
+  appId: "1:47984428342:web:5e43e3c21776e93ec0df97"
+  };
+  // 🔴 🔴 🔴 
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const connectedRef = ref(db, '.info/connected');
+  const viewersRef = ref(db, 'active_viewers');
+
+  onValue(connectedRef, (snap) => {
+    if (snap.val() === true) {
+      const mySessionRef = push(viewersRef);
+      onDisconnect(mySessionRef).remove().then(() => {
+        set(mySessionRef, true); 
+      });
+    }
+  });
+
+  onValue(viewersRef, (snap) => {
+    const countElement = document.getElementById('live-user-count');
+    if(countElement) {
+        countElement.innerText = snap.size > 0 ? snap.size : 1;
+    }
+  });
+</script>
+
 </body>
 </html>
