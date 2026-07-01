@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIFA FHD by Shaikat Tv</title>
+    <title>FIFA FHD by TahMiDx</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -15,52 +15,55 @@
     <link rel="stylesheet" href="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.css" type="text/css">
     
     <style>
-        body,html{margin:0;padding:0;width:100%;height:100%;background-color:#050505;overflow:hidden;font-family:'Hind Siliguri','Inter',sans-serif;color:#fff}
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #050505; overflow: hidden; font-family: 'Hind Siliguri', 'Inter', sans-serif; color: #fff; }
         
         #vjs-wrapper, #fluid-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #fluid-wrapper { display: none; background: #000; z-index: 1; }
         #vjs-wrapper { z-index: 2; }
         
         .fluid_video_wrapper { width: 100% !important; height: 100% !important; }
-        .video-js{width:100%!important;height:100%!important;background-color:transparent}
+        .video-js { width: 100% !important; height: 100% !important; background-color: transparent; }
         
         /* Remove Big Play Button */
         .video-js .vjs-big-play-button { display: none !important; }
         
         /* Control Bar styling */
-        .video-js .vjs-control-bar{background:rgba(18,18,18,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:40px!important;bottom:30px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 60px)!important;max-width:850px!important;height:56px!important;display:flex!important;align-items:center!important;padding:0 15px!important;box-shadow:0 15px 35px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:opacity .4s ease,transform .4s ease}
-        .video-js .vjs-button{width:40px!important;height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;margin:0 3px!important;transition:all .2s ease;background:0 0!important}
-        .video-js .vjs-button:hover{background:rgba(255,255,255,.15)!important}
-        .video-js .vjs-icon-placeholder:before{font-size:1.5em!important;line-height:1!important;display:flex;align-items:center;justify-content:center}
+        .video-js .vjs-control-bar { background: rgba(18,18,18,.85) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.08); border-radius: 40px !important; bottom: 30px !important; left: 50% !important; transform: translateX(-50%) !important; width: calc(100% - 60px) !important; max-width: 850px !important; height: 56px !important; display: flex !important; align-items: center !important; padding: 0 15px !important; box-shadow: 0 15px 35px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1); transition: opacity .4s ease, transform .4s ease; }
+        .video-js .vjs-button { width: 40px !important; height: 40px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; margin: 0 3px !important; transition: all .2s ease; background: 0 0 !important; }
+        .video-js .vjs-button:hover { background: rgba(255,255,255,.15) !important; }
+        .video-js .vjs-icon-placeholder:before { font-size: 1.5em !important; line-height: 1 !important; display: flex; align-items: center; justify-content: center; }
         
-        .video-js .vjs-volume-panel{display:flex!important;align-items:center!important;width:auto!important}
-        .video-js .vjs-volume-panel .vjs-volume-control{display:flex!important;align-items:center!important;height:100%!important}
+        .video-js .vjs-volume-panel { display: flex !important; align-items: center !important; width: auto !important; }
+        .video-js .vjs-volume-panel .vjs-volume-control { display: flex !important; align-items: center !important; height: 100% !important; }
         
-        .video-js .vjs-picture-in-picture-control, .video-js .vjs-subs-caps-button { display: flex !important; } 
-        .video-js .vjs-live-control, .video-js .vjs-live-display, .vjs-current-time, .vjs-duration, .vjs-remaining-time, .vjs-time-divider { display: none !important; }
+        .video-js .vjs-picture-in-picture-control { display: flex !important; }
+        .video-js .vjs-subs-caps-button { display: flex !important; } 
         
-        /* SLEEK PROGRESS BAR */
+        .video-js .vjs-live-control, .video-js .vjs-live-display { display: none !important; }
+        .vjs-current-time, .vjs-duration, .vjs-remaining-time, .vjs-time-divider { display: none !important; }
+        
+        /* Sleek Progress Bar */
         .video-js .vjs-progress-control { display: flex !important; flex: auto; align-items: center; margin: 0 10px; }
         .video-js .vjs-progress-holder { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.2); }
-        .video-js .vjs-play-progress { background-color: #ff2a2a; border-radius: 4px; }
-        .video-js .vjs-play-progress:before { font-size: 14px; top: -4px; color: #ff2a2a; }
+        .video-js .vjs-play-progress { background-color: rgba(255,255,255,0.9); border-radius: 4px; }
+        .video-js .vjs-play-progress:before { font-size: 14px; top: -4px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
         .video-js .vjs-load-progress { background: rgba(255,255,255,0.1) !important; border-radius: 4px; }
         .video-js .vjs-load-progress div { background: rgba(255,255,255,0.15) !important; border-radius: 4px; }
 
-        .fluid_controls_container{background:rgba(18,18,18,.85)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:40px!important;bottom:30px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 60px)!important;max-width:850px!important;height:56px!important;box-shadow:0 15px 35px rgba(0,0,0,.5);padding:0 10px}
+        .fluid_controls_container { background: rgba(18,18,18,.85) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.08); border-radius: 40px !important; bottom: 30px !important; left: 50% !important; transform: translateX(-50%) !important; width: calc(100% - 60px) !important; max-width: 850px !important; height: 56px !important; box-shadow: 0 15px 35px rgba(0,0,0,.5); padding: 0 10px; }
         
         /* Server Box */
-        .server-box{position:absolute; top:25px; right:30px; z-index:9999; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; background:rgba(15,15,15,.6); backdrop-filter:blur(12px); padding:8px 12px; border-radius:40px; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.3); transition: all 0.3s ease;}
-        .server-btn{background:0 0;color:#aaa;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;border:none;position:relative;}
-        .server-btn:hover{background:rgba(255,255,255,.1);color:#fff}
-        .server-btn.active{background:#ff2a2a;color:#fff;box-shadow:0 4px 15px rgba(255,42,42,.4);font-weight:700}
+        .server-box { position: absolute; top: 25px; right: 30px; z-index: 9999; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; background: rgba(15,15,15,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 8px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: all 0.3s ease; }
+        .server-btn { background: 0 0; color: #ccc; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .3s; border: none; position: relative; }
+        .server-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+        .server-btn.active { background: rgba(255,255,255,0.2); color: #fff; box-shadow: 0 4px 15px rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); font-weight: 700; }
         
         .badge-hd::after { content: 'HD'; position: absolute; top: -6px; right: -4px; background: #00d2ff; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-        
+
         /* Hide servers in fullscreen */
         :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
 
-        /* Mobile Responsive Tweaks */
+        /* ================= MOBILE RESPONSIVE TWEAKS ================= */
         @media (max-width:768px){
             .server-box {
                 top: 15px;
@@ -74,28 +77,28 @@
                 -webkit-overflow-scrolling: touch;
                 padding: 4px 8px;
             }
-            .server-box::-webkit-scrollbar { display:none; }
-            .server-btn { white-space:nowrap; margin-top:0px; padding: 6px 12px; font-size: 11px;}
+            .server-box::-webkit-scrollbar { display: none; }
+            .server-btn { white-space: nowrap; margin-top: 0px; padding: 6px 12px; font-size: 11px; }
             
-            .video-js .vjs-control-bar{width:96%!important;bottom:15px!important;height:48px!important;padding:0 5px!important}
-            .video-js .vjs-button{width:30px!important;height:30px!important;margin:0 2px!important}
-            .video-js .vjs-icon-placeholder:before{font-size:1.3em!important}
+            .video-js .vjs-control-bar { width: 96% !important; bottom: 15px !important; height: 48px !important; padding: 0 5px !important; }
+            .video-js .vjs-button { width: 30px !important; height: 30px !important; margin: 0 2px !important; }
+            .video-js .vjs-icon-placeholder:before { font-size: 1.3em !important; }
             .video-js .vjs-progress-control { margin: 0 4px !important; }
             
-            .fluid_controls_container{width:96%!important;bottom:15px!important;height:48px!important}
+            .fluid_controls_container { width: 96% !important; bottom: 15px !important; height: 48px !important; }
         }
     </style>
 </head>
 <body>
 
 <div class="server-box" id="serverBox">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1782987569~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclD8E49TKJaioAwFJMUnGas8vyrFS1xrDoQoYIpVkaFGVB9nWJHjO_eeWQ5uRmmQuoCmVj_sgwUqfi-Z-ci98FUD', 0)">Server 1</button>
-    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://live3.nextgoal.workers.dev/', 1)">Server 2</button>
+    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE', 0)">Server 1</button>
+    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://live2.tahmid-tvos.workers.dev/', 1)">Server 2</button>
 </div>
 
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin" controls autoplay muted playsinline preload="metadata">
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1782987569~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclD8E49TKJaioAwFJMUnGas8vyrFS1xrDoQoYIpVkaFGVB9nWJHjO_eeWQ5uRmmQuoCmVj_sgwUqfi-Z-ci98FUD" type="application/x-mpegURL">
+        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE" type="application/x-mpegURL">
     </video>
 </div>
 
@@ -114,7 +117,7 @@
     function initFluidPlayer(url) {
         if (!fluidPlayerInstance) {
             fluidPlayerInstance = fluidPlayer('fluid-player', {
-                layoutControls: { fillToContainer: true, primaryColor: "#ff2a2a", autoPlay: true, mute: true, controlBar: { autoHide: true } }
+                layoutControls: { fillToContainer: true, primaryColor: "#ffffff", autoPlay: true, mute: true, controlBar: { autoHide: true } }
             });
         }
         var videoEl = document.getElementById('fluid-player');
@@ -137,8 +140,8 @@
 
     window.addEventListener('load', function() {
         window.serverList = [
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1782987569~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclD8E49TKJaioAwFJMUnGas8vyrFS1xrDoQoYIpVkaFGVB9nWJHjO_eeWQ5uRmmQuoCmVj_sgwUqfi-Z-ci98FUD",
-            "https://tahmidx.dotredfalcon.workers.dev/"
+            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE",
+            "https://live2.tahmid-tvos.workers.dev/"
         ];
         window.currentServerIndex = 0;
         window.isSwitching = false;
@@ -197,7 +200,8 @@
             var t = document.getElementById('btn-' + n);
             if (t) t.classList.add('active');
 
-            if (n < 4) {
+            // Handle Video.js to Fluid Player transition
+            if (n === 0) { // Assuming Server 1 works better on Video.js
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
                 var fplayer = document.getElementById('fluid-player');
@@ -211,7 +215,7 @@
                     console.log("Autoplay failed:", e);
                     setTimeout(function() { window.isSwitching = false; }, 2500);
                 });
-            } else {
+            } else { // Use Fluid Player for Server 2
                 document.getElementById('vjs-wrapper').style.display = 'none';
                 document.getElementById('fluid-wrapper').style.display = 'block';
                 player.pause();
@@ -220,7 +224,18 @@
                 window.isSwitching = false;
             }
         };
+
+        // Fullscreen Logic to hide servers
+        const srvBox = document.getElementById('serverBox');
+        document.addEventListener('fullscreenchange', () => {
+            if(document.fullscreenElement) {
+                if (srvBox) srvBox.style.display = 'none';
+            } else {
+                if (srvBox) srvBox.style.display = 'flex';
+            }
+        });
     });
 </script>
+
 </body>
 </html>
