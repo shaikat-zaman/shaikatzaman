@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaikat Tv | Live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #000; color: #fff; height: 100vh; overflow: hidden; font-family: 'Mulish', sans-serif; }
+        
+        .main-wrapper { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+        @media (min-width: 900px) { .main-wrapper { flex-direction: row; } }
+
+        .stream-area { flex: 1; position: relative; background: #000; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        .sidebar { width: 100%; height: 35vh; overflow-y: auto; background: #0a0a0a; padding: 15px; border-top: 1px solid #222; }
+        @media (min-width: 900px) { .sidebar { width: 320px; height: 100vh; border-top: none; border-left: 1px solid #222; } }
+
+        .match-card { padding: 12px 0; border-bottom: 1px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
+        .team-info { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: bold; }
+        .flag { width: 24px; height: 18px; border-radius: 2px; object-fit: cover; }
+        .time { color: #ff4500; font-size: 0.75rem; }
+
+        .channel-selector { position: absolute; top: 10px; left: 10px; z-index: 900; display: flex; gap: 5px; flex-wrap: wrap; }
+        .channel-selector button { background: rgba(0,0,0,0.7); color: #fff; border: 1px solid #444; padding: 8px 12px; cursor: pointer; border-radius: 4px; transition: background 0.3s; }
+        .channel-selector button:hover, .channel-selector button.active { background: #ff4500; }
+        
+        .status-indicator { position: absolute; top: 10px; right: 10px; z-index: 900; background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; display: none; color: #ff4500; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="stream-area">
+        <div class="channel-selector" id="server-buttons">
+            </div>
+        <div id="status-msg" class="status-indicator">Loading server...</div>
+        <iframe id="stream-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    
+    <div class="sidebar" id="fixtures">
+        </div>
+</div>
+
+<script>
+    // --- 1. CONFIGURATION ---
+    const servers = [
+        'https://tv.rootitsystem.com/iframe/chinese.html',
+        'https://tv.rootitsystem.com/iframe/32.html',
+        'https://tv.rootitsystem.com/iframe/BEIN.html',
+        'https://tv.rootitsystem.com/iframe/telemundo-usa2.html',
+        'https://tv.rootitsystem.com/iframe/WC.html',
+        'https://circleplay.top/live/sports/aawctv.php'
+    ];
+
+    let currentServerIndex = 0;
+    let serverTimeout;
+    const iframe = document.getElementById('stream-iframe');
+    const statusMsg = document.getElementById('status-msg');
+    const buttonContainer = document.getElementById('server-buttons');
+
+    // Generate Buttons
+    servers.forEach((url, index) => {
+        const btn = document.createElement('button');
+        btn.innerText = 'Server ' + (index + 1);
+        btn.onclick = () => loadChannel(index);
+        buttonContainer.appendChild(btn);
+    });
+
+    // --- 2. STREAM & AUTO-FALLBACK LOGIC ---
+    function updateActiveButton() {
+        const buttons = buttonContainer.querySelectorAll('button');
+        buttons.forEach((btn, idx) => {
+            btn.className = idx === currentServerIndex ? 'active' : '';
+        });
+    }
+
+    function loadChannel(index) {
+        currentServerIndex = index;
+        
+        // Loop back to start if we exceed the server list
+        if (currentServerIndex >= servers.length) {
+            currentServerIndex = 0; 
+        }
+
+        iframe.src = servers[currentServerIndex];
+        updateActiveButton();
+        
+        statusMsg.style.display = 'block';
+        statusMsg.innerText = 'Checking Server ' + (currentServerIndex + 1) + '...';
+        
+        // Timeout Logic: If the iframe doesn't load within 10 seconds, move to the next server automatically
+        clearTimeout(serverTimeout);
+        serverTimeout = setTimeout(() => {
+            statusMsg.innerText = 'Server timeout. Auto-switching...';
+            setTimeout(() => {
+                loadChannel(currentServerIndex + 1);
+            }, 1000);
+        }, 10000);
+    }
+
+    // Clear timeout if iframe loads successfully
+    iframe.onload = () => {
+        clearTimeout(serverTimeout);
+        statusMsg.style.display = 'none';
+    };
+
+    // --- 3. FIXTURES LOGIC ---
+    const countryCodes = {
+        "Argentina": "ar", "Bolivia": "bo", "Brazil": "br", "Chile": "cl", "Colombia": "co",
+        "Ecuador": "ec", "Paraguay": "py", "Peru": "pe", "Uruguay": "uy", "Venezuela": "ve",
+        "Congo DR": "cd", "England": "gb", "France": "fr", "Germany": "de", "Portugal": "pt", 
+        "Spain": "es", "Belgium": "be", "Bosnia and Herzegovina": "ba", "Croatia": "hr", 
+        "Austria": "at", "Switzerland": "ch", "USA": "us", "Canada": "ca", "Mexico": "mx", 
+        "Algeria": "dz", "Cape Verde": "cv", "Egypt": "eg", "Ghana": "gh", "Morocco": "ma", 
+        "Senegal": "sn", "Australia": "au", "Japan": "jp", "South Korea": "kr", "Norway": "no", 
+        "Sweden": "se"
+    };
+
+    const matches = [
+        { round: "Round of 32", homeTeam: "Ivory Coast", awayTeam: "Norway", dateTime: new Date("2026-06-30T23:00:00") },
+        { round: "Round of 32", homeTeam: "France", awayTeam: "Sweden", dateTime: new Date("2026-07-01T03:00:00") },
+        { round: "Round of 32", homeTeam: "Mexico", awayTeam: "Ecuador", dateTime: new Date("2026-07-01T07:00:00") },
+        { round: "Round of 32", homeTeam: "England", awayTeam: "Congo DR", dateTime: new Date("2026-07-01T22:00:00") },
+        { round: "Round of 32", homeTeam: "Belgium", awayTeam: "Senegal", dateTime: new Date("2026-07-02T02:00:00") },
+        { round: "Round of 32", homeTeam: "USA", awayTeam: "Bosnia and Herzegovina", dateTime: new Date("2026-07-02T06:00:00") },
+        { round: "Round of 32", homeTeam: "Spain", awayTeam: "Austria", dateTime: new Date("2026-07-03T01:00:00") },
+        { round: "Round of 32", homeTeam: "Portugal", awayTeam: "Croatia", dateTime: new Date("2026-07-03T05:00:00") },
+        { round: "Round of 32", homeTeam: "Switzerland", awayTeam: "Algeria", dateTime: new Date("2026-07-03T09:00:00") },
+        { round: "Round of 32", homeTeam: "Australia", awayTeam: "Egypt", dateTime: new Date("2026-07-04T00:00:00") },
+        { round: "Round of 32", homeTeam: "Argentina", awayTeam: "Cape Verde", dateTime: new Date("2026-07-04T04:00:00") },
+        { round: "Round of 32", homeTeam: "Colombia", awayTeam: "Ghana", dateTime: new Date("2026-07-04T07:30:00") },
+        { round: "Round of 16", homeTeam: "Canada", awayTeam: "Morocco", dateTime: new Date("2026-07-04T23:00:00") }
+    ];
+
+    function renderFixtures() {
+        const container = document.getElementById('fixtures');
+        const now = new Date();
+        const upcomingMatches = matches.filter(m => m.dateTime > now);
+
+        if (upcomingMatches.length === 0) {
+            container.innerHTML = "<div style='padding:10px;'>No upcoming matches.</div>";
+            return;
+        }
+
+        container.innerHTML = upcomingMatches.map(m => {
+            const hCode = countryCodes[m.homeTeam] || 'xx';
+            const aCode = countryCodes[m.awayTeam] || 'xx';
+            const timeStr = m.dateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            return `
+                <div class="match-card">
+                    <div>
+                        <div class="team-info"><img class="flag" src="https://flagcdn.com/w40/${hCode}.png"> ${m.homeTeam}</div>
+                        <div class="team-info" style="margin-top:5px;"><img class="flag" src="https://flagcdn.com/w40/${aCode}.png"> ${m.awayTeam}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size: 0.6rem; color:#666;">${m.round}</div>
+                        <div class="time">${timeStr}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // --- 4. INITIALIZE ---
+    document.addEventListener('DOMContentLoaded', () => {
+        renderFixtures();
+        loadChannel(0); // Start with Server 1 on load
+    });
+    
+    // Prevent right-click 
+    document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+
+</body>
+</html>
