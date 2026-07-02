@@ -994,7 +994,8 @@
                     <div class="blink"></div> LIVE
                 </div>
             </div>
-            <video id="video" controls autoplay playsinline oncontextmenu="return false;"></video>
+            <!-- Removed RAW autoplay to handle it safely via JavaScript -->
+            <video id="video" controls playsinline oncontextmenu="return false;"></video>
             <iframe id="embed-player" allow="autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none"></iframe>
         </div>
     </div>
@@ -1187,6 +1188,23 @@ function destroyPlayers() {
     e.src = '';
 }
 
+/* SAFE PLAY FUNCTION (Bypasses Autoplay Policy Issues) */
+function safePlay(v, isLive) {
+    // Attempt normal play (with sound)
+    v.play().then(() => {
+        setStreamStatus("PLAYING", isLive);
+    }).catch(err => {
+        // If browser blocks unmuted auto-play, mute it and try again immediately
+        v.muted = true;
+        v.play().then(() => {
+            setStreamStatus("PLAYING", isLive);
+            console.log("Playing muted due to browser autoplay policy.");
+        }).catch(e => {
+            console.log("Playback completely blocked:", e);
+        });
+    });
+}
+
 /* Playback Functions */
 function playChannel(key){ currentChannelKey=key; const c=channels[key]; if(c){ document.getElementById('channel-icon').textContent=c.icon||'📺'; playStream(c.title,c.desc,c.urls,true); } }
 function playCustomTv(i){ const c=customTvList[i]; if(c){ document.getElementById('channel-icon').textContent='📡'; playStream(c.name,"Live Broadcast",c.urls,true); } }
@@ -1232,6 +1250,9 @@ function playStream(title,desc,urls,isLive){
         const v = document.getElementById('video');
         const e = document.getElementById('embed-player');
         
+        // Reset mute state just in case it was muted previously
+        v.muted = false;
+
         // Smart URL Parser
         const u = url.toLowerCase();
         const isM3u8 = u.includes('.m3u8');
@@ -1255,18 +1276,17 @@ function playStream(title,desc,urls,isLive){
                 if(Hls.isSupported()){
                     hls = new Hls({
                         enableWorker: true,
-                        lowLatencyMode: false, // Turned OFF to allow buffering on weak network
-                        liveSyncDurationCount: 7, // Stay slightly further from live edge to prevent stalling
-                        maxBufferLength: 30, // Increase buffering capacity
-                        maxMaxBufferLength: 600, 
-                        fragLoadingMaxRetry: 10, // Try harder to load fragments
+                        lowLatencyMode: false,
+                        liveSyncDurationCount: 3,
+                        maxBufferLength: 10,
+                        maxMaxBufferLength: 30, 
+                        fragLoadingMaxRetry: 10,
                         manifestLoadingMaxRetry: 10,
                         levelLoadingMaxRetry: 10,
-                        capLevelToPlayerSize: true // Forces lower quality auto-switch on small devices for smooth play
                     }); 
                     hls.loadSource(url); 
                     hls.attachMedia(v);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => { setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); });
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => safePlay(v, isLive));
                     hls.on(Hls.Events.ERROR, (ev,d) => { 
                         if(d.fatal) {
                             if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
@@ -1280,17 +1300,17 @@ function playStream(title,desc,urls,isLive){
                     });
                 } else if(v.canPlayType('application/vnd.apple.mpegurl')){
                     v.src = url;
-                    v.addEventListener('loadedmetadata', () => { setStreamStatus("PLAYING",isLive); v.play().catch(()=>{}); }, {once:true});
+                    v.addEventListener('loadedmetadata', () => safePlay(v, isLive), {once:true});
                     v.addEventListener('error', () => attempt(idx+1), {once:true});
                 } else attempt(idx+1);
             } 
             else if(isMpd) {
-                // DASH (.mpd) Support - Optimized for Weak Networks
+                // DASH (.mpd) Support
                 if(typeof dashjs !== 'undefined'){
                     dashPlayer = dashjs.MediaPlayer().create();
                     dashPlayer.updateSettings({
                         streaming: { 
-                            lowLatencyEnabled: false, // Disabled for buffering stability
+                            lowLatencyEnabled: false,
                             retryAttempts: { MPD: 10 } 
                         }
                     });
@@ -1300,7 +1320,7 @@ function playStream(title,desc,urls,isLive){
                 } else attempt(idx+1);
             } 
             else if(isTs) {
-                // MPEG-TS (.ts) Support - Buffer Enabled
+                // MPEG-TS (.ts) Support
                 if(typeof mpegts !== 'undefined' && mpegts.isSupported()){
                     try {
                         tsPlayer = mpegts.createPlayer({
@@ -1311,19 +1331,26 @@ function playStream(title,desc,urls,isLive){
                             hasAudio: true
                         }, {
                             enableWorker: true,
-                            enableStashBuffer: true, // Enabled for smooth playback on weak network
-                            stashInitialSize: 384 // Slightly higher stash
+                            enableStashBuffer: true,
+                            stashInitialSize: 384
                         });
                         tsPlayer.attachMediaElement(v);
                         tsPlayer.load();
                         
                         let isFailed = false;
+                        
+                        // Use SafePlay logic for MPEGTS promise
                         tsPlayer.play().then(() => {
                             setStreamStatus("PLAYING", isLive);
                         }).catch(() => {
-                            isFailed = true;
-                            v.src = url;
-                            v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                            v.muted = true;
+                            tsPlayer.play().then(() => {
+                                setStreamStatus("PLAYING", isLive);
+                            }).catch(() => {
+                                isFailed = true;
+                                v.src = url;
+                                safePlay(v, isLive);
+                            });
                         });
 
                         tsPlayer.on(mpegts.Events.ERROR, () => {
@@ -1331,22 +1358,22 @@ function playStream(title,desc,urls,isLive){
                                 isFailed = true;
                                 tsPlayer.destroy();
                                 v.src = url;
-                                v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                                safePlay(v, isLive);
                             }
                         });
                     } catch(err) {
                         v.src = url;
-                        v.play().then(()=>setStreamStatus("PLAYING",isLive)).catch(()=>attempt(idx+1));
+                        safePlay(v, isLive);
                     }
                 } else {
                     v.src = url;
-                    v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(() => attempt(idx+1));
+                    safePlay(v, isLive);
                 }
             } 
             else {
                 // Native Supported Video Formats
                 v.src = url;
-                v.play().then(() => setStreamStatus("PLAYING",isLive)).catch(()=>{});
+                safePlay(v, isLive);
                 v.onerror = () => attempt(idx+1);
                 v.onplaying = () => setStreamStatus("PLAYING",isLive);
             }
