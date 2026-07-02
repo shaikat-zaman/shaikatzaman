@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer"> <!-- Helps bypass basic referrer checks -->
     <title>FIFA FHD by TahMiDx</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +54,7 @@
         .server-box { position: absolute; top: 25px; right: 30px; z-index: 9999; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; background: rgba(15,15,15,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 8px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: all 0.3s ease; }
         .server-btn { background: 0 0; color: #ccc; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .3s; border: none; position: relative; }
         .server-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
-        .server-btn.active { background: rgba(255,255,255,0.2); color: #fff; box-shadow: 0 4px 15px rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); font-weight: 700; }
+        .server-btn.active { background: #ff2a2a; color: #fff; box-shadow: 0 4px 15px rgba(255,42,42,.4); font-weight: 700; }
         
         .badge-hd::after { content: 'HD'; position: absolute; top: -6px; right: -4px; background: #00d2ff; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
 
@@ -201,6 +202,7 @@
             var t = document.getElementById('btn-' + n);
             if (t) t.classList.add('active');
 
+            // Play all 4 servers using Video.js
             if (n < 4) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
