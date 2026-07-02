@@ -36,17 +36,14 @@
         .video-js .vjs-volume-panel { display: flex !important; align-items: center !important; width: auto !important; }
         .video-js .vjs-volume-panel .vjs-volume-control { display: flex !important; align-items: center !important; height: 100% !important; }
         
-        .video-js .vjs-picture-in-picture-control { display: flex !important; }
-        .video-js .vjs-subs-caps-button { display: flex !important; } 
+        .video-js .vjs-picture-in-picture-control, .video-js .vjs-subs-caps-button { display: flex !important; } 
+        .video-js .vjs-live-control, .video-js .vjs-live-display, .vjs-current-time, .vjs-duration, .vjs-remaining-time, .vjs-time-divider { display: none !important; }
         
-        .video-js .vjs-live-control, .video-js .vjs-live-display { display: none !important; }
-        .vjs-current-time, .vjs-duration, .vjs-remaining-time, .vjs-time-divider { display: none !important; }
-        
-        /* Sleek Progress Bar */
+        /* SLEEK PROGRESS BAR */
         .video-js .vjs-progress-control { display: flex !important; flex: auto; align-items: center; margin: 0 10px; }
         .video-js .vjs-progress-holder { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.2); }
-        .video-js .vjs-play-progress { background-color: rgba(255,255,255,0.9); border-radius: 4px; }
-        .video-js .vjs-play-progress:before { font-size: 14px; top: -4px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        .video-js .vjs-play-progress { background-color: #ff2a2a; border-radius: 4px; }
+        .video-js .vjs-play-progress:before { font-size: 14px; top: -4px; color: #ff2a2a; }
         .video-js .vjs-load-progress { background: rgba(255,255,255,0.1) !important; border-radius: 4px; }
         .video-js .vjs-load-progress div { background: rgba(255,255,255,0.15) !important; border-radius: 4px; }
 
@@ -63,7 +60,7 @@
         /* Hide servers in fullscreen */
         :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
 
-        /* ================= MOBILE RESPONSIVE TWEAKS ================= */
+        /* Mobile Responsive Tweaks */
         @media (max-width:768px){
             .server-box {
                 top: 15px;
@@ -92,13 +89,15 @@
 <body>
 
 <div class="server-box" id="serverBox">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE', 0)">Server 1</button>
-    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://live2.tahmid-tvos.workers.dev/', 1)">Server 2</button>
+    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/sst/0/master_1500.m3u8?hdntl=Expires=1783041148~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDmkNXkDTQQGXnCCjWd5QHkSDMbhqlxjQMXVAkRhhpmNcibqgqbrtrtkAj3Tw2XG3KAUkV2Id5Q4q-XNVHiooUF', 0)">Server 1</button>
+    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://live3.nextgoal.workers.dev/', 1)">Server 2</button>
+    <button id="btn-2" class="server-btn badge-hd" onclick="changeServer('https://live.smtahmidx.workers.dev/', 2)">Server 3</button>
+    <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://fx.cinecdn.workers.dev/', 3)">Server 4</button>
 </div>
 
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin" controls autoplay muted playsinline preload="metadata">
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE" type="application/x-mpegURL">
+        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/sst/0/master_1500.m3u8?hdntl=Expires=1783041148~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDmkNXkDTQQGXnCCjWd5QHkSDMbhqlxjQMXVAkRhhpmNcibqgqbrtrtkAj3Tw2XG3KAUkV2Id5Q4q-XNVHiooUF" type="application/x-mpegURL">
     </video>
 </div>
 
@@ -117,7 +116,7 @@
     function initFluidPlayer(url) {
         if (!fluidPlayerInstance) {
             fluidPlayerInstance = fluidPlayer('fluid-player', {
-                layoutControls: { fillToContainer: true, primaryColor: "#ffffff", autoPlay: true, mute: true, controlBar: { autoHide: true } }
+                layoutControls: { fillToContainer: true, primaryColor: "#ff2a2a", autoPlay: true, mute: true, controlBar: { autoHide: true } }
             });
         }
         var videoEl = document.getElementById('fluid-player');
@@ -140,8 +139,10 @@
 
     window.addEventListener('load', function() {
         window.serverList = [
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783019943~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCna6uByOwwzN3WeiPcNoOi2jRElISUbVJRYnBBgJlUJbPR8TucAITsWw0EhDMjiFelVU65Nma62LRXmHsp06kE",
-            "https://live2.tahmid-tvos.workers.dev/"
+            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/sst/0/master_1500.m3u8?hdntl=Expires=1783041148~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclDmkNXkDTQQGXnCCjWd5QHkSDMbhqlxjQMXVAkRhhpmNcibqgqbrtrtkAj3Tw2XG3KAUkV2Id5Q4q-XNVHiooUF",
+            "https://live3.nextgoal.workers.dev/",
+            "https://live.smtahmidx.workers.dev/",
+            "https://fx.cinecdn.workers.dev/"
         ];
         window.currentServerIndex = 0;
         window.isSwitching = false;
@@ -200,8 +201,7 @@
             var t = document.getElementById('btn-' + n);
             if (t) t.classList.add('active');
 
-            // Handle Video.js to Fluid Player transition
-            if (n === 0) { // Assuming Server 1 works better on Video.js
+            if (n < 4) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
                 var fplayer = document.getElementById('fluid-player');
@@ -215,7 +215,7 @@
                     console.log("Autoplay failed:", e);
                     setTimeout(function() { window.isSwitching = false; }, 2500);
                 });
-            } else { // Use Fluid Player for Server 2
+            } else {
                 document.getElementById('vjs-wrapper').style.display = 'none';
                 document.getElementById('fluid-wrapper').style.display = 'block';
                 player.pause();
@@ -236,6 +236,5 @@
         });
     });
 </script>
-
 </body>
 </html>
