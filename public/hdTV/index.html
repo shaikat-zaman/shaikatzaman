@@ -902,9 +902,98 @@
             0% { transform: translateY(0); opacity: 1; }
             100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
         }
+        
+        /* ── POPUP NOTICE ── */
+        .notice-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+        .notice-popup-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .notice-popup-box {
+            background: linear-gradient(135deg, var(--red-dark), var(--red));
+            color: #fff;
+            padding: 28px 24px;
+            border-radius: 20px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(201, 24, 74, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: noticePopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes noticePopIn {
+            0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .notice-popup-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .notice-popup-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        .notice-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .notice-text {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        .notice-text b {
+            background: rgba(0,0,0,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
+
+<!-- ── POPUP NOTICE ── -->
+<div class="notice-popup-overlay" id="mainNoticePopup">
+    <div class="notice-popup-box">
+        <button class="notice-popup-close" onclick="closeNoticePopup()">✕</button>
+        <div class="notice-title">📢 গুরুত্বপূর্ণ নোটিশ</div>
+        <div class="notice-text">
+            প্রতিটি চ্যানেলের জন্য ৩টি করে সার্ভার যুক্ত করা হয়েছে |Under Channel's Name|<br><br>
+            কোনো সার্ভার প্লে না হলে অনুগ্রহ করে <b>Server 2</b> অথবা <b>Server 3</b> নির্বাচন করে আবার চেষ্টা করুন।
+        </div>
+    </div>
+</div>
 
 <div class="match-alert-banner" id="matchAlertBanner">
     📢 পপকর্ন রেডি রাখুন!ম্যাচ শুরুর আগেই সার্ভার লাইভ হবে।
@@ -1064,6 +1153,17 @@
 </footer>
 
 <script>
+/* ── POPUP JS ── */
+function closeNoticePopup() {
+    const popup = document.getElementById('mainNoticePopup');
+    if(popup) {
+        popup.classList.add('hidden');
+        setTimeout(() => popup.remove(), 500); // DOM থেকে রিমুভ করে দিবে
+    }
+}
+// ৫ সেকেন্ড পর অটোমেটিক হাইড হবে
+setTimeout(closeNoticePopup, 5000);
+
 /* Anti‑inspect */
 document.oncontextmenu = e => e.preventDefault();
 document.onkeydown = e => {
@@ -1356,7 +1456,6 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                     hls.on(Hls.Events.ERROR, (ev,d) => { 
                         if(d.fatal) {
                             if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                                // Network Error হলে অটোমেটিক পরবর্তী লিংক (Server) কল হবে
                                 attempt(idx+1);
                             } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
                                 hls.recoverMediaError();
@@ -1421,7 +1520,7 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                             if(!isFailed){
                                 isFailed = true;
                                 tsPlayer.destroy();
-                                attempt(idx+1); // Auto fallback
+                                attempt(idx+1);
                             }
                         });
                     } catch(err) {
@@ -1584,7 +1683,6 @@ document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
   import { getDatabase, ref, onValue, push, onDisconnect, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-  // 🔴 🔴 🔴 আপনার কপি করা firebaseConfig এখানে বসান 🔴 🔴 🔴
   const firebaseConfig = {
    apiKey: "AIzaSyCCOz1sddoHxi52egVHWt3IQh_Oz_1PLgc",
   authDomain: "shaikatstream.firebaseapp.com",
@@ -1594,7 +1692,6 @@ document.getElementById('admin-password').addEventListener('keydown', e=>{ if(e.
   messagingSenderId: "47984428342",
   appId: "1:47984428342:web:5e43e3c21776e93ec0df97"
   };
-  // 🔴 🔴 🔴 
 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
