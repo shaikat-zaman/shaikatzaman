@@ -72,15 +72,6 @@
         .video-js .vjs-load-progress { background: rgba(255,255,255,0.1) !important; border-radius: 4px; }
         .video-js .vjs-load-progress div { background: rgba(255,255,255,0.15) !important; border-radius: 4px; }
 
-        /* Global UI Elements */
-        .global-live-indicator-box {
-            position: absolute; left: 50%; transform: translateX(-50%); z-index: 99999;
-            display: flex; align-items: center; gap: 8px; pointer-events: none;
-            background: rgba(255, 255, 255, 0.1); padding: 5px 10px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.15);
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            top: 25px; transition: top 0.3s ease;
-        }
-
         /* SERVER BOX - MOVED TO TOP RIGHT */
         .server-box {
             position: absolute; right: 25px; z-index: 9999; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
@@ -90,24 +81,6 @@
             opacity: 1; visibility: visible;
         }
         :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
-
-        .global-live-badge {
-            background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 20px;
-            padding: 0 14px; height: 32px; display: flex; align-items: center;
-            font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #fff; text-transform: uppercase;
-        }
-        .global-live-badge::before {
-            content: ''; display: inline-block; width: 8px; height: 8px; background-color: #ff2a2a;
-            border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
-            animation: pulse-dot 1.5s infinite;
-        }
-        .vjs-view-counter {
-            display: flex !important; align-items: center !important; color: #fff !important; font-size: 13px !important;
-            font-weight: 600 !important; background: rgba(255, 255, 255, 0.1); padding: 0 12px !important; height: 32px !important;
-            border-radius: 20px !important; border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-        .vjs-view-counter svg { margin-right: 6px; color: #4CAF50; }
-        @keyframes pulse-dot { 0% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(255,42,42,.7) } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255,42,42,0) } 100% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(255,42,42,0) } }
 
         .server-btn { background: 0 0; color: #ccc; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .3s; border: none; position: relative; }
         .server-btn:hover { background: rgba(255,255,255,.1); color: #fff }
@@ -122,10 +95,6 @@
             .video-js .vjs-button { width: 32px !important; height: 32px !important; margin: 0 2px !important; }
             .video-js .vjs-icon-placeholder:before { font-size: 1.4em !important; }
             .video-js .vjs-progress-control { margin: 0 6px !important; }
-            
-            .global-live-indicator-box { top: 15px; padding: 4px 8px; left: 15px; transform: translateX(0); } /* Adjusted left for mobile to fit right servers */
-            .global-live-badge { height: 26px; padding: 0 10px; font-size: 10px; }
-            .vjs-view-counter { padding: 0 8px !important; font-size: 11px !important; height: 26px !important; margin-left: 2px !important; }
 
             .server-box { 
                 top: 15px !important; 
@@ -156,14 +125,6 @@
     </button>
 </div>
 
-<div class="global-live-indicator-box" id="liveIndicator">
-    <div class="global-live-badge">Live</div>
-    <div class="vjs-view-counter" title="Watching Now">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg>
-        <span id="liveViewerCount">3.6K</span>
-    </div>
-</div>
-
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted>
         <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783102977~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCnnN1PG78aLBVbamllNib5MA13mmD9YNe7jP0fPipq04qTkLzvdawumBgGHTn0ghGI36WibGA_kfLvSDo2Q38G" type="application/x-mpegURL">
@@ -179,9 +140,6 @@
 <script defer src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
 
 <script defer>
-    const isCounterEnabled = true;
-    const baseViewsAmount = 3300;
-
     var hlsFluid = null;
     var fluidPlayerInstance = null;
 
@@ -237,17 +195,6 @@
         player.ready(function(){
             player.muted(true);
             player.play();
-            
-            if (isCounterEnabled) {
-                let n = baseViewsAmount + Math.floor(500 * Math.random());
-                const t = document.getElementById('liveViewerCount');
-                function o() {
-                    n += Math.floor(300 * Math.random()) - 80;
-                    if(t) t.innerText = n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : n.toString();
-                    setTimeout(o, 3e3 + 4e3 * Math.random());
-                }
-                o();
-            }
         });
 
         window.changeServer=function(e,n){
