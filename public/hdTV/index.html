@@ -1158,11 +1158,11 @@ function closeNoticePopup() {
     const popup = document.getElementById('mainNoticePopup');
     if(popup) {
         popup.classList.add('hidden');
-        setTimeout(() => popup.remove(), 10000); // DOM থেকে রিমুভ করে দিবে
+        setTimeout(() => popup.remove(), 500); // DOM থেকে রিমুভ করে দিবে
     }
 }
 // ৫ সেকেন্ড পর অটোমেটিক হাইড হবে
-setTimeout(closeNoticePopup, 5000);
+setTimeout(closeNoticePopup, 10000);
 
 /* Anti‑inspect */
 document.oncontextmenu = e => e.preventDefault();
