@@ -81,12 +81,12 @@
             top: 25px; transition: top 0.3s ease;
         }
 
-        /* SERVER BOX */
+        /* SERVER BOX - MOVED TO TOP RIGHT */
         .server-box {
-            position: absolute; left: 50%; z-index: 9999; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+            position: absolute; right: 25px; z-index: 9999; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
             background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); padding: 8px 12px; border-radius: 40px; 
             border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 30px rgba(0,0,0,.3);
-            bottom: 95px; top: auto !important; transform: translateX(-50%); transition: all 0.4s ease;
+            top: 20px !important; bottom: auto; transition: all 0.4s ease;
             opacity: 1; visibility: visible;
         }
         :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
@@ -123,22 +123,17 @@
             .video-js .vjs-icon-placeholder:before { font-size: 1.4em !important; }
             .video-js .vjs-progress-control { margin: 0 6px !important; }
             
-            .global-live-indicator-box { top: 15px; padding: 4px 8px; }
+            .global-live-indicator-box { top: 15px; padding: 4px 8px; left: 15px; transform: translateX(0); } /* Adjusted left for mobile to fit right servers */
             .global-live-badge { height: 26px; padding: 0 10px; font-size: 10px; }
             .vjs-view-counter { padding: 0 8px !important; font-size: 11px !important; height: 26px !important; margin-left: 2px !important; }
 
             .server-box { 
-                bottom: 75px !important; 
-                width: 95%; 
+                top: 15px !important; 
+                right: 15px !important;
+                bottom: auto !important; 
+                width: auto; 
                 padding: 6px;
                 border-radius: 30px;
-                box-sizing: border-box;
-                flex-direction: row; 
-                flex-wrap: nowrap; 
-                justify-content: flex-start; 
-                overflow-x: auto; 
-                -webkit-overflow-scrolling: touch;
-                scroll-behavior: smooth;
             }
             /* Hide Scrollbar for cleaner look */
             .server-box::-webkit-scrollbar { display: none; }
@@ -159,15 +154,6 @@
     <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index', 1)">
         Server 2
     </button>
-    <button id="btn-2" class="server-btn badge-hd" onclick="changeServer('https://live.smtahmidx.workers*dev/', 2)">
-        Server 3
-    </button>
-    <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://fox-fhd.nextgoalfox.workers.dev/', 3)">
-        Server 4
-    </button>
-    <button id="btn-4" class="server-btn badge-4k" onclick="changeServer('https://fx-4k.fifalive-app.workers.dev/', 4)">
-        Server 5
-    </button>
 </div>
 
 <div class="global-live-indicator-box" id="liveIndicator">
@@ -180,7 +166,7 @@
 
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted>
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/sst/0/master_1500.m3u8?hdntl=Expires=1783129192~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclC9PB1Xakwb9imTbouhZ2u5Ds84oYSWo2ybKMIZCc8t39jjQw6tdWXne5OwlT68xYlgffsffxAutpkcMOzokskM" type="application/x-mpegURL">
+        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783102977~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCnnN1PG78aLBVbamllNib5MA13mmD9YNe7jP0fPipq04qTkLzvdawumBgGHTn0ghGI36WibGA_kfLvSDo2Q38G" type="application/x-mpegURL">
     </video>
 </div>
 
@@ -228,11 +214,8 @@
 
     window.addEventListener('load', function() {
         var serverList=[
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/sst/0/master_1500.m3u8?hdntl=Expires=1783129192~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclC9PB1Xakwb9imTbouhZ2u5Ds84oYSWo2ybKMIZCc8t39jjQw6tdWXne5OwlT68xYlgffsffxAutpkcMOzokskM",
-            "https://tahmidx.shusanta-project.workers.dev/",
-            "https://live.smtahmidx.workers*dev/",
-            "https://fox-fhd.nextgoalfox.workers.dev/",
-            "https://fx-4k.fifalive-app.workers.dev/"
+            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783102977~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclCnnN1PG78aLBVbamllNib5MA13mmD9YNe7jP0fPipq04qTkLzvdawumBgGHTn0ghGI36WibGA_kfLvSDo2Q38G",
+            "https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index"
         ];
         var currentServerIndex=0, isSwitching=!1;
         
@@ -275,7 +258,7 @@
             var t=document.getElementById('btn-'+n);
             if(t) t.classList.add('active');
 
-            if (n < 4) {
+            if (n < 2) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
                 var fplayer = document.getElementById('fluid-player');
