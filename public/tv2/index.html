@@ -15,30 +15,18 @@
     <link rel="stylesheet" href="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.css" type="text/css">
     
     <style>
-        /* ফিক্স: 100dvh ব্যবহার করা হয়েছে যাতে মোবাইলে অ্যাড্রেস বারের নিচে প্লেয়ার না ঢুকে যায় */
-        body, html { 
-            margin: 0; padding: 0; 
-            width: 100%; 
-            height: 100vh; 
-            height: 100dvh; 
-            background-color: #050505; 
-            overflow: hidden; 
-            font-family: 'Hind Siliguri', 'Inter', sans-serif; 
-            color: #fff; 
-        }
+        /* ফিক্স: 100dvh দেওয়া হলো যাতে মোবাইলের অ্যাড্রেস বারের নিচে না ঢুকে যায় */
+        body, html { margin: 0; padding: 0; width: 100%; height: 100vh; height: 100dvh; background-color: #050505; overflow: hidden; font-family: 'Hind Siliguri', 'Inter', sans-serif; color: #fff; }
         
-        #vjs-wrapper, #fluid-wrapper { 
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
-            width: 100%; height: 100%; 
-        }
+        #vjs-wrapper, #fluid-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #fluid-wrapper { display: none; background: #000; z-index: 1; }
         #vjs-wrapper { z-index: 2; }
         
         .fluid_video_wrapper { width: 100% !important; height: 100% !important; }
-        
-        /* ফিক্স: ভিডিও যেন স্ক্রিনের বাইরে না যায় */
         .video-js { width: 100% !important; height: 100% !important; background-color: transparent; }
-        .video-js .vjs-tech { object-fit: contain !important; }
+        
+        /* ফিক্স: ভিডিও যেন রেশিও ঠিক রেখে স্ক্রিনের ভেতরেই থাকে */
+        .video-js .vjs-tech { object-fit: contain !important; } 
         
         /* ================= REMOVE BIG PLAY/PAUSE BUTTON ================= */
         .video-js .vjs-big-play-button { display: none !important; }
@@ -90,13 +78,13 @@
 
         /* SERVER BOX - MOVED TO TOP RIGHT (ওভারল্যাপ ফিক্স করা হয়েছে) */
         .server-box {
-            position: absolute; right: 25px; top: 20px !important; z-index: 9999; 
+            position: absolute; right: 25px; z-index: 9999; 
             display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
-            max-width: 80%; /* যেন অনেক বাটন থাকলেও স্ক্রিন পার না হয় */
-            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); 
-            padding: 8px 12px; border-radius: 40px; 
+            max-width: 85%; /* ফিক্স: স্ক্রিন পার হয়ে যাবে না */
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); padding: 8px 12px; border-radius: 40px; 
             border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 30px rgba(0,0,0,.3);
-            transition: all 0.4s ease; opacity: 1; visibility: visible;
+            top: 20px !important; bottom: auto; transition: all 0.4s ease;
+            opacity: 1; visibility: visible;
         }
         :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
 
@@ -117,11 +105,13 @@
             .server-box { 
                 top: 15px !important; 
                 right: 15px !important;
-                max-width: 90%;
+                bottom: auto !important; 
+                width: auto; 
                 padding: 6px;
                 border-radius: 30px;
-                gap: 5px;
+                gap: 5px; /* ফিক্স: বাটনের মাঝে গ্যাপ */
             }
+            /* Hide Scrollbar for cleaner look */
             .server-box::-webkit-scrollbar { display: none; }
             
             .server-btn { white-space: nowrap; margin-top: 2px; padding: 6px 12px; font-size: 12px; }
@@ -134,26 +124,29 @@
 <body>
 
 <div class="server-box">
-    <!-- Server 1 (আপনার দেওয়া লিংক ঠিক রাখা হয়েছে) -->
+    <!-- Server 1 (আপনার দেওয়া অরিজিনাল লিংক) -->
     <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A', 0)">
         Server 1
     </button>
     
-    <!-- Server 2, 3, 4 এর লিংকগুলো 'YOUR_SERVER_X_LINK_HERE' এর জায়গায় পরে বসিয়ে নিবেন -->
-    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('YOUR_SERVER_2_LINK_HERE', 1)">
+    <!-- Server 2 (আপনার দেওয়া অরিজিনাল লিংক) -->
+    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index', 1)">
         Server 2
     </button>
+
+    <!-- Server 3 এবং 4 (পরে শুধু লিংকের জায়গায় আপনার আসল লিংক বসিয়ে নিবেন) -->
     <button id="btn-2" class="server-btn" onclick="changeServer('YOUR_SERVER_3_LINK_HERE', 2)">
         Server 3
     </button>
-    <button id="btn-3" class="server-btn" onclick="changeServer('YOUR_SERVER_4_LINK_HERE', 3)">
+    <button id="btn-3" class="server-btn" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A', 3)">
         Server 4
     </button>
 </div>
 
 <div id="vjs-wrapper">
+    <!-- আপনার দেওয়া অরিজিনাল সোর্স কোড -->
     <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted>
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A">
+        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783199698~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclD3o8pTLlnrVXd_aRpYL--2KvYz02H9HDmQbMyG43l9y0llOhL8e-lxns6-6rmrBhLRpVdlCHaKP8FUfnue5N8J">
     </video>
 </div>
 
@@ -166,6 +159,7 @@
 <script defer src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
 
 <script defer>
+    /* আপনার দেওয়া সম্পূর্ণ লজিক এখানে হুবহু রাখা হলো */
     var hlsFluid = null;
     var fluidPlayerInstance = null;
 
@@ -197,14 +191,13 @@
     }
 
     window.addEventListener('load', function() {
-        // এখানে আপনার সব সার্ভারের লিংকগুলো সিরিয়ালি বসাবেন
-        var serverList = [
+        // বাটনের সাথে মিল রেখে array আপডেট করা হয়েছে যাতে error হলে অটোমেটিক ঠিকঠাক সুইচ করে
+        var serverList=[
             "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A",
-            "YOUR_SERVER_2_LINK_HERE",
+            "https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index",
             "YOUR_SERVER_3_LINK_HERE",
-            "YOUR_SERVER_4_LINK_HERE"
+            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A"
         ];
-        
         var currentServerIndex=0, isSwitching=!1;
         
         var player = videojs('live-player', {
@@ -235,7 +228,7 @@
             var t=document.getElementById('btn-'+n);
             if(t) t.classList.add('active');
 
-            // আপনার আগের লজিক অনুযায়ী Server 1, 2 (n < 2) Video.js দিয়ে চলবে, এবং 3, 4 (n >= 2) Fluid Player দিয়ে চলবে।
+            // আপনার লজিক অনুযায়ী: Server 1 ও 2 (n < 2) Video.js দিয়ে চলবে, বাকিগুলা Fluid Player দিয়ে চলবে
             if (n < 2) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
