@@ -1158,10 +1158,9 @@ function closeNoticePopup() {
     const popup = document.getElementById('mainNoticePopup');
     if(popup) {
         popup.classList.add('hidden');
-        setTimeout(() => popup.remove(), 500); // DOM থেকে রিমুভ করে দিবে
+        setTimeout(() => popup.remove(), 500);
     }
 }
-// ৫ সেকেন্ড পর অটোমেটিক হাইড হবে
 setTimeout(closeNoticePopup, 10000);
 
 /* Anti‑inspect */
@@ -1405,11 +1404,9 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
     
     function attempt(idx){
         if(sid!==playbackSessionId) return;
-        // যদি সবগুলো লিংকেই সমস্যা থাকে তাহলে Error দেখাবে
         if(idx >= (urls||[]).length){ setStreamStatus("ERROR",isLive,true); return; }
         
         const url = (urls[idx] || "").trim();
-        // যদি এই ইন্ডেক্সের লিংক খালি থাকে, তবে অটোমেটিক পরবর্তী লিংক চেক করবে
         if(!url) { attempt(idx+1); return; }
 
         setStreamStatus(idx === startIndex ? "BUFFERING" : "RETRYING", isLive);
@@ -1420,6 +1417,10 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
         const e = document.getElementById('embed-player');
         
         v.muted = false;
+
+        // UI Event sync for buffering vs playing
+        v.onwaiting = () => { if(sid===playbackSessionId) setStreamStatus("BUFFERING", isLive); };
+        v.onplaying = () => { if(sid===playbackSessionId) setStreamStatus("PLAYING", isLive); };
 
         const u = url.toLowerCase();
         const isM3u8 = u.includes('.m3u8');
@@ -1444,22 +1445,38 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                         enableWorker: true,
                         lowLatencyMode: false,
                         liveSyncDurationCount: 3,
-                        maxBufferLength: 10,
-                        maxMaxBufferLength: 30, 
-                        fragLoadingMaxRetry: 10,
-                        manifestLoadingMaxRetry: 10,
-                        levelLoadingMaxRetry: 10,
+                        // ── ULTRA BUFFERING CONFIGURATION ──
+                        maxBufferLength: 60,       // Keep 60 seconds of video loaded ahead
+                        maxMaxBufferLength: 120,   // Allow maximum up to 120 seconds
+                        backBufferLength: 30,      // Keep 30s in back buffer
+                        fragLoadingMaxRetry: 15,   // Retry fragments aggressively
+                        manifestLoadingMaxRetry: 15,
+                        levelLoadingMaxRetry: 15,
+                        fragLoadingRetryDelay: 1000,
+                        appendErrorMaxRetry: 10
                     }); 
                     hls.loadSource(url); 
                     hls.attachMedia(v);
                     hls.on(Hls.Events.MANIFEST_PARSED, () => safePlay(v, isLive));
+                    
+                    // ── SMART AUTO RECONNECT ──
+                    let errCount = 0;
                     hls.on(Hls.Events.ERROR, (ev,d) => { 
                         if(d.fatal) {
                             if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                                attempt(idx+1);
+                                errCount++;
+                                if(errCount <= 5) {
+                                    console.warn(`[Auto-Reconnect] Network Drop. Attempt ${errCount}/5`);
+                                    setStreamStatus("RETRYING", isLive);
+                                    setTimeout(() => hls.startLoad(), 1500); // Try to revive current link
+                                } else {
+                                    attempt(idx+1); // Go to Server 2 only if dead for good
+                                }
                             } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                                console.warn("[Auto-Recover] Media Error.");
                                 hls.recoverMediaError();
                             } else {
+                                hls.destroy();
                                 attempt(idx+1); 
                             }
                         }
@@ -1476,12 +1493,16 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                     dashPlayer.updateSettings({
                         streaming: { 
                             lowLatencyEnabled: false,
-                            retryAttempts: { MPD: 10 } 
+                            retryAttempts: { MPD: 10, media: 10 } 
                         }
                     });
                     dashPlayer.initialize(v, url, true);
-                    dashPlayer.on(dashjs.MediaPlayer.events.PLAYBACK_STARTED, () => setStreamStatus("PLAYING",isLive));
-                    dashPlayer.on(dashjs.MediaPlayer.events.ERROR, () => attempt(idx+1));
+                    
+                    let dashErrCount = 0;
+                    dashPlayer.on(dashjs.MediaPlayer.events.ERROR, (e) => {
+                        dashErrCount++;
+                        if(dashErrCount > 5) attempt(idx+1);
+                    });
                 } else attempt(idx+1);
             } 
             else if(isTs) {
@@ -1516,8 +1537,10 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                             });
                         });
 
+                        let tsErrCount = 0;
                         tsPlayer.on(mpegts.Events.ERROR, () => {
-                            if(!isFailed){
+                            tsErrCount++;
+                            if(!isFailed && tsErrCount > 5){
                                 isFailed = true;
                                 tsPlayer.destroy();
                                 attempt(idx+1);
@@ -1536,7 +1559,6 @@ function playStream(title, desc, urls, isLive, startIndex = 0){
                 v.src = url;
                 safePlay(v, isLive);
                 v.onerror = () => attempt(idx+1);
-                v.onplaying = () => setStreamStatus("PLAYING",isLive);
             }
         }
     }
