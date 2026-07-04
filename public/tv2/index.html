@@ -191,12 +191,27 @@
     // --- FETCH LINKS FROM JSONBIN ---
     async function fetchLinks() {
         try {
-            const response = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, {
+            // Timestamp added to bust cache
+            const url = `https://api.jsonbin.io/v3/b/${binId}/latest?meta=false&t=${Date.now()}`;
+            const response = await fetch(url, {
                 method: "GET",
-                headers: { "X-Access-Key": accessKey }
+                headers: { 
+                    "X-Access-Key": accessKey,
+                    "Cache-Control": "no-cache, no-store, must-revalidate"
+                }
             });
             const data = await response.json();
-            return data.record.fifaclick || [];
+            let rawLinks = [];
+            
+            // Handle different possible JSON structures safely
+            if (data && data.record && data.record.fifaclick) {
+                rawLinks = data.record.fifaclick;
+            } else if (data && data.fifaclick) {
+                rawLinks = data.fifaclick;
+            }
+            
+            // Clean up URLs: Trim spaces and remove internal whitespaces
+            return rawLinks.map(link => String(link).trim().replace(/\s+/g, "")).filter(link => link.length > 0);
         } catch (error) {
             console.error("Error fetching servers:", error);
             return [];
@@ -241,7 +256,7 @@
 
         let newLinks = [];
         for(let i=1; i<=5; i++) {
-            let val = document.getElementById('link-'+i).value.trim();
+            let val = document.getElementById('link-'+i).value.trim().replace(/\s+/g, "");
             if(val !== "") newLinks.push(val);
         }
 
@@ -325,9 +340,16 @@
         });
         
         player.ready(function(){
-            player.src({src: serverList[0], type: 'application/x-mpegURL'});
-            player.muted(true);
-            player.play().catch(e => console.log("Autoplay blocked:", e));
+            if(serverList.length > 0 && serverList[0]) {
+                player.src({src: serverList[0], type: 'application/x-mpegURL'});
+                player.load(); // CRUCIAL FIX: Needs load() after dynamically setting src
+                player.muted(true);
+                
+                let playPromise = player.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => console.log("Autoplay blocked:", e));
+                }
+            }
         });
 
         // Error Handling & Auto-Switch
@@ -343,6 +365,9 @@
         window.changeServer = function(url, index){
             if(index === currentServerIndex) return;
             
+            // Ensure pure string with no spaces
+            let cleanUrl = String(url).trim().replace(/\s+/g, "");
+            
             currentServerIndex = index;
             isSwitching = false;
             
@@ -357,20 +382,28 @@
                 var fplayer = document.getElementById('fluid-player');
                 if(fplayer && typeof fplayer.pause === 'function') fplayer.pause();
                 
-                player.error(null);
+                player.error(null); // Clear errors
                 player.pause();
-                player.src({src: url, type: 'application/x-mpegURL'});
-                player.load();
-                player.play().then(function(){isSwitching = false}).catch(function(e){
-                    console.log("Autoplay failed:",e);
-                    setTimeout(function(){isSwitching = false},2500);
-                });
+                player.src({src: cleanUrl, type: 'application/x-mpegURL'});
+                player.load(); // CRUCIAL FIX
+                
+                setTimeout(() => {
+                    let playPromise = player.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(function(){
+                            isSwitching = false;
+                        }).catch(function(e){
+                            console.log("Autoplay failed:",e);
+                            setTimeout(function(){isSwitching = false},2500);
+                        });
+                    }
+                }, 150);
             } else {
                 document.getElementById('vjs-wrapper').style.display = 'none';
                 document.getElementById('fluid-wrapper').style.display = 'block';
                 player.pause();
                 
-                initFluidPlayer(url);
+                initFluidPlayer(cleanUrl);
                 isSwitching = false;
             }
         };
