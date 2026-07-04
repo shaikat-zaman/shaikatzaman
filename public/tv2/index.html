@@ -104,6 +104,8 @@
         .btn-save:hover { background: #218838; }
         .btn-close { background: #dc3545; color: white; }
         .btn-close:hover { background: #c82333; }
+        
+        .disabled-input { background: rgba(255,255,255,0.02) !important; opacity: 0.6; cursor: not-allowed; border-color: rgba(255,255,255,0.1) !important; }
 
         :fullscreen .server-box, :-webkit-full-screen .server-box, 
         :fullscreen .admin-btn, :-webkit-full-screen .admin-btn,
@@ -148,11 +150,11 @@
 <button class="admin-btn" onclick="openAdmin()">Admin</button>
 <div id="admin-modal" class="admin-modal">
     <h3>Update Servers (fifaclick)</h3>
-    <input type="text" id="link-1" placeholder="Server 1 URL">
-    <input type="text" id="link-2" placeholder="Server 2 URL">
-    <input type="text" id="link-3" placeholder="Server 3 URL">
-    <input type="text" id="link-4" placeholder="Server 4 URL">
-    <input type="text" id="link-5" placeholder="Server 5 URL">
+    <input type="text" id="link-1" placeholder="Server 1 URL (from JSONBin)">
+    <input type="text" id="link-2" class="disabled-input" placeholder="Server 2 is FIXED in Code" disabled>
+    <input type="text" id="link-3" placeholder="Server 3 URL (from JSONBin)">
+    <input type="text" id="link-4" placeholder="Server 4 URL (from JSONBin)">
+    <input type="text" id="link-5" placeholder="Server 5 URL (from JSONBin)">
     <button id="save-btn" class="btn-save" onclick="saveAdminLinks()">Save Changes</button>
     <button class="btn-close" onclick="document.getElementById('admin-modal').style.display='none'">Close</button>
 </div>
@@ -179,7 +181,11 @@
     const binId = "6a491896f5f4af5e295ef5c1";
     const accessKey = "$2a$10$UDg3EM1GhVRXN5vc8wWnouOZCa3l3.IYfj/haXk59yVRyHST0zttW";
     const masterKey = "$2a$10$dKSyOmIIRH0pld2tRd216ep0YAQUY/CpRjFIKx2a3jibbnuEfiNma";
+    
+    // --- HARDCODED SERVER 2 LINK ---
+    const fixedServer2Url = "https://ezlivetv-proxy.martvila-com.workers.dev/proxy?url=https%3A%2F%2Fprod-cdn01-live.toffeelive.com%2Flive%2FFIFA-2026-2%2Fsst%2F0%2Fmaster_1500.m3u8%3Fhdntl%3DExpires%3D1783263610~_GO%3DGenerated~URLPrefix%3DaHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature%3DAeQsclACkE_LYuAijK37sQ4z1E0yWCBPGHgibUEozDKsmy_6ONCKeh05HI3wYEPk8YUdF6sodfKg_R_IWE0kj9f2CoUN";
 
+    var rawJsonLinks = []; 
     var serverList = [];
     var currentServerIndex = 0;
     var isSwitching = false;
@@ -191,7 +197,6 @@
     // --- FETCH LINKS FROM JSONBIN ---
     async function fetchLinks() {
         try {
-            // Timestamp added to bust cache
             const url = `https://api.jsonbin.io/v3/b/${binId}/latest?meta=false&t=${Date.now()}`;
             const response = await fetch(url, {
                 method: "GET",
@@ -203,18 +208,17 @@
             const data = await response.json();
             let rawLinks = [];
             
-            // Handle different possible JSON structures safely
             if (data && data.record && data.record.fifaclick) {
                 rawLinks = data.record.fifaclick;
             } else if (data && data.fifaclick) {
                 rawLinks = data.fifaclick;
             }
             
-            // Clean up URLs: Trim spaces and remove internal whitespaces
-            return rawLinks.map(link => String(link).trim().replace(/\s+/g, "")).filter(link => link.length > 0);
+            // Clean up URLs and store globally for Admin Panel use
+            rawJsonLinks = rawLinks.map(link => String(link).trim().replace(/\s+/g, "")).filter(link => link.length > 0);
         } catch (error) {
             console.error("Error fetching servers:", error);
-            return [];
+            rawJsonLinks = [];
         }
     }
 
@@ -241,9 +245,12 @@
         const pass = prompt("Enter Admin Password:");
         if (pass === "294933") {
             document.getElementById('admin-modal').style.display = 'block';
-            for(let i=0; i<5; i++) {
-                document.getElementById('link-'+(i+1)).value = serverList[i] || "";
-            }
+            
+            // Load ONLY the JSONBin URLs into the respective fields (skip Server 2)
+            document.getElementById('link-1').value = rawJsonLinks[0] || "";
+            document.getElementById('link-3').value = rawJsonLinks[1] || "";
+            document.getElementById('link-4').value = rawJsonLinks[2] || "";
+            document.getElementById('link-5').value = rawJsonLinks[3] || "";
         } else if(pass !== null) {
             alert("Incorrect Password!");
         }
@@ -255,10 +262,14 @@
         saveBtn.disabled = true;
 
         let newLinks = [];
-        for(let i=1; i<=5; i++) {
-            let val = document.getElementById('link-'+i).value.trim().replace(/\s+/g, "");
-            if(val !== "") newLinks.push(val);
-        }
+        // Only grab values from the editable fields
+        newLinks.push(document.getElementById('link-1').value.trim().replace(/\s+/g, ""));
+        newLinks.push(document.getElementById('link-3').value.trim().replace(/\s+/g, ""));
+        newLinks.push(document.getElementById('link-4').value.trim().replace(/\s+/g, ""));
+        newLinks.push(document.getElementById('link-5').value.trim().replace(/\s+/g, ""));
+        
+        // Remove empty ones before saving
+        newLinks = newLinks.filter(l => l !== "");
 
         const success = await saveLinks(newLinks);
         if(success) {
@@ -301,10 +312,21 @@
 
     // Initialize logic on page load
     window.addEventListener('load', async function() {
-        // Fetch dynamic links
-        serverList = await fetchLinks();
-        document.getElementById('loading-msg').style.display = 'none';
+        // Fetch dynamic links (Sets rawJsonLinks)
+        await fetchLinks();
+        
+        // Assemble final Server List putting Fixed Link exactly at Index 1 (Server 2)
+        let absoluteServers = [];
+        absoluteServers[0] = rawJsonLinks[0] || "";  // Server 1 (Dynamic)
+        absoluteServers[1] = fixedServer2Url;        // Server 2 (FIXED)
+        absoluteServers[2] = rawJsonLinks[1] || "";  // Server 3 (Dynamic)
+        absoluteServers[3] = rawJsonLinks[2] || "";  // Server 4 (Dynamic)
+        absoluteServers[4] = rawJsonLinks[3] || "";  // Server 5 (Dynamic)
+        
+        // Filter out empty slots for the buttons
+        serverList = absoluteServers.filter(url => url !== "");
 
+        document.getElementById('loading-msg').style.display = 'none';
         const srvBox = document.getElementById('server-container');
         
         if (serverList.length === 0) {
@@ -342,7 +364,7 @@
         player.ready(function(){
             if(serverList.length > 0 && serverList[0]) {
                 player.src({src: serverList[0], type: 'application/x-mpegURL'});
-                player.load(); // CRUCIAL FIX: Needs load() after dynamically setting src
+                player.load(); 
                 player.muted(true);
                 
                 let playPromise = player.play();
@@ -365,9 +387,7 @@
         window.changeServer = function(url, index){
             if(index === currentServerIndex) return;
             
-            // Ensure pure string with no spaces
             let cleanUrl = String(url).trim().replace(/\s+/g, "");
-            
             currentServerIndex = index;
             isSwitching = false;
             
@@ -375,17 +395,16 @@
             var targetBtn = document.getElementById('btn-' + index);
             if(targetBtn) targetBtn.classList.add('active');
 
-            // According to your original logic: First 2 servers use VideoJS, rest use FluidPlayer
             if (index < 2) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
                 var fplayer = document.getElementById('fluid-player');
                 if(fplayer && typeof fplayer.pause === 'function') fplayer.pause();
                 
-                player.error(null); // Clear errors
+                player.error(null); 
                 player.pause();
                 player.src({src: cleanUrl, type: 'application/x-mpegURL'});
-                player.load(); // CRUCIAL FIX
+                player.load(); 
                 
                 setTimeout(() => {
                     let playPromise = player.play();
