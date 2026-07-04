@@ -80,14 +80,41 @@
             top: 20px !important; bottom: auto; transition: all 0.4s ease;
             opacity: 1; visibility: visible;
         }
-        :fullscreen .server-box, :-webkit-full-screen .server-box { display: none !important; }
+        
+        /* ADMIN PANEL UI */
+        .admin-btn {
+            position: absolute; top: 20px; left: 20px; z-index: 9999; background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 30px; font-weight: 600; 
+            font-size: 13px; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); color: #fff; transition: 0.3s;
+        }
+        .admin-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .admin-modal {
+            display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.2); 
+            border-radius: 15px; padding: 25px; z-index: 10000; width: 90%; max-width: 450px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+        .admin-modal h3 { margin-top: 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 20px; font-family: 'Inter', sans-serif; }
+        .admin-modal input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; margin-bottom: 15px; border-radius: 6px; outline: none; transition: 0.3s;}
+        .admin-modal input:focus { border-color: #00d2ff; }
+        .admin-modal button { width: 100%; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+        
+        .btn-save { background: #28a745; color: white; }
+        .btn-save:hover { background: #218838; }
+        .btn-close { background: #dc3545; color: white; }
+        .btn-close:hover { background: #c82333; }
+
+        :fullscreen .server-box, :-webkit-full-screen .server-box, 
+        :fullscreen .admin-btn, :-webkit-full-screen .admin-btn,
+        :fullscreen .admin-modal, :-webkit-full-screen .admin-modal { display: none !important; }
 
         .server-btn { background: 0 0; color: #ccc; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .3s; border: none; position: relative; }
         .server-btn:hover { background: rgba(255,255,255,.1); color: #fff }
         .server-btn.active { background: rgba(255,255,255,0.2); color: #fff; box-shadow: 0 4px 15px rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); font-weight: 700 }
         
         .badge-hd::after { content: 'HD'; position: absolute; top: -6px; right: -4px; background: #00d2ff; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-        .badge-4k::after { content: '4K'; position: absolute; top: -6px; right: -4px; background: #FFD700; color: #000; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(255,215,0,0.5); }
+        .loading-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 99; font-size: 18px; font-weight: bold; color: #aaa; }
 
         /* ================= MOBILE RESPONSIVE TWEAKS ================= */
         @media (max-width: 768px) {
@@ -104,10 +131,9 @@
                 padding: 6px;
                 border-radius: 30px;
             }
-            /* Hide Scrollbar for cleaner look */
             .server-box::-webkit-scrollbar { display: none; }
-            
             .server-btn { white-space: nowrap; margin-top: 2px; padding: 6px 12px; font-size: 12px; }
+            .admin-btn { top: 15px !important; left: 15px !important; padding: 6px 12px; font-size: 12px;}
             
             .video-js.vjs-has-started.vjs-user-inactive.vjs-playing .vjs-control-bar,
             .fluid_controls_container { opacity: 1 !important; visibility: visible !important; display: flex !important; transform: translateX(-50%) translateY(0) !important; }
@@ -116,19 +142,28 @@
 </head>
 <body>
 
-<div class="server-box">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783178768~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A', 0)">
-        Server 1
-    </button>
-    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index', 1)">
-        Server 2
-    </button>
+<div id="loading-msg" class="loading-text">Loading Servers...</div>
+
+<!-- Admin UI -->
+<button class="admin-btn" onclick="openAdmin()">Admin</button>
+<div id="admin-modal" class="admin-modal">
+    <h3>Update Servers (fifaclick)</h3>
+    <input type="text" id="link-1" placeholder="Server 1 URL">
+    <input type="text" id="link-2" placeholder="Server 2 URL">
+    <input type="text" id="link-3" placeholder="Server 3 URL">
+    <input type="text" id="link-4" placeholder="Server 4 URL">
+    <input type="text" id="link-5" placeholder="Server 5 URL">
+    <button id="save-btn" class="btn-save" onclick="saveAdminLinks()">Save Changes</button>
+    <button class="btn-close" onclick="document.getElementById('admin-modal').style.display='none'">Close</button>
+</div>
+
+<div class="server-box" id="server-container">
+    <!-- Buttons generated dynamically -->
 </div>
 
 <div id="vjs-wrapper">
-    <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted>
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783199917~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclAQ5xDLzTjmA80E75PXuUmm8zhmvZN9aL2xr9SH-yM6bzE-uvXTWt9HdRuiENLRpmuWTfuTllLjGzWdPBZ53jQP&#39HR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclACIm8Xu-LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A" type="application/x-mpegURL">
-    </video>
+    <!-- Removed default source so it doesn't load a dead link. Handled via JS -->
+    <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted></video>
 </div>
 
 <div id="fluid-wrapper">
@@ -140,9 +175,88 @@
 <script defer src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
 
 <script defer>
+    // --- JSONBIN CONFIGURATION ---
+    const binId = "6a491896f5f4af5e295ef5c1";
+    const accessKey = "$2a$10$8spWUXdo6kn1FttXgE7tSOjDcLD0Vz2lHpRVq2IzduMWG1x/FD6L2";
+    const masterKey = "$2a$10$UDg3EM1GhVRXN5vc8wWnouOZCa3l3.IYfj/haXk59yVRyHST0zttW";
+
+    var serverList = [];
+    var currentServerIndex = 0;
+    var isSwitching = false;
+    var player = null;
+    
     var hlsFluid = null;
     var fluidPlayerInstance = null;
 
+    // --- FETCH LINKS FROM JSONBIN ---
+    async function fetchLinks() {
+        try {
+            const response = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, {
+                method: "GET",
+                headers: { "X-Access-Key": accessKey }
+            });
+            const data = await response.json();
+            return data.record.fifaclick || [];
+        } catch (error) {
+            console.error("Error fetching servers:", error);
+            return [];
+        }
+    }
+
+    // --- SAVE LINKS TO JSONBIN ---
+    async function saveLinks(linksArray) {
+        try {
+            const response = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Master-Key": masterKey
+                },
+                body: JSON.stringify({ fifaclick: linksArray })
+            });
+            return response.ok;
+        } catch (error) {
+            console.error("Error saving servers:", error);
+            return false;
+        }
+    }
+
+    // --- ADMIN PANEL LOGIC ---
+    function openAdmin() {
+        const pass = prompt("Enter Admin Password:");
+        if (pass === "294933") {
+            document.getElementById('admin-modal').style.display = 'block';
+            for(let i=0; i<5; i++) {
+                document.getElementById('link-'+(i+1)).value = serverList[i] || "";
+            }
+        } else if(pass !== null) {
+            alert("Incorrect Password!");
+        }
+    }
+
+    async function saveAdminLinks() {
+        const saveBtn = document.getElementById('save-btn');
+        saveBtn.innerText = "Saving...";
+        saveBtn.disabled = true;
+
+        let newLinks = [];
+        for(let i=1; i<=5; i++) {
+            let val = document.getElementById('link-'+i).value.trim();
+            if(val !== "") newLinks.push(val);
+        }
+
+        const success = await saveLinks(newLinks);
+        if(success) {
+            alert("Servers successfully updated!");
+            location.reload(); 
+        } else {
+            alert("Failed to update servers. Check console.");
+            saveBtn.innerText = "Save Changes";
+            saveBtn.disabled = false;
+        }
+    }
+
+    // --- PLAYER FUNCTIONS ---
     function initFluidPlayer(url) {
         if(!fluidPlayerInstance) {
             fluidPlayerInstance = fluidPlayer('fluid-player', {
@@ -170,14 +284,32 @@
         }
     }
 
-    window.addEventListener('load', function() {
-        var serverList=[
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-2/sst/0/master_1500.m3u8?hdntl=Expires=1783199917~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AeQsclAQ5xDLzTjmA80E75PXuUmm8zhmvZN9aL2xr9SH-yM6bzE-uvXTWt9HdRuiENLRpmuWTfuTllLjGzWdPBZ53jQP&#39LxQZ4rieYF2odZ2zEIcLdT9FdxbjlQaWbbjPR9Pi800hYbHSYD_4cvLV0mdyQ4SHihg4BSBKmoaS0A",
-            "https://fox-fhd.nextgoalfox.workers.dev/"
-        ];
-        var currentServerIndex=0, isSwitching=!1;
+    // Initialize logic on page load
+    window.addEventListener('load', async function() {
+        // Fetch dynamic links
+        serverList = await fetchLinks();
+        document.getElementById('loading-msg').style.display = 'none';
+
+        const srvBox = document.getElementById('server-container');
         
-        var player = videojs('live-player', {
+        if (serverList.length === 0) {
+            document.getElementById('loading-msg').innerText = "No servers found. Please add via Admin.";
+            document.getElementById('loading-msg').style.display = 'block';
+            return;
+        }
+
+        // Generate Server Buttons
+        serverList.forEach((link, idx) => {
+            const btn = document.createElement('button');
+            btn.id = 'btn-' + idx;
+            btn.className = 'server-btn badge-hd' + (idx === 0 ? ' active' : '');
+            btn.innerText = 'Server ' + (idx + 1);
+            btn.onclick = () => changeServer(link, idx);
+            srvBox.appendChild(btn);
+        });
+
+        // Initialize Video.JS
+        player = videojs('live-player', {
             html5: { vhs: { overrideNative: !0, allowCrossfileNaming: !0 } },
             muted: !0,
             controlBar: {
@@ -193,52 +325,62 @@
         });
         
         player.ready(function(){
+            player.src({src: serverList[0], type: 'application/x-mpegURL'});
             player.muted(true);
-            player.play();
+            player.play().catch(e => console.log("Autoplay blocked:", e));
         });
 
-        window.changeServer=function(e,n){
-            if(n === currentServerIndex) return;
-            
-            currentServerIndex=n, isSwitching=!1;
-            document.querySelectorAll('.server-btn').forEach(btn=>btn.classList.remove('active'));
-            var t=document.getElementById('btn-'+n);
-            if(t) t.classList.add('active');
+        // Error Handling & Auto-Switch
+        player.on('error',function(){
+            if(isSwitching) return;
+            var nextServer = currentServerIndex + 1;
+            if (nextServer < serverList.length) {
+                isSwitching = true;
+                setTimeout(function(){ changeServer(serverList[nextServer], nextServer) }, 3000);
+            }
+        });
 
-            if (n < 2) {
+        window.changeServer = function(url, index){
+            if(index === currentServerIndex) return;
+            
+            currentServerIndex = index;
+            isSwitching = false;
+            
+            document.querySelectorAll('.server-btn').forEach(btn => btn.classList.remove('active'));
+            var targetBtn = document.getElementById('btn-' + index);
+            if(targetBtn) targetBtn.classList.add('active');
+
+            // According to your original logic: First 2 servers use VideoJS, rest use FluidPlayer
+            if (index < 2) {
                 document.getElementById('fluid-wrapper').style.display = 'none';
                 document.getElementById('vjs-wrapper').style.display = 'block';
                 var fplayer = document.getElementById('fluid-player');
-                if(fplayer && fplayer.pause) fplayer.pause();
+                if(fplayer && typeof fplayer.pause === 'function') fplayer.pause();
                 
                 player.error(null);
                 player.pause();
-                player.src({src:e,type:'application/x-mpegURL'});
+                player.src({src: url, type: 'application/x-mpegURL'});
                 player.load();
-                player.play().then(function(){isSwitching=!1}).catch(function(e){console.log("Autoplay failed:",e);setTimeout(function(){isSwitching=!1},2500)});
+                player.play().then(function(){isSwitching = false}).catch(function(e){
+                    console.log("Autoplay failed:",e);
+                    setTimeout(function(){isSwitching = false},2500);
+                });
             } else {
                 document.getElementById('vjs-wrapper').style.display = 'none';
                 document.getElementById('fluid-wrapper').style.display = 'block';
                 player.pause();
                 
-                initFluidPlayer(e);
-                isSwitching = !1;
+                initFluidPlayer(url);
+                isSwitching = false;
             }
         };
 
-        player.on('error',function(){
-            if(isSwitching)return;
-            var e=currentServerIndex+1;
-            e<serverList.length&&(isSwitching=!0,setTimeout(function(){changeServer(serverList[e],e)},3e3))
-        });
-
-        const srvBox = document.querySelector('.server-box');
+        // Hide UI in Fullscreen
+        const uiElements = [document.querySelector('.server-box'), document.querySelector('.admin-btn')];
         document.addEventListener('fullscreenchange', () => {
-            if(document.fullscreenElement) {
-                if (srvBox) srvBox.style.display = 'none';
-            } else {
-                if (srvBox) srvBox.style.display = 'flex';
-            }
+            uiElements.forEach(el => {
+                if(el) el.style.display = document.fullscreenElement ? 'none' : 'flex';
+            });
         });
     });
 </script>
