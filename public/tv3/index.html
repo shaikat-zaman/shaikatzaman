@@ -127,9 +127,6 @@
 <body>
 
 <div class="server-box">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783449910~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AWIR_5GJ_VA-UJMPRQ49_1Yq7wGTm4LRBbah4DwzjOrUrG_22RSnBcWQc-RuNgAz7247AxwP7eXMgG8ADhl_EjykJVcK', 0)">
-        Server 1
-    </button>
     
     <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index', 1)">
         Server 2
@@ -141,11 +138,7 @@
     <span> SOUND ON</span>
 </button>
 
-<div id="vjs-wrapper">
-    <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" playsinline autoplay muted>
-        <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783449910~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AWIR_5GJ_VA-UJMPRQ49_1Yq7wGTm4LRBbah4DwzjOrUrG_22RSnBcWQc-RuNgAz7247AxwP7eXMgG8ADhl_EjykJVcK" type="application/x-mpegURL">
-    </video>
-</div>
+
 
 <div id="fluid-wrapper">
     <video id="fluid-player" controls autoplay muted playsinline></video>
@@ -189,7 +182,7 @@
     window.addEventListener('load', function() {
         // TV3-এর লিংক Server 1 এ বসানো হয়েছে 
         var serverList = [
-            "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783449910~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AWIR_5GJ_VA-UJMPRQ49_1Yq7wGTm4LRBbah4DwzjOrUrG_22RSnBcWQc-RuNgAz7247AxwP7eXMgG8ADhl_EjykJVcK",
+            
             "https://node8.no-612.workers.dev/resource/MjQwNTk5MDY0MTY5OjI0MDU5OTA2NDE2OToxMjAzNTpsaXZl/index",
         ];
         
