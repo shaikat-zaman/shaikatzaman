@@ -124,20 +124,32 @@
 <body>
 
 <div class="server-box">
-    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8', 0)">
+    <button id="btn-0" class="server-btn badge-hd active" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/0cd61d679cf6fade863d445906067d560a88e43e84c85d0b02045bddbd3a9f83/1784140791/fox-usa.m3u8', 0)">
         Server 1
     </button>
-    
-    
-    
-    <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://trophystream.com/cors-proxy/https/1nyaler.streamhostingcdn.top/stream/23/index.m3u8', 3)">
+    <button id="btn-1" class="server-btn badge-hd" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/9fb82e7f641e0ba889ed9c7c7c4a038a9c0a5dbd311d66a74173d4dbf879cbc3/1784140815/tsn1-ca.m3u8', 1)">
+        Server 2
+    </button>
+    <button id="btn-2" class="server-btn badge-hd" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/60885ed725e7e588c6ace66109f9e5a3431fcf1cb407d3ea09efa0734c944a83/1784140830/bbcone-uk.m3u8', 2)">
+        Server 3
+    </button>
+    <button id="btn-3" class="server-btn badge-hd" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/bf1fccccbae9ef83ab4fa89d17d5d6764d6b086afecc7a3670c044a1e332211a/1784140842/daznmundial-es.m3u8', 3)">
         Server 4
+    </button>
+    <button id="btn-4" class="server-btn badge-hd" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/6db7204005050c69f9b471065dddab09d40f43b50bc5e7a0e8ce33520b66ad93/1784140854/beinsportsmax-sa.m3u8', 4)">
+        Server 5
+    </button>
+    <button id="btn-5" class="server-btn badge-4k" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/81f32d7c31ce470bc01aca1e30f1a7db5632b0501ea9673ceaa45153f3e50473/1784140867/fox4k-usa.m3u8', 5)">
+        Server 6
+    </button>
+    <button id="btn-6" class="server-btn badge-4k" onclick="changeServer('https://fiveo4.vilevodules.uk/main/secure/1228093a53f3cb9693607ecac9b1841a17e1c7e9c0eef7d986d5a6b10b0d554c/1784140883/beinsportsuhd-sa.m3u8', 6)">
+        Server 7
     </button>
 </div>
 
 <div id="vjs-wrapper">
     <video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered live-player-dimensions" controls preload="metadata" playsinline autoplay muted>
-        <source src="https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8">
+        <source src="https://fiveo4.vilevodules.uk/main/secure/0cd61d679cf6fade863d445906067d560a88e43e84c85d0b02045bddbd3a9f83/1784140791/fox-usa.m3u8">
     </video>
 </div>
 
@@ -184,8 +196,13 @@
     window.addEventListener('load', function() {
         // বাটনের সাথে মিল রেখে array আপডেট করা হয়েছে
         var serverList=[
-            "https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8",
-           
+            "https://fiveo4.vilevodules.uk/main/secure/0cd61d679cf6fade863d445906067d560a88e43e84c85d0b02045bddbd3a9f83/1784140791/fox-usa.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/9fb82e7f641e0ba889ed9c7c7c4a038a9c0a5dbd311d66a74173d4dbf879cbc3/1784140815/tsn1-ca.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/60885ed725e7e588c6ace66109f9e5a3431fcf1cb407d3ea09efa0734c944a83/1784140830/bbcone-uk.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/bf1fccccbae9ef83ab4fa89d17d5d6764d6b086afecc7a3670c044a1e332211a/1784140842/daznmundial-es.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/6db7204005050c69f9b471065dddab09d40f43b50bc5e7a0e8ce33520b66ad93/1784140854/beinsportsmax-sa.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/81f32d7c31ce470bc01aca1e30f1a7db5632b0501ea9673ceaa45153f3e50473/1784140867/fox4k-usa.m3u8",
+            "https://fiveo4.vilevodules.uk/main/secure/1228093a53f3cb9693607ecac9b1841a17e1c7e9c0eef7d986d5a6b10b0d554c/1784140883/beinsportsuhd-sa.m3u8"
         ];
         var currentServerIndex=0, isSwitching=!1;
         
