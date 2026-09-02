@@ -1,166 +1,1422 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
 .portfolio-container {
-  min-height: 100vh;
-  padding: 100px 5%;
-  background: #0b0d17; /* Deep dark background */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 140px 5vw 90px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f3efe5;
+  color: #171814;
 }
 
-/* Header Section */
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.portfolio-watermark {
+  position: absolute;
+  top: 45px;
+  left: 3vw;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(7rem, 18vw, 18rem);
+  font-weight: 800;
+
+  line-height: 0.75;
+  letter-spacing: -0.11em;
+
+  color: rgba(23, 24, 20, 0.035);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.portfolio-side-number {
+  position: absolute;
+  top: 145px;
+  right: 4vw;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+
+  color: rgba(23, 24, 20, 0.48);
+}
+
+.portfolio-side-word {
+  position: absolute;
+  top: 35%;
+  right: -3vw;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.8rem);
+  line-height: 0.9;
+
+  font-style: italic;
+  letter-spacing: -0.05em;
+
+  color: rgba(23, 24, 20, 0.045);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.portfolio-top-rule {
+  position: absolute;
+
+  top: 98px;
+  left: 5vw;
+  right: 5vw;
+
+  height: 1px;
+
+  background: rgba(23, 24, 20, 0.14);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
 .portfolio-header {
-  text-align: center;
-  max-width: 900px;
-  margin-bottom: 60px;
-  z-index: 10;
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto 90px;
+}
+
+.portfolio-kicker {
+  margin-bottom: 23px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.69rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+
+  color: #7a786f;
 }
 
 .portfolio-title {
-  font-size: 3rem;
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(4rem, 8.4vw, 9.2rem);
   font-weight: 800;
-  margin-bottom: 30px;
-  background: linear-gradient(to right, #2dd4bf, #a855f7);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+
+  line-height: 0.81;
+  letter-spacing: -0.09em;
+
   text-transform: uppercase;
-  letter-spacing: 2px;
-}
 
-/* Intro Text Glass Card */
-.portfolio-intro-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 30px;
-  color: #cbd5e1;
-  line-height: 1.7;
-  text-align: justify;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-.portfolio-intro-card p {
-  margin-bottom: 15px;
-}
-
-/* --- Projects Grid Layout --- */
-.projects-grid {
-  display: grid;
-  /* Responsive Columns: কার্ডের সাইজ অনুযায়ী অটো কলাম হবে */
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 40px;
-  width: 100%;
-  max-width: 1200px;
-  z-index: 10;
-}
-
-/* Project Card Styling */
-.project-card {
-  position: relative;
-  border-radius: 20px;
   overflow: hidden;
-  height: 300px; /* কার্ডের ফিক্সড হাইট */
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-  background: #1e1b4b;
 }
 
-/* Image Styling */
-.project-img {
+.portfolio-title-line {
+  display: block;
+
+  will-change: transform, opacity;
+}
+
+.portfolio-title-outline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+
+  font-style: italic;
+
+  letter-spacing: -0.065em;
+  text-transform: none;
+
+  color: transparent;
+  -webkit-text-stroke: 1.5px #191a16;
+}
+
+.portfolio-description {
+  max-width: 760px;
+
+  margin: 43px 0 0 auto;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(0.98rem, 1.16vw, 1.09rem);
+
+  line-height: 1.85;
+
+  color: #5e5d56;
+}
+
+/* =====================================================
+   FEATURED
+===================================================== */
+
+.featured-project {
+  position: relative;
+  z-index: 3;
+
   width: 100%;
-  height: 100%;
-  object-fit: cover; /* ছবি ক্রপ না হয়ে ফিট হবে */
-  transition: transform 0.5s ease;
+  max-width: 1260px;
+
+  margin: 0 auto 110px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(390px, 0.78fr);
+
+  background: #e4ddcf;
+
+  border: 1px solid rgba(23, 24, 20, 0.13);
+
+  overflow: hidden;
+
+  box-shadow:
+    0 30px 70px rgba(35, 31, 22, 0.08);
 }
 
-/* Hover: Image Zoom */
-.project-card:hover .project-img {
-  transform: scale(1.1); /* মাউস নিলে ছবি একটু জুম হবে */
+/* Image */
+
+.featured-project-image {
+  position: relative;
+
+  min-height: 680px;
+
+  overflow: hidden;
+
+  background: #d8d0c1;
 }
 
-/* Overlay Effect (লুকানো ডিটেইলস) */
-.project-overlay {
+.featured-project-image-inner {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+
+  overflow: hidden;
+}
+
+.featured-project-image img {
   width: 100%;
   height: 100%;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center top;
+
+  transition:
+    transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.featured-project:hover .featured-project-image img {
+  transform: scale(1.045);
+}
+
+.featured-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 15, 12, 0.03),
+      rgba(15, 15, 12, 0.1)
+    );
+
+  pointer-events: none;
+}
+
+.featured-badge {
+  position: absolute;
+
+  top: 22px;
+  left: 22px;
+
+  padding: 8px 10px;
+
+  background: rgba(243, 239, 229, 0.9);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.14em;
+
+  color: #1a1b17;
+}
+
+.featured-index {
+  position: absolute;
+
+  right: 22px;
+  bottom: 22px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+
+  color: #fff;
+}
+
+/* Info */
+
+.featured-project-info {
+  padding: 39px 37px;
+
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* লেখাগুলো নিচে থাকবে */
-  padding: 30px;
-  opacity: 0; /* শুরুতে দেখা যাবে না */
-  transition: all 0.4s ease-in-out;
-  transform: translateY(20px); /* একটু নিচে থাকবে */
+
+  background: #eae4d8;
 }
 
-/* Hover: Overlay Appear */
-.project-card:hover .project-overlay {
-  opacity: 1; /* দেখা যাবে */
-  transform: translateY(0px); /* উপরে উঠে আসবে */
+.featured-meta {
+  display: flex;
+  justify-content: space-between;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+
+  color: #817e74;
 }
 
-/* Overlay Content */
-.project-title {
-  font-size: 1.5rem;
-  color: #fff;
-  font-weight: 700;
-  margin-bottom: 10px;
+.featured-project-info h3 {
+  margin: 62px 0 22px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.7rem, 4vw, 4.4rem);
+
+  font-weight: 600;
+  line-height: 0.97;
+
+  letter-spacing: -0.055em;
+
+  color: #171814;
 }
 
-.project-desc {
+.featured-rule {
+  width: 70px;
+  height: 3px;
+
+  margin-bottom: 23px;
+
+  background: #b08016;
+}
+
+.featured-desc {
+  margin: 0 0 16px;
+
+  font-family: 'Manrope', sans-serif;
   font-size: 0.95rem;
-  color: #cbd5e1;
-  margin-bottom: 20px;
+  line-height: 1.72;
+
+  color: #514f48;
 }
 
-/* Tech Stack Tags */
-.tech-stack {
+.featured-long-desc {
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.81rem;
+  line-height: 1.72;
+
+  color: #77746b;
+}
+
+/* Mini gallery */
+
+.featured-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 7px;
+
+  margin-top: 28px;
+}
+
+.mini-project-image {
+  aspect-ratio: 1.25;
+
+  overflow: hidden;
+
+  background: #d5cdbd;
+}
+
+.mini-project-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.mini-project-image:hover img {
+  transform: scale(1.06);
+}
+
+/* Tech */
+
+.featured-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+
+  gap: 7px;
+
+  margin-top: 25px;
 }
 
-.tech-tag {
-  font-size: 0.8rem;
-  padding: 5px 12px;
-  background: rgba(45, 212, 191, 0.1);
-  color: #2dd4bf;
-  border: 1px solid #2dd4bf;
-  border-radius: 50px;
+.featured-tech span {
+  padding: 7px 9px;
+
+  border: 1px solid rgba(23, 24, 20, 0.13);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+
+  color: #65625a;
 }
 
-/* Project Links (Icons) */
-.project-links {
+/* Actions */
+
+.featured-actions {
   display: flex;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: auto;
+  padding-top: 34px;
+}
+
+.primary-project-btn,
+.secondary-project-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  text-decoration: none;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+
+.primary-project-btn {
+  padding: 14px 16px;
+
+  background: #181914;
+  color: #f4efe5;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.primary-project-btn:hover {
+  transform: translateY(-3px);
+  background: #2d2e29;
+}
+
+.secondary-project-btn {
+  padding: 13px 15px;
+
+  border: 1px solid rgba(23, 24, 20, 0.15);
+
+  color: #252620;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.secondary-project-btn:hover {
+  transform: translateY(-3px);
+
+  background: #e1dacb;
+}
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.portfolio-subheading {
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto 30px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+.portfolio-subheading > div > span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.61rem;
+  letter-spacing: 0.15em;
+
+  color: #858279;
+}
+
+.portfolio-subheading h3 {
+  margin: 9px 0 0;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 3.1rem);
+
+  font-weight: 500;
+  font-style: italic;
+
+  letter-spacing: -0.045em;
+
+  color: #1b1c18;
+}
+
+.portfolio-subheading p {
+  max-width: 350px;
+
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.7;
+
+  color: #7a776e;
+}
+
+.development-heading {
+  margin-top: 95px;
+}
+
+.academic-heading {
+  margin-top: 100px;
+}
+
+/* =====================================================
+   LIVE PROJECTS
+===================================================== */
+
+.live-projects-grid {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 20px;
 }
 
-.link-icon {
-  color: #fff;
-  font-size: 1.5rem;
-  transition: 0.3s;
-  cursor: pointer;
+.live-project {
+  position: relative;
+
+  min-height: 450px;
+
+  padding: 28px 28px 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(23, 24, 20, 0.12);
+
+  background: #e7e0d2;
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    background 0.45s ease;
 }
 
-.link-icon:hover {
-  color: #a855f7; /* Purple hover */
-  transform: scale(1.2);
+.live-project::before {
+  content: '';
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  right: -100px;
+  top: -100px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(23, 24, 20, 0.1);
 }
 
-/* Responsive Fixes */
-@media (max-width: 768px) {
+.live-project:hover {
+  transform: translateY(-9px);
+
+  background: #dfd8ca;
+
+  box-shadow:
+    0 25px 55px rgba(33, 30, 23, 0.1);
+}
+
+.live-project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.live-project-top > span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.64rem;
+
+  color: #87847b;
+}
+
+.live-project-icon {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(23, 24, 20, 0.13);
+
+  font-size: 1.7rem;
+
+  color: #1a1b17;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.live-project:hover .live-project-icon {
+  transform: rotate(8deg) scale(1.08);
+
+  background: #181914;
+  color: #f3efe5;
+}
+
+.live-project-main {
+  margin-top: auto;
+
+  padding-top: 55px;
+}
+
+.live-project-type {
+  margin-bottom: 13px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+
+  color: #87847a;
+}
+
+.live-project h3 {
+  margin: 0;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.1rem, 3.4vw, 3.5rem);
+
+  font-weight: 600;
+  line-height: 0.98;
+
+  letter-spacing: -0.05em;
+
+  color: #181914;
+}
+
+.live-project-short {
+  margin-top: 8px;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+
+  color: #77746b;
+}
+
+.live-project p {
+  max-width: 580px;
+
+  margin: 18px 0 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.78;
+
+  color: #66635b;
+}
+
+.live-project-tech {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 20px;
+}
+
+.live-project-tech span {
+  padding: 7px 9px;
+
+  border: 1px solid rgba(23, 24, 20, 0.13);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem;
+
+  color: #69665e;
+}
+
+.live-project-bottom {
+  margin-top: 30px;
+
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(23, 24, 20, 0.12);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.12em;
+
+  color: #77746c;
+}
+
+.live-status span {
+  width: 6px;
+  height: 6px;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: #2f7c4d;
+}
+
+.live-project-link {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  color: #171814;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.35s ease;
+}
+
+.live-project-link:hover {
+  transform: translate(4px, -3px);
+}
+
+/* Color accents */
+
+.project-blue .live-project-icon {
+  color: #416d96;
+}
+
+.project-violet .live-project-icon {
+  color: #76568c;
+}
+
+/* =====================================================
+   DEVELOPMENT CARDS
+===================================================== */
+
+.compact-projects-grid {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.compact-project-card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+
+  min-height: 280px;
+
+  overflow: hidden;
+
+  background: #e7e0d2;
+
+  border: 1px solid rgba(23, 24, 20, 0.12);
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.compact-project-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 22px 45px rgba(33, 30, 22, 0.1);
+}
+
+.compact-project-image {
+  position: relative;
+
+  min-height: 100%;
+
+  overflow: hidden;
+
+  background: #d8d0c2;
+}
+
+.compact-project-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.8s ease;
+}
+
+.compact-project-card:hover .compact-project-image img {
+  transform: scale(1.07);
+}
+
+.compact-project-number {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+
+  padding: 6px 8px;
+
+  background: rgba(243, 239, 229, 0.88);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+
+  color: #24251f;
+}
+
+.compact-project-content {
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.compact-project-type {
+  margin-bottom: 12px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.13em;
+
+  color: #88857b;
+}
+
+.compact-project-content h3 {
+  margin: 0;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+
+  font-weight: 600;
+  line-height: 1.02;
+
+  letter-spacing: -0.04em;
+
+  color: #181914;
+}
+
+.compact-project-content p {
+  margin: 15px 0 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.77rem;
+  line-height: 1.68;
+
+  color: #67645c;
+}
+
+.compact-project-footer {
+  margin-top: auto;
+  padding-top: 20px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.compact-project-tech {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.compact-project-tech span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+
+  color: #817e74;
+}
+
+.compact-github {
+  min-width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  text-decoration: none;
+
+  border: 1px solid rgba(23, 24, 20, 0.13);
+
+  color: #1a1b17;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.compact-github:hover {
+  background: #181914;
+  color: #f3efe5;
+
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   ACADEMIC
+===================================================== */
+
+.academic-projects-grid {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.academic-project {
+  background: #eae4d8;
+
+  border: 1px solid rgba(23, 24, 20, 0.12);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.academic-project:hover {
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 20px 40px rgba(33, 30, 22, 0.08);
+}
+
+.academic-image-wrap {
+  aspect-ratio: 1.2;
+
+  overflow: hidden;
+
+  background: #d6cebf;
+}
+
+.academic-image-wrap img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.75s ease;
+}
+
+.academic-project:hover .academic-image-wrap img {
+  transform: scale(1.06);
+}
+
+.academic-content {
+  padding: 23px;
+}
+
+.academic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+
+  color: #89867c;
+}
+
+.academic-content h3 {
+  margin: 35px 0 12px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+
+  font-weight: 600;
+  line-height: 1;
+
+  letter-spacing: -0.04em;
+
+  color: #181914;
+}
+
+.academic-content p {
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.72;
+
+  color: #69665e;
+}
+
+.academic-bottom {
+  margin-top: 24px;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(23, 24, 20, 0.1);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.academic-tech {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.academic-tech span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem;
+
+  color: #7c7970;
+}
+
+.academic-link {
+  text-decoration: none;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.61rem;
+  font-weight: 800;
+
+  color: #191a16;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.portfolio-footer {
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 78px auto 0;
+
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(23, 24, 20, 0.14);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+
+  gap: 20px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.59rem;
+  letter-spacing: 0.13em;
+
+  color: #89867c;
+}
+
+.portfolio-footer span:nth-child(2) {
+  text-align: center;
+}
+
+.portfolio-footer span:last-child {
+  text-align: right;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+  .portfolio-container {
+    padding: 120px 4vw 75px;
+  }
+
+  .portfolio-top-rule {
+    left: 4vw;
+    right: 4vw;
+  }
+
+  .portfolio-side-word {
+    display: none;
+  }
+
+  .featured-project {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-project-image {
+    min-height: 560px;
+  }
+
+  .live-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compact-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  .portfolio-container {
+    min-height: auto;
+
+    padding: 102px 18px 55px;
+  }
+
+  .portfolio-top-rule {
+    top: 80px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .portfolio-watermark {
+    top: 52px;
+    left: 10px;
+
+    font-size: 29vw;
+  }
+
+  .portfolio-side-number {
+    top: 104px;
+    right: 18px;
+  }
+
+  .portfolio-header {
+    margin-bottom: 58px;
+  }
+
+  .portfolio-kicker {
+    max-width: 260px;
+
+    font-size: 0.58rem;
+    line-height: 1.7;
+  }
+
   .portfolio-title {
-    font-size: 2.5rem;
+    font-size: clamp(3.4rem, 16vw, 5.4rem);
+
+    line-height: 0.85;
   }
-  .projects-grid {
-    grid-template-columns: 1fr; /* মোবাইলে এক কলাম */
+
+  .portfolio-title-outline {
+    -webkit-text-stroke: 1px #191a16;
   }
-  .project-card {
-    height: 250px; /* মোবাইলে হাইট একটু কম */
+
+  .portfolio-description {
+    margin-top: 30px;
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* Featured */
+
+  .featured-project {
+    margin-bottom: 72px;
+  }
+
+  .featured-project-image {
+    min-height: 360px;
+  }
+
+  .featured-badge {
+    top: 13px;
+    left: 13px;
+
+    font-size: 0.52rem;
+  }
+
+  .featured-index {
+    right: 13px;
+    bottom: 13px;
+  }
+
+  .featured-project-info {
+    padding: 25px 22px 25px;
+  }
+
+  .featured-project-info h3 {
+    margin-top: 45px;
+
+    font-size: 2.55rem;
+  }
+
+  .featured-desc {
+    font-size: 0.85rem;
+  }
+
+  .featured-long-desc {
+    font-size: 0.76rem;
+  }
+
+  .featured-gallery {
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 5px;
+
+    margin-top: 21px;
+  }
+
+  .featured-tech {
+    margin-top: 20px;
+  }
+
+  .featured-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    padding-top: 28px;
+  }
+
+  .primary-project-btn,
+  .secondary-project-btn {
+    width: 100%;
+  }
+
+  /* Section headings */
+
+  .portfolio-subheading {
+    display: block;
+
+    margin-bottom: 22px;
+  }
+
+  .portfolio-subheading h3 {
+    font-size: 1.95rem;
+  }
+
+  .portfolio-subheading p {
+    margin-top: 10px;
+
+    font-size: 0.74rem;
+  }
+
+  .development-heading,
+  .academic-heading {
+    margin-top: 65px;
+  }
+
+  /* Live */
+
+  .live-project {
+    min-height: 390px;
+
+    padding: 22px;
+  }
+
+  .live-project-icon {
+    width: 59px;
+    height: 59px;
+
+    font-size: 1.4rem;
+  }
+
+  .live-project-main {
+    padding-top: 42px;
+  }
+
+  .live-project h3 {
+    font-size: 2.25rem;
+  }
+
+  .live-project p {
+    font-size: 0.79rem;
+  }
+
+  /* Development */
+
+  .compact-project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .compact-project-image {
+    min-height: 230px;
+  }
+
+  .compact-project-content {
+    padding: 21px;
+  }
+
+  .compact-project-content h3 {
+    font-size: 1.9rem;
+  }
+
+  /* Academic */
+
+  .academic-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-content h3 {
+    font-size: 1.8rem;
+  }
+
+  /* Footer */
+
+  .portfolio-footer {
+    margin-top: 50px;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    font-size: 0.52rem;
+    line-height: 1.55;
+  }
+
+  .portfolio-footer span:nth-child(2) {
+    text-align: right;
+  }
+
+  .portfolio-footer span:last-child {
+    grid-column: 1 / -1;
+
+    text-align: left;
+  }
+}
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media (max-width: 420px) {
+  .portfolio-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .portfolio-top-rule {
+    left: 15px;
+    right: 15px;
+  }
+
+  .portfolio-side-number {
+    right: 15px;
+  }
+
+  .portfolio-title {
+    font-size: 3.15rem;
+  }
+
+  .featured-project-info h3 {
+    font-size: 2.2rem;
+  }
+
+  .live-project h3 {
+    font-size: 2rem;
+  }
+
+  .live-project {
+    min-height: 360px;
+  }
+
+  .compact-project-content h3 {
+    font-size: 1.75rem;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-project-image img,
+  .mini-project-image img,
+  .live-project,
+  .compact-project-card,
+  .academic-project,
+  .compact-project-image img,
+  .academic-image-wrap img,
+  .primary-project-btn,
+  .secondary-project-btn,
+  .compact-github,
+  .live-project-link {
+    transition: none;
   }
 }

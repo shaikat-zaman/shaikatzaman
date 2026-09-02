@@ -1,126 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
 .achievement-container {
-  min-height: 100vh;
-  padding: 100px 5%;
-  background: #0f172a;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 135px 5vw 95px;
+
   overflow: hidden;
+  isolation: isolate;
+
+  background: #f3efe5;
+  color: #171814;
 }
 
-/* Background Shine */
-.achieve-bg-glow {
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.achievement-watermark {
   position: absolute;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
-  top: 30%;
-  right: -10%;
-  filter: blur(120px);
-  z-index: 0;
+  top: 45px;
+  left: 3vw;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(7rem, 18vw, 18rem);
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.11em;
+
+  color: rgba(23, 24, 20, 0.035);
+
+  pointer-events: none;
+  z-index: -1;
 }
 
-/* Header */
+.achievement-side-number {
+  position: absolute;
+  top: 145px;
+  right: 4vw;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+
+  color: rgba(23, 24, 20, 0.5);
+}
+
+.achievement-side-word {
+  position: absolute;
+  right: -3vw;
+  top: 42%;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.6rem);
+  line-height: 0.9;
+  font-style: italic;
+  letter-spacing: -0.05em;
+
+  color: rgba(23, 24, 20, 0.05);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.achievement-top-rule {
+  position: absolute;
+  top: 98px;
+  left: 5vw;
+  right: 5vw;
+
+  height: 1px;
+
+  background: rgba(23, 24, 20, 0.14);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
 .achieve-header {
-  text-align: center;
-  margin-bottom: 60px;
-  z-index: 10;
+  position: relative;
+  max-width: 1260px;
+
+  margin: 0 auto 88px;
+
+  z-index: 2;
+}
+
+.achieve-kicker {
+  margin-bottom: 24px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+
+  color: #77756d;
 }
 
 .achieve-title {
-  font-size: 3rem;
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(4rem, 8.2vw, 9.2rem);
   font-weight: 800;
-  margin-bottom: 20px;
-  background: linear-gradient(to right, #fbbf24, #d97706); /* Gold Gradient */
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 0.82;
+  letter-spacing: -0.085em;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  display: inline-block;
-}
 
-/* Achievement Grid */
-.achieve-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-  width: 100%;
-  max-width: 1200px;
-  z-index: 10;
-}
-
-/* Card Styling */
-.achieve-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(251, 191, 36, 0.2); /* Slight Gold Border */
-  border-radius: 20px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  position: relative;
-  transition: all 0.4s ease;
   overflow: hidden;
 }
 
-.achieve-card:hover {
-  transform: translateY(-8px);
-  background: rgba(251, 191, 36, 0.05);
-  border-color: #fbbf24;
-  box-shadow: 0 10px 30px rgba(251, 191, 36, 0.15);
+.achieve-title-line {
+  display: block;
+
+  will-change: transform, opacity;
 }
 
-/* Icon Box */
+.achieve-title-outline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.065em;
+  text-transform: none;
+
+  color: transparent;
+  -webkit-text-stroke: 1.5px #191a16;
+}
+
+.achieve-header-copy {
+  max-width: 700px;
+
+  margin: 40px 0 0 auto;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(0.98rem, 1.18vw, 1.1rem);
+  line-height: 1.85;
+
+  color: #5e5d56;
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.achieve-grid {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.achieve-card {
+  position: relative;
+
+  min-height: 400px;
+
+  padding: 30px 30px 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #eae4d7;
+
+  border: 1px solid rgba(23, 24, 20, 0.12);
+
+  overflow: hidden;
+
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+
+  will-change: transform;
+}
+
+.achieve-card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      130deg,
+      rgba(255, 255, 255, 0.22),
+      transparent 44%
+    );
+
+  pointer-events: none;
+}
+
+.achieve-card:hover {
+  background: #e3dccd;
+
+  border-color: rgba(23, 24, 20, 0.27);
+
+  box-shadow:
+    0 25px 65px rgba(36, 32, 22, 0.11);
+
+  transform: translateY(-10px) !important;
+}
+
+/* =====================================================
+   TOP
+===================================================== */
+
+.achieve-card-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.achieve-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+
+  color: #7a786f;
+}
+
 .achieve-icon {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, #fbbf24, #b45309);
-  border-radius: 15px;
+  width: 72px;
+  height: 72px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(20, 21, 18, 0.15);
+
+  color: #b08016;
+
+  background: rgba(255, 255, 255, 0.14);
+
   font-size: 1.8rem;
-  color: #fff;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
 }
 
-/* Text Styling */
-.achieve-info h3 {
-  font-size: 1.3rem;
-  color: #fff;
-  margin-bottom: 10px;
-  font-weight: 700;
+.achieve-card:hover .achieve-icon {
+  transform: rotate(8deg) scale(1.1);
+
+  background: #b08016;
+  color: #fffaf0;
+
+  border-color: #b08016;
 }
 
-.achieve-desc {
-  font-size: 1rem;
-  color: #cbd5e1;
-  line-height: 1.6;
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.achieve-content {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: auto;
+
+  padding-top: 48px;
 }
 
-/* Highlight year/position */
 .achieve-tag {
   display: inline-block;
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  background: rgba(251, 191, 36, 0.1);
-  color: #fbbf24;
-  border-radius: 50px;
-  margin-bottom: 15px;
-  font-weight: 600;
-  border: 1px solid rgba(251, 191, 36, 0.3);
+
+  margin-bottom: 16px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #807d72;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .achieve-title {
-    font-size: 2.2rem;
+.achieve-content h3 {
+  max-width: 580px;
+
+  margin: 0 0 16px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+
+  color: #181914;
+}
+
+.achieve-content p {
+  max-width: 570px;
+
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.89rem;
+  line-height: 1.78;
+
+  color: #65635b;
+}
+
+/* =====================================================
+   BOTTOM
+===================================================== */
+
+.achieve-card-bottom {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+
+  color: #8a887f;
+}
+
+.achieve-arrow {
+  display: inline-block;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+
+  color: #1d1e19;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+.achieve-card:hover .achieve-arrow {
+  transform: translate(4px, -4px);
+  color: #b08016;
+}
+
+/* =====================================================
+   GOLD CARD LINE
+===================================================== */
+
+.achieve-card-line {
+  position: absolute;
+
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+
+  height: 3px;
+
+  background: #b08016;
+
+  transform-origin: left center;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.achievement-footer {
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 72px auto 0;
+
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(23, 24, 20, 0.14);
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 20px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+
+  color: #87847b;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 950px) {
+  .achievement-container {
+    padding: 115px 4vw 75px;
   }
+
+  .achievement-top-rule {
+    left: 4vw;
+    right: 4vw;
+  }
+
+  .achievement-side-word {
+    display: none;
+  }
+
+  .achieve-header {
+    margin-bottom: 65px;
+  }
+
+  .achieve-header-copy {
+    margin-left: 0;
+  }
+
   .achieve-grid {
     grid-template-columns: 1fr;
+
+    max-width: 760px;
+  }
+
+  .achieve-card {
+    min-height: 360px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  .achievement-container {
+    min-height: auto;
+
+    padding: 100px 18px 55px;
+  }
+
+  .achievement-top-rule {
+    top: 80px;
+
+    left: 18px;
+    right: 18px;
+  }
+
+  .achievement-watermark {
+    top: 52px;
+    left: 12px;
+
+    font-size: 29vw;
+  }
+
+  .achievement-side-number {
+    top: 104px;
+    right: 18px;
+  }
+
+  .achieve-header {
+    margin-bottom: 55px;
+  }
+
+  .achieve-kicker {
+    max-width: 250px;
+
+    font-size: 0.6rem;
+    line-height: 1.7;
+  }
+
+  .achieve-title {
+    font-size: clamp(3.4rem, 16vw, 5.4rem);
+    line-height: 0.85;
+  }
+
+  .achieve-title-outline {
+    -webkit-text-stroke: 1px #191a16;
+  }
+
+  .achieve-header-copy {
+    margin-top: 30px;
+
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  .achieve-grid {
+    gap: 15px;
+  }
+
+  .achieve-card {
+    min-height: 345px;
+
+    padding: 24px 22px 22px;
+  }
+
+  .achieve-icon {
+    width: 61px;
+    height: 61px;
+
+    font-size: 1.5rem;
+  }
+
+  .achieve-content {
+    padding-top: 40px;
+  }
+
+  .achieve-tag {
+    font-size: 0.58rem;
+  }
+
+  .achieve-content h3 {
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+
+  .achieve-content p {
+    font-size: 0.82rem;
+    line-height: 1.75;
+  }
+
+  .achieve-card-bottom {
+    margin-top: 28px;
+  }
+
+  .achieve-card-line {
+    left: 22px;
+    right: 22px;
+  }
+
+  .achievement-footer {
+    margin-top: 48px;
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 13px;
+
+    font-size: 0.55rem;
+  }
+}
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media (max-width: 420px) {
+  .achievement-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .achievement-top-rule {
+    left: 15px;
+    right: 15px;
+  }
+
+  .achievement-side-number {
+    right: 15px;
+  }
+
+  .achieve-title {
+    font-size: 3.2rem;
+  }
+
+  .achieve-card {
+    min-height: 330px;
+  }
+
+  .achieve-content h3 {
+    font-size: 1.8rem;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .achieve-card,
+  .achieve-icon,
+  .achieve-arrow {
+    transition: none;
   }
 }

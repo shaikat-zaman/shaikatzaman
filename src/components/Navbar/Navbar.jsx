@@ -5,56 +5,93 @@ import { FaBars, FaTimes } from 'react-icons/fa';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const toggleMenu = () => setIsOpen(!isOpen);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Education', href: '#education' },
-    { name: 'Training', href: '#training' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Content Gallery', href: '#gallery' },
-    { name: 'Volunteer', href: '#volunteer' },
-    { name: 'Extra Curricular', href: '#extra-curricular' },
-    { name: 'Work Experience', href: '#experience' },
-    { name: 'Achievement', href: '#achievement' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: 'home' },
+    { name: 'About', href: 'about' },
+    { name: 'Education', href: 'education' },
+    { name: 'Training', href: 'training' },
+    { name: 'Portfolio', href: 'portfolio' },
+    { name: 'Skills', href: 'skills' },
+    { name: 'Content Gallery', href: 'gallery' },
+    { name: 'Volunteer', href: 'volunteer' },
+    { name: 'Extra Curricular', href: 'extra-curricular' },
+    { name: 'Work Experience', href: 'experience' },
+    { name: 'Achievement', href: 'achievement' },
+    { name: 'Contact', href: 'contact' },
   ];
+
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+
+    closeMenu();
+
+    const target = document.getElementById(id);
+
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 100);
+    }
+  };
 
   return (
     <>
-      {/* Top Navbar */}
-     <nav className="navbar">
-  <div className="nav-left">
-    <a href="#home" className="logo">
-  Shaikat<span>Zaman</span>
-</a>
+      {/* =========================
+          NAVBAR
+      ========================== */}
+      <nav className="navbar">
+        <div className="nav-left">
+          <a
+            href="#home"
+            className="logo"
+            onClick={(e) => handleNavClick(e, 'home')}
+          >
+            Shaikat<span>Zaman</span>
+          </a>
 
-
-    {/* Hire Me Button */}
-    <a href="#hire" className="hire-btn">
-      Hire Me
-    </a>
-  </div>
-
-  
-        <div className="menu-icon" onClick={toggleMenu}>
-          <FaBars />
+          <a
+            href="#hire"
+            className="hire-btn"
+            onClick={(e) => handleNavClick(e, 'hire')}
+          >
+            <span>Hire Me</span>
+            <span className="hire-arrow">↗</span>
+          </a>
         </div>
+
+        <button
+          type="button"
+          className={`menu-icon ${isOpen ? 'active' : ''}`}
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </button>
       </nav>
 
-      {/* Smart Slide-in Sidebar */}
+      {/* =========================
+          SIDEBAR MENU
+      ========================== */}
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Background dim (click to close) */}
+            {/* Backdrop */}
             <motion.div
               className="menu-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={toggleMenu}
+              transition={{ duration: 0.3 }}
+              onClick={closeMenu}
             />
 
             {/* Sidebar */}
@@ -63,27 +100,67 @@ const Navbar = () => {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
+              transition={{
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              {/* Close Button */}
-              <button className="close-btn" onClick={toggleMenu}>
-                <FaTimes />
-              </button>
+              {/* Header */}
+              <div className="sidebar-header">
+                <span>INDEX</span>
+                <span>12 SECTIONS</span>
+              </div>
 
+              {/* Links */}
               <ul className="sidebar-links">
-                {navLinks.map((link, i) => (
+                {navLinks.map((link, index) => (
                   <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
+                    key={link.name}
+                    initial={{
+                      opacity: 0,
+                      x: 35,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      x: 20,
+                    }}
+                    transition={{
+                      delay: 0.08 + index * 0.045,
+                      duration: 0.4,
+                      ease: 'easeOut',
+                    }}
                   >
-                    <a href={link.href} onClick={toggleMenu}>
-                      {link.name}
+                    <a
+                      href={`#${link.href}`}
+                      onClick={(e) =>
+                        handleNavClick(e, link.href)
+                      }
+                    >
+                      <span className="sidebar-index">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <span className="sidebar-name">
+                        {link.name}
+                      </span>
+
+                      <span className="sidebar-arrow">
+                        ↗
+                      </span>
                     </a>
                   </motion.li>
                 ))}
               </ul>
+
+              {/* Footer */}
+              <div className="sidebar-footer">
+                <span>SHAIKAT ZAMAN SHIPON</span>
+                <span>© 2026</span>
+              </div>
             </motion.aside>
           </>
         )}

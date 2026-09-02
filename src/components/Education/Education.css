@@ -1,197 +1,1455 @@
-.education-container {
-  min-height: 100vh;
-  padding: 100px 5%;
-  background: #0f172a;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* =========================================================
+   EDUCATION — LIGHT EDITORIAL SYSTEM
+========================================================= */
+
+.education-section {
   position: relative;
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding:
+    125px
+    7vw
+    115px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(
+        220,
+        214,
+        197,
+        0.46
+      ),
+      transparent 34%
+    ),
+    #f4f0e6;
+
+  color: #11120f;
+
+  isolation: isolate;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.education-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(17, 18, 15, 0.023) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(17, 18, 15, 0.023) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    78px 78px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 95%
+    );
+}
+
+/* =========================================================
+   WATERMARK
+========================================================= */
+
+.education-watermark {
+  position: absolute;
+
+  top: 5vh;
+  right: -5vw;
+
+  z-index: 0;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      10rem,
+      21vw,
+      25rem
+    );
+
+  line-height: 0.68;
+
+  letter-spacing: -0.09em;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.034
+    );
+
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+/* =========================================================
+   SIDE NUMBER
+========================================================= */
+
+.education-side-number {
+  position: absolute;
+
+  left: 24px;
+  top: 50%;
+
+  z-index: 8;
+
+  transform:
+    translateY(-50%)
+    rotate(-90deg);
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.45rem;
+
+  letter-spacing: 2px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.28
+    );
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.education-header {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    0 auto
+    80px;
+
+  text-align: left;
+}
+
+/* =========================================================
+   KICKER
+========================================================= */
+
+.education-kicker {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.46rem;
+
+  letter-spacing: 1.7px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.43
+    );
+}
+
+.education-kicker-line {
+  width: 36px;
+  height: 1px;
+
+  background:
+    #11120f;
+}
+
+.education-kicker-number {
+  margin-left: auto;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.22
+    );
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.education-heading-wrap {
+  margin-bottom: 27px;
+
   overflow: hidden;
 }
 
-.edu-title {
-  font-size: 3rem;
-  text-align: center;
-  margin-bottom: 80px;
-  background: linear-gradient(to right, #2dd4bf, #a855f7);
-  -webkit-background-clip: text;
-  background-clip: text;
+.education-heading-small {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.45rem;
+
+  letter-spacing: 1.9px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.29
+    );
+}
+
+.education-heading {
+  margin: 0;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      5rem,
+      8.4vw,
+      9rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.72;
+
+  letter-spacing: -0.075em;
+
+  color:
+    #11120f;
+
+  opacity: 0;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.education-heading span {
   color: transparent;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  position: relative;
-  z-index: 10;
+
+  -webkit-text-stroke:
+    1.1px
+    #11120f;
 }
 
-/* Timeline Wrapper */
-.timeline {
-  width: 100%;
-  max-width: 1000px;
-  position: relative;
+/* =========================================================
+   INTRO
+========================================================= */
+
+.education-intro {
+  width:
+    min(
+      530px,
+      100%
+    );
+
+  margin: 0;
+
+  font-size:
+    clamp(
+      0.82rem,
+      1vw,
+      0.95rem
+    );
+
+  line-height: 1.75;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.51
+    );
 }
 
-/* The Glowing Vertical Line */
-.timeline::after {
-  content: '';
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.education-timeline {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    0 auto;
+}
+
+/* =========================================================
+   CENTER LINE
+========================================================= */
+
+.education-line {
   position: absolute;
-  width: 4px;
-  background: linear-gradient(to bottom, #2dd4bf, #a855f7, transparent);
+
   top: 0;
   bottom: 0;
+
   left: 50%;
-  margin-left: -2px;
-  box-shadow: 0 0 15px rgba(45, 212, 191, 0.5);
-  border-radius: 2px;
+
+  width: 1px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 1;
+
+  overflow: hidden;
 }
 
-/* Container for each item */
-.timeline-item {
-  padding: 10px 40px;
-  position: relative;
-  width: 50%;
-  box-sizing: border-box;
-}
-
-/* Left and Right positioning */
-.left {
-  left: 0;
-}
-
-.right {
-  left: 50%;
-}
-
-/* The Glowing Dot */
-.timeline-dot {
+.education-line-base {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  background: #fff;
-  border: 4px solid #a855f7;
-  top: 25px;
-  border-radius: 50%;
-  z-index: 10;
-  box-shadow: 0 0 20px #a855f7;
+
+  inset: 0;
+
+  background:
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
 }
 
-.left .timeline-dot {
-  right: -10px;
+.education-line-fill {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform:
+    scaleY(0);
+
+  transform-origin:
+    top center;
+
+  background:
+    #11120f;
 }
 
-.right .timeline-dot {
-  left: -10px;
-}
+/* =========================================================
+   ITEM
+========================================================= */
 
-/* Glass Card Style */
-.edu-card {
-  padding: 30px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
+.education-item {
   position: relative;
-  transition: 0.4s;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+  width: 50%;
+
+  padding:
+    0
+    42px
+    72px;
+
+  opacity: 0;
+
+  will-change:
+    transform,
+    opacity;
 }
 
-.edu-card:hover {
-  transform: translateY(-5px);
-  border-color: #2dd4bf;
-  box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+.item-left {
+  left: 0;
+
+  text-align: right;
 }
 
-/* Typography inside card */
-.edu-degree {
-  font-size: 1.5rem;
-  color: #fff;
-  font-weight: 700;
-  margin-bottom: 5px;
+.item-right {
+  left: 50%;
+
+  text-align: left;
 }
 
-.edu-institution {
-  font-size: 1.1rem;
-  color: #2dd4bf; /* Cyan */
-  font-weight: 600;
-  margin-bottom: 10px;
-  display: block;
+/* =========================================================
+   MARKER
+========================================================= */
+
+.education-marker {
+  position: absolute;
+
+  top: 31px;
+
+  width: 23px;
+  height: 23px;
+
+  z-index: 10;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.35
+    );
+
+  border-radius: 50%;
+
+  background:
+    #f4f0e6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.edu-year {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  margin-bottom: 15px;
-  font-style: italic;
+.item-left .education-marker {
+  right:
+    -11px;
+}
+
+.item-right .education-marker {
+  left:
+    -11px;
+}
+
+.education-marker::before {
+  content: '';
+
+  position: absolute;
+
+  inset: -6px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.07
+    );
+
+  border-radius: 50%;
+}
+
+.education-marker-core {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    #11120f;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.education-card {
+  position: relative;
+
   display: inline-block;
-  background: rgba(255,255,255,0.1);
-  padding: 4px 10px;
-  border-radius: 20px;
+
+  width: 100%;
+
+  max-width: 500px;
+
+  padding:
+    28px
+    28px
+    25px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.34
+    );
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  box-shadow:
+    0 24px 65px
+    rgba(
+      17,
+      18,
+      15,
+      0.075
+    );
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.45s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      ),
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
 }
 
-.edu-desc {
-  color: #cbd5e1;
-  line-height: 1.6;
+.education-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #11120f,
+      rgba(
+        17,
+        18,
+        15,
+        0
+      )
+    );
+
+  transform:
+    scaleX(0.28);
+
+  transform-origin:
+    left center;
+
+  transition:
+    transform 0.45s
+    cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    );
 }
 
-/* Mobile Responsive */
-@media screen and (max-width: 768px) {
-  .timeline::after {
-    left: 31px;
+.item-left .education-card {
+  transform:
+    translateX(0);
+}
+
+.item-left
+.education-card:hover {
+  transform:
+    translateX(-9px)
+    translateY(-5px);
+}
+
+.item-right
+.education-card:hover {
+  transform:
+    translateX(9px)
+    translateY(-5px);
+}
+
+.education-card:hover {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.62
+    );
+
+  border-color:
+    rgba(
+      17,
+      18,
+      15,
+      0.22
+    );
+
+  box-shadow:
+    0 30px 80px
+    rgba(
+      17,
+      18,
+      15,
+      0.11
+    );
+}
+
+.education-card:hover::before {
+  transform:
+    scaleX(1);
+}
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.education-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.education-number {
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.5rem;
+
+  letter-spacing: 1.5px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.25
+    );
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.education-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding:
+    6px
+    9px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.4rem;
+
+  letter-spacing: 1.1px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.38
+    );
+}
+
+.education-status.current {
+  color:
+    #11120f;
+
+  border-color:
+    rgba(
+      17,
+      18,
+      15,
+      0.2
+    );
+}
+
+.education-status.current::before {
+  content: '';
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    #c96035;
+
+  box-shadow:
+    0 0 7px
+    rgba(
+      201,
+      96,
+      53,
+      0.4
+    );
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.education-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  margin-bottom: 16px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  color:
+    #11120f;
+
+  font-size: 1.25rem;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.28
+    );
+
+  will-change:
+    transform,
+    opacity;
+}
+
+/* =========================================================
+   YEAR
+========================================================= */
+
+.education-year {
+  display: inline-block;
+
+  margin-bottom: 11px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.46rem;
+
+  letter-spacing: 1.45px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.43
+    );
+}
+
+/* =========================================================
+   DEGREE
+========================================================= */
+
+.education-degree {
+  margin:
+    0 0 10px;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      1.8rem,
+      2.3vw,
+      2.45rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1.04;
+
+  letter-spacing: -0.035em;
+
+  color:
+    #11120f;
+}
+
+/* =========================================================
+   INSTITUTION
+========================================================= */
+
+.education-institution {
+  margin-bottom: 18px;
+
+  font-family:
+    'Manrope',
+    sans-serif;
+
+  font-size:
+    clamp(
+      0.72rem,
+      0.9vw,
+      0.84rem
+    );
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.6
+    );
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.education-divider {
+  width: 45px;
+  height: 1px;
+
+  margin-bottom: 16px;
+
+  background:
+    rgba(
+      17,
+      18,
+      15,
+      0.18
+    );
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.education-description {
+  max-width: 430px;
+
+  margin: 0;
+
+  font-size:
+    clamp(
+      0.7rem,
+      0.87vw,
+      0.82rem
+    );
+
+  line-height: 1.8;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.49
+    );
+}
+
+/* =========================================================
+   CARD BOTTOM
+========================================================= */
+
+.education-card-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 25px;
+
+  padding-top: 15px;
+
+  border-top:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.08
+    );
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.39rem;
+
+  letter-spacing: 1.2px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.3
+    );
+}
+
+.education-arrow {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  border-radius: 50%;
+
+  color:
+    #11120f;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.education-card:hover
+.education-arrow {
+  transform:
+    translateX(4px);
+
+  background:
+    #11120f;
+
+  color:
+    #f4f0e6;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.education-footer {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    25px auto 0;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    1fr
+    auto;
+
+  align-items: center;
+
+  gap: 14px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.4rem;
+
+  letter-spacing: 1.5px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.28
+    );
+}
+
+.education-footer-line {
+  height: 1px;
+
+  background:
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .education-section {
+    padding:
+      105px
+      5vw
+      100px;
   }
-  
-  .timeline-item {
+
+  .education-layout,
+  .education-timeline,
+  .education-footer,
+  .education-header {
     width: 100%;
-    padding-left: 70px;
-    padding-right: 25px;
   }
-  
-  .left, .right {
-    left: 0;
+
+  .education-heading {
+    font-size:
+      clamp(
+        4.7rem,
+        8vw,
+        7.5rem
+      );
   }
-  
-  .left .timeline-dot, .right .timeline-dot {
-    left: 21px; /* ডট বামে চলে আসবে */
+
+  .education-item {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .education-card {
+    padding:
+      24px;
+  }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .education-section {
+    min-height: auto;
+
+    padding:
+      85px
+      20px
+      75px;
+  }
+
+  .education-side-number {
+    display: none;
+  }
+
+  .education-watermark {
+    top: 4vh;
+    right: -15vw;
+
+    font-size:
+      36vw;
+  }
+
+  .education-header {
+    margin-bottom: 55px;
+  }
+
+  .education-kicker {
+    margin-bottom: 20px;
+
+    font-size: 0.39rem;
+  }
+
+  .education-heading {
+    font-size:
+      clamp(
+        3.7rem,
+        16vw,
+        6rem
+      );
+
+    line-height: 0.73;
+  }
+
+  .education-heading span {
+    -webkit-text-stroke:
+      0.85px
+      #11120f;
+  }
+
+  .education-intro {
+    max-width: 460px;
+
+    font-size:
+      clamp(
+        0.72rem,
+        3.3vw,
+        0.86rem
+      );
+
+    line-height: 1.7;
+  }
+
+  /* timeline */
+
+  .education-line {
+    left: 11px;
+
+    transform: none;
+  }
+
+  .education-item {
+    left: 0 !important;
+
+    width: 100%;
+
+    padding:
+      0
+      0
+      38px
+      39px;
+
+    text-align: left;
+  }
+
+  .education-marker {
+    top: 30px;
+
+    left:
+      -1px !important;
+
+    right:
+      auto !important;
+
+    width: 23px;
+    height: 23px;
+  }
+
+  .education-card {
+    width: 100%;
+
+    max-width: none;
+
+    padding:
+      22px
+      20px
+      20px;
+  }
+
+  .item-left
+  .education-card:hover,
+  .item-right
+  .education-card:hover {
+    transform:
+      translateY(-4px);
+  }
+
+  .education-icon {
+    width: 45px;
+    height: 45px;
+
+    font-size: 1.1rem;
+  }
+
+  .education-degree {
+    font-size:
+      clamp(
+        1.55rem,
+        6vw,
+        2.1rem
+      );
+  }
+
+  .education-institution {
+    font-size: 0.7rem;
+  }
+
+  .education-description {
+    font-size: 0.67rem;
+
+    line-height: 1.75;
+  }
+
+  .education-card-bottom {
+    margin-top: 20px;
+  }
+
+  .education-footer {
+    margin-top: 18px;
+
+    grid-template-columns:
+      1fr
+      auto;
+
+    font-size: 0.34rem;
+  }
+
+  .education-footer-line {
+    display: none;
+  }
+
+  .education-footer span:last-child {
+    display: none;
   }
 }
-/* Mobile Responsive Fix */
-@media screen and (max-width: 768px) {
-  
-  /* ১. মাঝখানের দাগটা বাম পাশে নিয়ে আসা */
-  .timeline::after {
-    left: 31px;
-    bottom: 0;
-  }
-  
-  /* ২. আইটেমগুলো এখন আর ৫০% থাকবে না, ১০০% হবে */
-  .timeline-item {
-    width: 100%;
-    padding-left: 75px; /* বামে জায়গা রাখা যাতে দাগের উপরে লেখা না উঠে */
-    padding-right: 20px;
-  }
-  
-  /* ৩. ডানে থাকা আইটেমগুলোকে বামে নিয়ে আসা */
-  .right {
-    left: 0;
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .education-section {
+    padding:
+      75px
+      14px
+      60px;
   }
 
-  /* ৪. ডটগুলোর পজিশন ফিক্স (সবচেয়ে গুরুত্বপূর্ণ) */
-  .timeline-dot {
-    /* কমন স্টাইল */
-    width: 16px; /* মোবাইলে ডট একটু ছোট */
-    height: 16px;
-    top: 22px;
+  .education-watermark {
+    top: 3vh;
+
+    font-size:
+      40vw;
   }
 
-  /* বাম পাশের এবং ডান পাশের সব ডট এখন একই লাইনে আসবে */
-  .left .timeline-dot, 
-  .right .timeline-dot {
-    left: 21px; /* দাগের ঠিক মাঝখানে */
-    right: auto; /* ⚠️ এই লাইনটা খুব জরুরি: আগের right পজিশন বাতিল করা */
+  .education-header {
+    margin-bottom: 45px;
   }
 
-  /* টাইটেল একটু ছোট করা মোবাইলের জন্য */
-  .edu-title {
-    font-size: 2rem;
-    margin-bottom: 50px;
+  .education-kicker {
+    font-size: 0.35rem;
+  }
+
+  .education-heading {
+    font-size:
+      clamp(
+        3.25rem,
+        17vw,
+        5rem
+      );
+  }
+
+  .education-intro {
+    font-size: 0.69rem;
+  }
+
+  .education-item {
+    padding-left: 34px;
+    padding-bottom: 30px;
+  }
+
+  .education-line {
+    left: 9px;
+  }
+
+  .education-marker {
+    left:
+      -2px !important;
+
+    width: 21px;
+    height: 21px;
+  }
+
+  .education-marker-core {
+    width: 6px;
+    height: 6px;
+  }
+
+  .education-card {
+    padding:
+      19px
+      16px
+      18px;
+  }
+
+  .education-card-top {
+    margin-bottom: 18px;
+  }
+
+  .education-status {
+    padding:
+      5px
+      7px;
+
+    font-size: 0.35rem;
+  }
+
+  .education-number {
+    font-size: 0.43rem;
+  }
+
+  .education-icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 13px;
+
+    font-size: 1rem;
+  }
+
+  .education-year {
+    font-size: 0.4rem;
+  }
+
+  .education-degree {
+    font-size:
+      clamp(
+        1.45rem,
+        7vw,
+        1.85rem
+      );
+
+    line-height: 1.05;
+  }
+
+  .education-institution {
+    font-size: 0.66rem;
+  }
+
+  .education-description {
+    font-size: 0.62rem;
+  }
+
+  .education-card-bottom {
+    font-size: 0.34rem;
+  }
+
+  .education-arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+}
+
+/* =========================================================
+   VERY SMALL
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .education-heading {
+    font-size: 3.05rem;
+  }
+
+  .education-intro {
+    font-size: 0.65rem;
+  }
+
+  .education-card {
+    padding:
+      17px
+      14px
+      16px;
+  }
+
+  .education-degree {
+    font-size: 1.35rem;
+  }
+
+  .education-description {
+    font-size: 0.59rem;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .education-heading,
+  .education-item,
+  .education-icon,
+  .education-watermark,
+  .education-line-fill {
+    opacity: 1 !important;
+
+    transform: none !important;
   }
 }

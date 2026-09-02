@@ -1,159 +1,794 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
 .hire-container {
-  min-height: 100vh;
-  padding: 100px 5%;
-  background: #0b0d17;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
-  overflow: hidden;
-}
-
-/* Tech Background Pattern */
-.hire-bg-pattern {
-  position: absolute;
   width: 100%;
-  height: 100%;
-  background-image: radial-gradient(#1e293b 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.3;
-  z-index: 0;
+  min-height: 100vh;
+
+  padding: 135px 5vw 80px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f3efe5;
+  color: #171814;
 }
 
-/* Header */
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.hire-watermark {
+  position: absolute;
+  top: 45px;
+  left: 3vw;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(7rem, 18vw, 18rem);
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.11em;
+
+  color: rgba(23, 24, 20, 0.035);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hire-side-number {
+  position: absolute;
+  top: 145px;
+  right: 4vw;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+
+  color: rgba(23, 24, 20, 0.5);
+}
+
+.hire-side-word {
+  position: absolute;
+  top: 43%;
+  right: -3vw;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.6rem);
+  line-height: 0.9;
+  font-style: italic;
+  letter-spacing: -0.05em;
+
+  color: rgba(23, 24, 20, 0.045);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hire-top-rule {
+  position: absolute;
+  top: 98px;
+  left: 5vw;
+  right: 5vw;
+
+  height: 1px;
+
+  background: rgba(23, 24, 20, 0.14);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
 .hire-header {
-  text-align: center;
-  max-width: 800px;
-  margin-bottom: 60px;
-  z-index: 10;
+  position: relative;
+  z-index: 2;
+
+  max-width: 1260px;
+
+  margin: 0 auto 88px;
+}
+
+.hire-kicker {
+  margin-bottom: 24px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+
+  color: #77756d;
 }
 
 .hire-title {
-  font-size: 3.5rem;
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(4rem, 8.4vw, 9.3rem);
   font-weight: 800;
-  margin-bottom: 20px;
-  background: linear-gradient(to right, #00c6ff, #0072ff); /* Neon Blue */
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 0.81;
+  letter-spacing: -0.09em;
   text-transform: uppercase;
-  letter-spacing: 2px;
-}
 
-.hire-intro {
-  font-size: 1.1rem;
-  color: #cbd5e1;
-  line-height: 1.6;
-}
-
-/* Services Grid */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  width: 100%;
-  max-width: 1200px;
-  margin-bottom: 60px;
-  z-index: 10;
-}
-
-/* Service Card */
-.service-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 40px 30px;
-  text-align: center;
-  transition: 0.4s ease;
-  cursor: default;
-}
-
-.service-card:hover {
-  transform: translateY(-10px);
-  background: rgba(0, 198, 255, 0.05);
-  border-color: #00c6ff;
-  box-shadow: 0 0 30px rgba(0, 198, 255, 0.2);
-}
-
-.service-icon {
-  font-size: 3rem;
-  color: #00c6ff;
-  margin-bottom: 20px;
-}
-
-.service-card h3 {
-  color: #fff;
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-}
-
-.service-card p {
-  color: #94a3b8;
-  font-size: 0.95rem;
-}
-
-/* Email CTA Section */
-.hire-cta-box {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 50px;
-  border-radius: 30px;
-  text-align: center;
-  width: 100%;
-  max-width: 700px;
-  z-index: 10;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  position: relative;
   overflow: hidden;
 }
 
-/* Animated Border Line */
-.hire-cta-box::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
+.hire-title-line {
+  display: block;
+
+  will-change: transform, opacity;
 }
 
-.cta-text {
-  color: #fff;
-  font-size: 1.5rem;
-  margin-bottom: 30px;
+.hire-title-outline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.065em;
+  text-transform: none;
+
+  color: transparent;
+  -webkit-text-stroke: 1.5px #191a16;
+}
+
+.hire-intro {
+  max-width: 720px;
+
+  margin: 42px 0 0 auto;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.85;
+
+  color: #5e5d56;
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-grid {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto 85px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.service-card {
+  position: relative;
+
+  min-height: 470px;
+
+  padding: 30px 30px 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #e9e2d5;
+
+  border: 1px solid rgba(23, 24, 20, 0.12);
+
+  overflow: hidden;
+
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+
+  will-change: transform;
+}
+
+.service-card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      130deg,
+      rgba(255, 255, 255, 0.25),
+      transparent 43%
+    );
+
+  pointer-events: none;
+}
+
+.service-card:hover {
+  background: #e1dacb;
+
+  border-color: rgba(23, 24, 20, 0.25);
+
+  box-shadow:
+    0 25px 60px rgba(34, 31, 23, 0.11);
+
+  transform: translateY(-10px) !important;
+}
+
+/* =====================================================
+   CARD TOP
+===================================================== */
+
+.service-top {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.service-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+
+  color: #7d7a71;
+}
+
+.service-icon {
+  width: 75px;
+  height: 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(23, 24, 20, 0.15);
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #1c1d18;
+
+  font-size: 1.8rem;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: rotate(8deg) scale(1.1);
+
+  background: #1c1d18;
+
+  color: #f3efe5;
+
+  border-color: #1c1d18;
+}
+
+/* =====================================================
+   CARD CONTENT
+===================================================== */
+
+.service-content {
+  position: relative;
+  z-index: 2;
+
+  margin-top: auto;
+
+  padding-top: 60px;
+}
+
+.service-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.59rem;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #858279;
+}
+
+.service-content h3 {
+  margin: 0 0 16px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
   font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+
+  color: #181914;
+}
+
+.service-content p {
+  margin: 0;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.78;
+
+  color: #66645d;
+}
+
+/* =====================================================
+   CARD BOTTOM
+===================================================== */
+
+.service-bottom {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.59rem;
+  letter-spacing: 0.14em;
+
+  color: #89867c;
+}
+
+.service-arrow {
+  display: inline-block;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+
+  color: #1c1d18;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+.service-card:hover .service-arrow {
+  transform: translate(4px, -4px);
+
+  color: #1c1d18;
+}
+
+.service-card-line {
+  position: absolute;
+
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+
+  height: 3px;
+
+  background: #1b1c18;
+
+  transform-origin: left center;
+}
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.hire-cta-box {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+
+  min-height: 330px;
+
+  padding: 48px 50px;
+
+  overflow: hidden;
+
+  background: #181914;
+
+  color: #f4efe5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.hire-cta-box::before {
+  content: '';
+
+  position: absolute;
+
+  width: 480px;
+  height: 480px;
+
+  top: -280px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(243, 239, 229, 0.12);
+}
+
+.hire-cta-box::after {
+  content: '';
+
+  position: absolute;
+
+  width: 240px;
+  height: 240px;
+
+  top: -140px;
+  right: 70px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(243, 239, 229, 0.08);
+}
+
+.hire-cta-box:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 30px 70px rgba(28, 27, 22, 0.18);
+}
+
+.cta-kicker {
+  position: relative;
+  z-index: 2;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+
+  color: #aaa79c;
+}
+
+.cta-title {
+  position: relative;
+  z-index: 2;
+
+  margin: 40px 0 15px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+
+  color: #f4efe5;
+}
+
+.cta-copy {
+  position: relative;
+  z-index: 2;
+
+  max-width: 600px;
+
+  margin: 0 0 28px;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.75;
+
+  color: #aaa79c;
 }
 
 .email-btn {
-  display: inline-flex;
+  position: relative;
+  z-index: 2;
+
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px 50px;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  border: none;
-  border-radius: 50px;
+  gap: 13px;
+
+  padding: 15px 17px 15px 20px;
+
   text-decoration: none;
-  transition: 0.3s;
-  box-shadow: 0 0 20px rgba(0, 198, 255, 0.4);
+
+  background: #f3efe5;
+
+  color: #171814;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.email-btn svg {
+  font-size: 0.85rem;
 }
 
 .email-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 40px rgba(0, 114, 255, 0.6);
+  transform: translateY(-3px);
+
+  background: #fffdf7;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .hire-title {
-    font-size: 2.5rem;
+.email-btn-arrow {
+  margin-left: 18px;
+
+  font-size: 1rem;
+
+  transition: transform 0.35s ease;
+}
+
+.email-btn:hover .email-btn-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.hire-footer {
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 55px auto 0;
+
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(23, 24, 20, 0.14);
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 20px;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+
+  color: #87847b;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .hire-container {
+    padding: 115px 4vw 70px;
   }
+
+  .hire-top-rule {
+    left: 4vw;
+    right: 4vw;
+  }
+
+  .hire-side-word {
+    display: none;
+  }
+
+  .hire-header {
+    margin-bottom: 65px;
+  }
+
+  .hire-intro {
+    margin-left: 0;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 760px;
+  }
+
+  .service-card {
+    min-height: 390px;
+  }
+
+  .hire-cta-box {
+    max-width: 760px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  .hire-container {
+    min-height: auto;
+
+    padding: 100px 18px 55px;
+  }
+
+  .hire-top-rule {
+    top: 80px;
+
+    left: 18px;
+    right: 18px;
+  }
+
+  .hire-watermark {
+    top: 50px;
+    left: 10px;
+
+    font-size: 29vw;
+  }
+
+  .hire-side-number {
+    top: 104px;
+    right: 18px;
+  }
+
+  .hire-header {
+    margin-bottom: 55px;
+  }
+
+  .hire-kicker {
+    max-width: 250px;
+
+    font-size: 0.59rem;
+    line-height: 1.7;
+  }
+
+  .hire-title {
+    font-size: clamp(3.45rem, 16vw, 5.4rem);
+    line-height: 0.85;
+  }
+
+  .hire-title-outline {
+    -webkit-text-stroke: 1px #191a16;
+  }
+
+  .hire-intro {
+    margin-top: 30px;
+
+    font-size: 0.91rem;
+    line-height: 1.8;
+  }
+
+  .services-grid {
+    gap: 15px;
+
+    margin-bottom: 55px;
+  }
+
+  .service-card {
+    min-height: 360px;
+
+    padding: 24px 22px 22px;
+  }
+
+  .service-icon {
+    width: 62px;
+    height: 62px;
+
+    font-size: 1.5rem;
+  }
+
+  .service-content {
+    padding-top: 45px;
+  }
+
+  .service-label {
+    font-size: 0.56rem;
+  }
+
+  .service-content h3 {
+    font-size: 2rem;
+  }
+
+  .service-content p {
+    font-size: 0.81rem;
+    line-height: 1.75;
+  }
+
+  .service-bottom {
+    margin-top: 28px;
+  }
+
+  .service-card-line {
+    left: 22px;
+    right: 22px;
+  }
+
+  .hire-cta-box {
+    min-height: 320px;
+
+    padding: 30px 23px;
+  }
+
+  .cta-title {
+    margin-top: 35px;
+
+    font-size: 2.9rem;
+  }
+
+  .cta-copy {
+    font-size: 0.82rem;
+  }
+
   .email-btn {
     width: 100%;
+
     justify-content: center;
+  }
+
+  .hire-footer {
+    margin-top: 48px;
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 13px;
+
+    font-size: 0.55rem;
+  }
+}
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media (max-width: 420px) {
+  .hire-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .hire-top-rule {
+    left: 15px;
+    right: 15px;
+  }
+
+  .hire-side-number {
+    right: 15px;
+  }
+
+  .hire-title {
+    font-size: 3.15rem;
+  }
+
+  .service-card {
+    min-height: 340px;
+  }
+
+  .service-content h3 {
+    font-size: 1.8rem;
+  }
+
+  .cta-title {
+    font-size: 2.5rem;
+  }
+
+  .email-btn {
+    font-size: 0.73rem;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-icon,
+  .service-arrow,
+  .hire-cta-box,
+  .email-btn,
+  .email-btn-arrow {
+    transition: none;
   }
 }

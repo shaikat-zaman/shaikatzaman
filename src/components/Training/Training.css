@@ -1,141 +1,1057 @@
-.training-container {
-  min-height: 100vh;
-  padding: 100px 10%;
-  background: #0f172a;
+/* =========================================================
+   TRAINING — LIGHT EDITORIAL
+========================================================= */
+
+:root {
+  --training-bg: #f4f0e6;
+  --training-bg-soft: #ebe6da;
+
+  --training-ink: #11120f;
+  --training-muted: rgba(
+    17,
+    18,
+    15,
+    0.52
+  );
+
+  --training-faint: rgba(
+    17,
+    18,
+    15,
+    0.23
+  );
+
+  --training-line: rgba(
+    17,
+    18,
+    15,
+    0.12
+  );
+
+  --training-serif:
+    'Playfair Display',
+    serif;
+
+  --training-sans:
+    'Manrope',
+    sans-serif;
+
+  --training-mono:
+    'DM Mono',
+    monospace;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.training-section {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding:
+    120px
+    7vw
+    100px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 78% 25%,
+      rgba(
+        219,
+        213,
+        198,
+        0.55
+      ),
+      transparent 36%
+    ),
+    var(--training-bg);
+
+  color:
+    var(--training-ink);
+
+  isolation: isolate;
 }
 
-/* Background Elements */
-.training-bg-blur {
+/* =========================================================
+   FRAME
+========================================================= */
+
+.training-section::before {
+  content: '';
+
   position: absolute;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%);
-  top: 20%;
-  left: -10%;
-  filter: blur(80px);
-  z-index: 0;
+
+  inset: 9px;
+
+  z-index: 60;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.09
+    );
+
+  pointer-events: none;
 }
 
-/* Header Section */
-.training-header {
-  text-align: center;
-  max-width: 800px;
-  margin-bottom: 60px;
+/* =========================================================
+   BACKGROUND GRID
+========================================================= */
+
+.training-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(
+        17,
+        18,
+        15,
+        0.022
+      ) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(
+        17,
+        18,
+        15,
+        0.022
+      ) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    78px
+    78px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 96%
+    );
+}
+
+/* =========================================================
+   WATERMARK
+========================================================= */
+
+.training-watermark {
+  position: absolute;
+
+  top: 4vh;
+  right: -5vw;
+
+  z-index: 0;
+
+  font-family:
+    var(--training-serif);
+
+  font-size:
+    clamp(
+      10rem,
+      20vw,
+      24rem
+    );
+
+  line-height:
+    0.67;
+
+  letter-spacing:
+    -0.09em;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.032
+    );
+
+  white-space:
+    nowrap;
+
+  pointer-events:
+    none;
+
+  will-change:
+    transform;
+}
+
+/* =========================================================
+   SIDE NUMBER
+========================================================= */
+
+.training-number-side {
+  position: absolute;
+
+  left: 23px;
+  top: 50%;
+
   z-index: 10;
+
+  transform:
+    translateY(-50%)
+    rotate(-90deg);
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.44rem;
+
+  letter-spacing: 2px;
+
+  color:
+    var(--training-faint);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.training-header {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(
+      1050px,
+      100%
+    );
+
+  margin:
+    0 auto
+    70px;
+
+  opacity: 0;
+}
+
+/* =========================================================
+   KICKER
+========================================================= */
+
+.training-kicker {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.46rem;
+
+  letter-spacing: 1.65px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.43
+    );
+}
+
+.training-kicker-line {
+  width: 35px;
+  height: 1px;
+
+  background:
+    var(--training-ink);
+}
+
+.training-kicker-count {
+  margin-left: auto;
+
+  color:
+    var(--training-faint);
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.training-heading-wrap {
+  margin-bottom: 27px;
+}
+
+.training-heading-small {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.45rem;
+
+  letter-spacing: 1.85px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.29
+    );
 }
 
 .training-title {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 20px;
-  background: linear-gradient(to right, #2dd4bf, #f472b6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  margin: 0;
+
+  font-family:
+    var(--training-serif);
+
+  font-size:
+    clamp(
+      5rem,
+      8.5vw,
+      9rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.72;
+
+  letter-spacing:
+    -0.075em;
+
+  color:
+    var(--training-ink);
 }
+
+.training-title span {
+  color: transparent;
+
+  -webkit-text-stroke:
+    1.1px
+    var(--training-ink);
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
 
 .training-desc {
-  font-size: 1.1rem;
-  color: #cbd5e1;
-  line-height: 1.6;
+  max-width: 590px;
+
+  margin: 0;
+
+  font-family:
+    var(--training-sans);
+
+  font-size:
+    clamp(
+      0.78rem,
+      1vw,
+      0.9rem
+    );
+
+  line-height: 1.78;
+
+  color:
+    var(--training-muted);
 }
 
-/* Certificates Grid */
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  width: 100%;
-  z-index: 10;
-}
+/* =========================================================
+   CERT GRID
+========================================================= */
 
-/* Certificate Card Styling */
-.cert-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.training-grid-list {
   position: relative;
-  transition: all 0.4s ease;
+
+  z-index: 6;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.training-card {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 300px;
+
+  padding:
+    20px
+    19px
+    17px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.34
+    );
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  box-shadow:
+    0 18px 48px
+    rgba(
+      17,
+      18,
+      15,
+      0.055
+    );
+
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  opacity: 0;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
-/* Hover Effect */
-.cert-card:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: #2dd4bf;
-  box-shadow: 0 20px 40px rgba(45, 212, 191, 0.2);
-}
-
-.cert-card::before {
+.training-card::before {
   content: '';
+
   position: absolute;
+
   top: 0;
   left: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(to bottom, #2dd4bf, #a855f7);
-  opacity: 0.5;
-  transition: 0.3s;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    var(--training-ink);
+
+  transform:
+    scaleX(0.18);
+
+  transform-origin:
+    left center;
+
+  transition:
+    transform 0.5s
+    cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    );
 }
 
-.cert-card:hover::before {
-  opacity: 1;
-  width: 6px;
+.training-card:hover {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.64
+    );
+
+  border-color:
+    rgba(
+      17,
+      18,
+      15,
+      0.22
+    );
+
+  box-shadow:
+    0 28px 70px
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
 }
 
-/* Icon Styling */
-.cert-icon {
-  font-size: 2.5rem;
-  color: #fff;
-  background: linear-gradient(135deg, #2dd4bf, #3b82f6);
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3);
+.training-card:hover::before {
+  transform:
+    scaleX(1);
 }
 
-.cert-info h3 {
-  font-size: 1.4rem;
-  color: #fff;
-  margin-bottom: 8px;
-  font-weight: 700;
-}
+/* =========================================================
+   CARD TOP
+========================================================= */
 
-.cert-issuer {
-  font-size: 0.95rem;
-  color: #94a3b8;
-  font-weight: 500;
+.training-card-top {
   display: flex;
+
   align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 26px;
+}
+
+.training-number {
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.42rem;
+
+  letter-spacing: 1.5px;
+
+  color:
+    var(--training-faint);
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.training-tag {
+  padding:
+    5px
+    7px;
+
+  border:
+    1px solid
+    var(--training-line);
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.35rem;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.34
+    );
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.training-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 21px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.28
+    );
+
+  color:
+    var(--training-ink);
+
+  font-size: 1.18rem;
+
+  will-change:
+    transform,
+    opacity;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.training-card:hover
+.training-icon {
+  background:
+    var(--training-ink);
+
+  color:
+    var(--training-bg);
+
+  transform:
+    rotate(-4deg)
+    scale(1.05);
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.training-card-title {
+  margin:
+    0
+    0
+    14px;
+
+  font-family:
+    var(--training-serif);
+
+  font-size:
+    clamp(
+      1.45rem,
+      1.7vw,
+      1.85rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1.03;
+
+  letter-spacing:
+    -0.025em;
+
+  color:
+    var(--training-ink);
+}
+
+/* =========================================================
+   ISSUER
+========================================================= */
+
+.training-issuer {
+  display: flex;
+
+  align-items: flex-start;
+
   gap: 8px;
+
+  margin-top: auto;
+
+  font-family:
+    var(--training-sans);
+
+  font-size: 0.62rem;
+
+  line-height: 1.55;
+
+  color:
+    var(--training-muted);
 }
 
 .issuer-line {
-  width: 30px;
-  height: 2px;
-  background: #a855f7;
-  display: inline-block;
+  width: 19px;
+  height: 1px;
+
+  flex: 0 0 auto;
+
+  margin-top: 8px;
+
+  background:
+    var(--training-ink);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .training-title {
-    font-size: 2.2rem;
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.training-card-bottom {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-top: 23px;
+
+  padding-top: 13px;
+
+  border-top:
+    1px solid
+    var(--line);
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.34rem;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.28
+    );
+}
+
+.training-arrow {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  border:
+    1px solid
+    var(--training-line);
+
+  border-radius: 50%;
+
+  color:
+    var(--training-ink);
+
+  transition:
+    0.35s ease;
+}
+
+.training-card:hover
+.training-arrow {
+  transform:
+    translate(
+      3px,
+      -3px
+    );
+
+  background:
+    var(--training-ink);
+
+  color:
+    var(--training-bg);
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.training-progress {
+  position: relative;
+
+  z-index: 7;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    48px auto
+    0;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    1fr
+    auto;
+
+  align-items: center;
+
+  gap: 13px;
+
+  font-family:
+    var(--training-mono);
+
+  font-size: 0.38rem;
+
+  letter-spacing: 1.5px;
+
+  color:
+    var(--training-faint);
+}
+
+.training-progress-track {
+  height: 1px;
+
+  overflow: hidden;
+
+  background:
+    var(--training-line);
+}
+
+.training-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  transform:
+    scaleX(0);
+
+  transform-origin:
+    left center;
+
+  background:
+    var(--training-ink);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .training-section {
+    padding:
+      105px
+      5vw
+      85px;
   }
-  .cert-grid {
-    grid-template-columns: 1fr; /* মোবাইলে এক কলাম */
+
+  .training-grid-list {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 16px;
+  }
+
+  .training-card {
+    min-height: 285px;
+  }
+
+  .training-card-title {
+    font-size: 1.55rem;
+  }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .training-section {
+    padding:
+      82px
+      18px
+      65px;
+
+    min-height: auto;
+  }
+
+  .training-number-side {
+    display: none;
+  }
+
+  .training-watermark {
+    top: 3vh;
+    right: -12vw;
+
+    font-size:
+      38vw;
+  }
+
+  .training-header {
+    margin-bottom: 45px;
+  }
+
+  .training-kicker {
+    font-size: 0.37rem;
+
+    margin-bottom: 19px;
+  }
+
+  .training-kicker-line {
+    width: 24px;
+  }
+
+  .training-heading-small {
+    font-size: 0.4rem;
+  }
+
+  .training-title {
+    font-size:
+      clamp(
+        3.6rem,
+        16.5vw,
+        5.8rem
+      );
+
+    line-height: 0.73;
+  }
+
+  .training-title span {
+    -webkit-text-stroke:
+      0.85px
+      var(--training-ink);
+  }
+
+  .training-desc {
+    font-size: 0.7rem;
+
+    line-height: 1.75;
+  }
+
+  .training-grid-list {
+    grid-template-columns:
+      1fr;
+
+    gap: 12px;
+  }
+
+  .training-card {
+    min-height: 0;
+
+    padding:
+      20px
+      17px
+      16px;
+  }
+
+  .training-card-top {
+    margin-bottom: 21px;
+  }
+
+  .training-icon {
+    width: 44px;
+    height: 44px;
+
+    margin-bottom: 17px;
+
+    font-size: 1.05rem;
+  }
+
+  .training-card-title {
+    font-size:
+      clamp(
+        1.45rem,
+        7vw,
+        1.8rem
+      );
+  }
+
+  .training-issuer {
+    font-size: 0.62rem;
+  }
+
+  .training-progress {
+    margin-top: 35px;
+
+    font-size: 0.33rem;
+
+    gap: 9px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .training-section {
+    padding:
+      72px
+      13px
+      55px;
+  }
+
+  .training-title {
+    font-size:
+      3.25rem;
+  }
+
+  .training-desc {
+    font-size:
+      0.65rem;
+  }
+
+  .training-card {
+    padding:
+      18px
+      15px
+      15px;
+  }
+
+  .training-card-title {
+    font-size:
+      1.35rem;
+  }
+
+  .training-issuer {
+    font-size:
+      0.59rem;
+  }
+
+  .training-progress {
+    font-size:
+      0.31rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .training-header,
+  .training-card,
+  .training-icon,
+  .training-number,
+  .training-progress-fill {
+    opacity: 1 !important;
+
+    transform: none !important;
   }
 }

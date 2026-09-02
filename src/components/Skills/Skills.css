@@ -1,80 +1,1126 @@
-.skills-container {
-  min-height: 100vh;
-  padding: 100px 10%;
-  background: #0f172a; /* Dark Background matching theme */
+/* =========================================================
+   SKILLS — EDITORIAL LIGHT SYSTEM
+========================================================= */
+
+.skills-section {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
-.section-title {
-  font-size: 3rem;
-  text-align: center;
-  margin-bottom: 60px;
-  background: linear-gradient(to right, #2dd4bf, #a855f7);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-/* Grid Layout for Cards */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 30px;
   width: 100%;
-  max-width: 1000px;
+
+  min-height: 100vh;
+
+  padding:
+    120px
+    7vw
+    95px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 74% 30%,
+      rgba(
+        220,
+        214,
+        198,
+        0.56
+      ),
+      transparent 36%
+    ),
+    #f4f0e6;
+
+  color: #11120f;
+
+  isolation: isolate;
 }
 
-/* Individual Skill Card */
-.skill-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: 0.3s;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+/* =========================================================
+   OUTER FRAME
+========================================================= */
+
+.skills-section::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 9px;
+
+  z-index: 70;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.09
+    );
+
+  pointer-events: none;
 }
+
+/* =========================================================
+   BACKGROUND GRID
+========================================================= */
+
+.skills-grid-bg {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(
+        17,
+        18,
+        15,
+        0.023
+      ) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(
+        17,
+        18,
+        15,
+        0.023
+      ) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    78px 78px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 96%
+    );
+}
+
+/* =========================================================
+   WATERMARK
+========================================================= */
+
+.skills-watermark {
+  position: absolute;
+
+  top: 4vh;
+  right: -4vw;
+
+  z-index: 0;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      12rem,
+      23vw,
+      27rem
+    );
+
+  line-height:
+    0.66;
+
+  letter-spacing:
+    -0.09em;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.034
+    );
+
+  white-space:
+    nowrap;
+
+  pointer-events:
+    none;
+
+  will-change:
+    transform;
+}
+
+/* =========================================================
+   SIDE NUMBER
+========================================================= */
+
+.skills-side-number {
+  position: absolute;
+
+  left: 23px;
+  top: 50%;
+
+  z-index: 10;
+
+  transform:
+    translateY(-50%)
+    rotate(-90deg);
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.44rem;
+
+  letter-spacing: 2px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.27
+    );
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.skills-header {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    0 auto
+    66px;
+
+  opacity: 0;
+}
+
+/* =========================================================
+   KICKER
+========================================================= */
+
+.skills-kicker {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.46rem;
+
+  letter-spacing: 1.65px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.43
+    );
+}
+
+.skills-kicker-line {
+  width: 36px;
+  height: 1px;
+
+  background:
+    #11120f;
+}
+
+.skills-kicker-count {
+  margin-left: auto;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.23
+    );
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.skills-heading-wrap {
+  margin-bottom: 27px;
+}
+
+.skills-heading-small {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.45rem;
+
+  letter-spacing: 1.9px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.29
+    );
+}
+
+.skills-title {
+  margin: 0;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      5rem,
+      8.5vw,
+      9rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.71;
+
+  letter-spacing:
+    -0.075em;
+
+  color:
+    #11120f;
+}
+
+.skills-title span {
+  color: transparent;
+
+  -webkit-text-stroke:
+    1.1px
+    #11120f;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.skills-desc {
+  max-width: 560px;
+
+  margin: 0;
+
+  font-family:
+    'Manrope',
+    sans-serif;
+
+  font-size:
+    clamp(
+      0.78rem,
+      1vw,
+      0.9rem
+    );
+
+  line-height: 1.8;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.51
+    );
+}
+
+/* =========================================================
+   SKILLS GRID
+========================================================= */
+
+.skills-grid {
+  position: relative;
+
+  z-index: 6;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 13px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.skill-card {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 245px;
+
+  padding:
+    19px
+    17px
+    15px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.34
+    );
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  box-shadow:
+    0 18px 50px
+    rgba(
+      17,
+      18,
+      15,
+      0.055
+    );
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* =========================================================
+   COLOR LINE
+========================================================= */
+
+.skill-card-line {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    var(--skill-color);
+
+  opacity: 0.75;
+
+  transform:
+    scaleX(0);
+
+  transform-origin:
+    left center;
+}
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.skill-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.skill-number {
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.41rem;
+
+  letter-spacing: 1.35px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.25
+    );
+}
+
+.skill-category {
+  padding:
+    5px
+    7px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.33rem;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.32
+    );
+}
+
+/* =========================================================
+   ICON
+========================================================= */
 
 .skill-icon {
-  font-size: 4rem;
-  margin-bottom: 15px;
-  transition: 0.3s;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 53px;
+  height: 53px;
+
+  margin-bottom: 20px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.28
+    );
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.68
+    );
+
+  font-size: 1.35rem;
+
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    transform 0.4s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      ),
+    box-shadow 0.4s ease;
 }
+
+/* =========================================================
+   TITLE
+========================================================= */
 
 .skill-name {
-  font-size: 1.2rem;
-  color: #e2e8f0;
-  font-weight: 600;
+  margin:
+    0;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      1.25rem,
+      1.55vw,
+      1.65rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1.03;
+
+  letter-spacing:
+    -0.025em;
+
+  color:
+    #11120f;
 }
 
-/* Hover Effects (Neon Glow) */
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.skill-card-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: auto;
+
+  padding-top: 15px;
+
+  border-top:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.08
+    );
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.33rem;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.28
+    );
+}
+
+.skill-arrow {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  border:
+    1px solid
+    rgba(
+      17,
+      18,
+      15,
+      0.12
+    );
+
+  border-radius: 50%;
+
+  color:
+    #11120f;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* =========================================================
+   HOVER — BRAND COLOR
+========================================================= */
+
 .skill-card:hover {
-  border-color: var(--color);
-  box-shadow: 0 0 20px var(--color), inset 0 0 10px var(--color);
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.62
+    );
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--skill-color)
+      38%,
+      rgba(
+        17,
+        18,
+        15,
+        0.12
+      )
+    );
+
+  box-shadow:
+    0 28px 70px
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
 }
 
 .skill-card:hover .skill-icon {
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 10px var(--color));
+  color:
+    var(--skill-color);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--skill-color)
+      10%,
+      white
+    );
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--skill-color)
+      25%,
+      white
+    );
+
+  transform:
+    translateY(-4px)
+    rotate(-4deg)
+    scale(1.06);
+
+  box-shadow:
+    0 12px 28px
+    color-mix(
+      in srgb,
+      var(--skill-color)
+      16%,
+      transparent
+    );
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 2.5rem;
+.skill-card:hover .skill-arrow {
+  background:
+    var(--skill-color);
+
+  color:
+    #ffffff;
+
+  border-color:
+    var(--skill-color);
+
+  transform:
+    translate(
+      3px,
+      -3px
+    );
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.skills-progress {
+  position: relative;
+
+  z-index: 8;
+
+  width:
+    min(
+      1180px,
+      100%
+    );
+
+  margin:
+    47px auto
+    0;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    1fr
+    auto;
+
+  align-items: center;
+
+  gap: 13px;
+
+  font-family:
+    'DM Mono',
+    monospace;
+
+  font-size: 0.38rem;
+
+  letter-spacing: 1.5px;
+
+  color:
+    rgba(
+      17,
+      18,
+      15,
+      0.28
+    );
+}
+
+.skills-progress-track {
+  height: 1px;
+
+  overflow: hidden;
+
+  background:
+    rgba(
+      17,
+      18,
+      15,
+      0.1
+    );
+}
+
+.skills-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  transform:
+    scaleX(0);
+
+  transform-origin:
+    left center;
+
+  background:
+    #11120f;
+
+  will-change:
+    transform;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .skills-section {
+    padding:
+      105px
+      5vw
+      85px;
   }
+
   .skills-grid {
-    grid-template-columns: repeat(2, 1fr); /* মোবাইলে ২টা করে কার্ড */
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+
+    gap: 12px;
+  }
+
+  .skill-card {
+    min-height: 235px;
+  }
+
+}
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .skills-section {
+    padding:
+      90px
+      4vw
+      75px;
+  }
+
+  .skills-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 12px;
+  }
+
+  .skills-title {
+    font-size:
+      clamp(
+        4.4rem,
+        11vw,
+        7rem
+      );
+  }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .skills-section {
+    padding:
+      78px
+      14px
+      65px;
+  }
+
+  .skills-side-number {
+    display: none;
+  }
+
+  .skills-watermark {
+    top: 3vh;
+    right: -13vw;
+
+    font-size:
+      39vw;
+  }
+
+  .skills-header {
+    margin-bottom: 45px;
+  }
+
+  .skills-kicker {
+    font-size: 0.37rem;
+
+    letter-spacing: 1.2px;
+  }
+
+  .skills-kicker-line {
+    width: 24px;
+  }
+
+  .skills-heading-small {
+    font-size: 0.39rem;
+  }
+
+  .skills-title {
+    font-size:
+      clamp(
+        3.55rem,
+        16.5vw,
+        5.5rem
+      );
+
+    line-height: 0.73;
+  }
+
+  .skills-title span {
+    -webkit-text-stroke:
+      0.85px
+      #11120f;
+  }
+
+  .skills-desc {
+    font-size: 0.69rem;
+
+    line-height: 1.75;
+  }
+
+  .skills-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 9px;
+  }
+
+  .skill-card {
+    min-height: 205px;
+
+    padding:
+      15px
+      13px
+      13px;
+  }
+
+  .skill-card-top {
+    margin-bottom: 20px;
+  }
+
+  .skill-number {
+    font-size: 0.37rem;
+  }
+
+  .skill-category {
+    font-size: 0.3rem;
+
+    padding:
+      4px
+      5px;
+  }
+
+  .skill-icon {
+    width: 45px;
+    height: 45px;
+
+    margin-bottom: 16px;
+
+    font-size: 1.08rem;
+  }
+
+  .skill-name {
+    font-size:
+      clamp(
+        1.08rem,
+        5vw,
+        1.45rem
+      );
+
+    line-height: 1.05;
+  }
+
+  .skill-card-footer {
+    padding-top: 12px;
+
+    font-size: 0.3rem;
+  }
+
+  .skill-arrow {
+    width: 23px;
+    height: 23px;
+  }
+
+  .skills-progress {
+    margin-top: 34px;
+
+    font-size: 0.32rem;
+
+    gap: 9px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .skills-section {
+    padding:
+      70px
+      11px
+      55px;
+  }
+
+  .skills-title {
+    font-size: 3.25rem;
+  }
+
+  .skills-desc {
+    font-size: 0.64rem;
+  }
+
+  .skills-grid {
+    gap: 7px;
+  }
+
+  .skill-card {
+    min-height: 190px;
+
+    padding:
+      14px
+      11px
+      11px;
+  }
+
+  .skill-icon {
+    width: 42px;
+    height: 42px;
+
+    font-size: 1rem;
+  }
+
+  .skill-name {
+    font-size: 1.02rem;
+  }
+
+  .skill-category {
+    display: none;
+  }
+
+  .skill-card-footer {
+    font-size: 0.28rem;
+  }
+
+  .skills-progress {
+    font-size: 0.3rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skills-header,
+  .skill-card,
+  .skill-icon,
+  .skill-number,
+  .skill-card-line,
+  .skills-progress-fill {
+    opacity: 1 !important;
+
+    transform: none !important;
   }
 }
