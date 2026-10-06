@@ -581,6 +581,201 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+
+        /* ---------- TV Promo Modal ---------- */
+
+        .tv-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(12, 12, 12, 0.70);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .tv-modal.show {
+            display: flex;
+            animation: tvFadeIn 0.28s ease both;
+        }
+
+        .tv-modal-card {
+            position: relative;
+            width: min(720px, 100%);
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.78);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,250,220,0.94));
+            box-shadow:
+                0 30px 90px rgba(0,0,0,0.34),
+                0 0 0 1px rgba(255,212,0,0.10) inset,
+                -10px -10px 28px rgba(255,255,255,0.18);
+            transform: translateY(12px) scale(0.985);
+            animation: tvCardIn 0.35s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .tv-video-frame {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            border-radius: 21px;
+            background: #0d0d0d;
+            box-shadow: 0 16px 34px rgba(0,0,0,0.20) inset;
+        }
+
+        .tv-video-frame video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #0b0b0b;
+        }
+
+        .tv-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.72);
+            border-radius: 50%;
+            background: rgba(22,22,22,0.58);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .tv-close:hover {
+            transform: scale(1.07);
+            background: rgba(22,22,22,0.78);
+        }
+
+        .tv-close svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .tv-promo-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 8px 4px;
+        }
+
+        .tv-promo-copy {
+            min-width: 0;
+        }
+
+        .tv-promo-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .tv-promo-subtitle {
+            margin-top: 4px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .tv-timer {
+            flex: 0 0 auto;
+            min-width: 68px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: rgba(255,212,0,0.24);
+            border: 1px solid rgba(230,187,0,0.34);
+            color: #6d5a00;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
+        }
+
+        .tv-progress {
+            height: 4px;
+            margin: 10px 8px 2px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(20,20,20,0.08);
+        }
+
+        .tv-progress-fill {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--yellow), var(--yellow-dark));
+            transform-origin: left center;
+            transform: scaleX(1);
+        }
+
+        @keyframes tvFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes tvCardIn {
+            from { transform: translateY(22px) scale(.97); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 520px) {
+            .tv-modal {
+                padding: 10px;
+            }
+
+            .tv-modal-card {
+                padding: 7px;
+                border-radius: 22px;
+            }
+
+            .tv-video-frame {
+                border-radius: 16px;
+            }
+
+            .tv-close {
+                top: 12px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+            }
+
+            .tv-promo-bar {
+                padding: 12px 6px 2px;
+                gap: 10px;
+            }
+
+            .tv-promo-title {
+                font-size: 13px;
+            }
+
+            .tv-promo-subtitle {
+                font-size: 10px;
+            }
+
+            .tv-timer {
+                min-width: 62px;
+                height: 34px;
+                font-size: 11px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -613,8 +808,8 @@
         <section class="links-grid" aria-label="BChat links">
 
             <!-- TV 01 -->
-            <a class="link-card" href="https://servicebyszs.github.io/playerbys/index.html"
-               target="_blank" rel="noopener noreferrer">
+            <a class="link-card tv-link" href="https://servicebyszs.github.io/playerbys/index.html"
+               data-tv-url="https://servicebyszs.github.io/playerbys/index.html">
                 <div class="icon-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -643,8 +838,8 @@
             </a>
 
             <!-- TV 02 -->
-            <a class="link-card" href="https://servicebyszs.github.io/playerbys/index1.html"
-               target="_blank" rel="noopener noreferrer">
+            <a class="link-card tv-link" href="https://servicebyszs.github.io/playerbys/index1.html"
+               data-tv-url="https://servicebyszs.github.io/playerbys/index1.html">
                 <div class="icon-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -834,5 +1029,200 @@
         </footer>
 
     </main>
+
+    <!-- ---------- TV Promo Modal ---------- -->
+    <div class="tv-modal" id="tvPromoModal" aria-hidden="true">
+        <div class="tv-modal-card" role="dialog" aria-modal="true" aria-label="BChat TV intro video">
+            <button class="tv-close" id="tvPromoClose" type="button" aria-label="Close video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12"></path>
+                    <path d="M18 6 6 18"></path>
+                </svg>
+            </button>
+
+            <div class="tv-video-frame">
+                <video
+                    id="tvPromoVideo"
+                    playsinline
+                    preload="auto"
+                    autoplay
+                    controls
+                    poster="">
+                    <source src="https://res.cloudinary.com/dbyhnvjg5/video/upload/v1791296802/clideo_editor_18080f780b3945ed897819fad4bad7de_yqujyk.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+
+            <div class="tv-promo-bar">
+                <div class="tv-promo-copy">
+                    <div class="tv-promo-title">BChat TV</div>
+                    <div class="tv-promo-subtitle">Your TV stream will open after the intro.</div>
+                </div>
+                <div class="tv-timer" id="tvPromoTimer">16s</div>
+            </div>
+
+            <div class="tv-progress" aria-hidden="true">
+                <div class="tv-progress-fill" id="tvPromoProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const STORAGE_KEY = "bchat_tv_promo_seen_v1";
+            const VIDEO_URL = "https://res.cloudinary.com/dbyhnvjg5/video/upload/v1791296802/clideo_editor_18080f780b3945ed897819fad4bad7de_yqujyk.mp4";
+            const DURATION = 16;
+
+            const modal = document.getElementById("tvPromoModal");
+            const video = document.getElementById("tvPromoVideo");
+            const closeBtn = document.getElementById("tvPromoClose");
+            const timerEl = document.getElementById("tvPromoTimer");
+            const progressEl = document.getElementById("tvPromoProgress");
+            const tvLinks = document.querySelectorAll(".tv-link");
+
+            let countdownTimer = null;
+            let destinationUrl = "";
+            let remaining = DURATION;
+
+            const hasSeenPromo = () => {
+                try {
+                    return localStorage.getItem(STORAGE_KEY) === "1";
+                } catch (_) {
+                    return false;
+                }
+            };
+
+            const markPromoSeen = () => {
+                try {
+                    localStorage.setItem(STORAGE_KEY, "1");
+                } catch (_) {
+                    // Ignore storage restrictions; the flow still works for this page load.
+                }
+            };
+
+            const resetTimerUI = () => {
+                remaining = DURATION;
+                timerEl.textContent = `${remaining}s`;
+                progressEl.style.transition = "none";
+                progressEl.style.transform = "scaleX(1)";
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        progressEl.style.transition = `transform ${DURATION}s linear`;
+                        progressEl.style.transform = "scaleX(0)";
+                    });
+                });
+            };
+
+            const openDestination = () => {
+                if (!destinationUrl) return;
+
+                // Open the TV page only AFTER the promo is closed/finished.
+                // This prevents an unwanted about:blank tab from appearing
+                // while the 16-second video is playing.
+                let newTab = null;
+                try {
+                    newTab = window.open(destinationUrl, "_blank", "noopener,noreferrer");
+                } catch (_) {
+                    newTab = null;
+                }
+
+                // Popup blockers may stop the new tab after the delayed action.
+                // In that case, continue in the current tab instead of leaving
+                // the user stuck on the links page.
+                if (!newTab) {
+                    window.location.href = destinationUrl;
+                }
+            };
+
+            const closeModal = (goToDestination = true) => {
+                clearInterval(countdownTimer);
+                countdownTimer = null;
+
+                video.pause();
+                video.currentTime = 0;
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+
+                if (goToDestination) {
+                    openDestination();
+                }
+            };
+
+            const startCountdown = () => {
+                clearInterval(countdownTimer);
+                remaining = DURATION;
+                resetTimerUI();
+
+                countdownTimer = setInterval(() => {
+                    remaining -= 1;
+                    timerEl.textContent = `${Math.max(remaining, 0)}s`;
+
+                    if (remaining <= 0) {
+                        clearInterval(countdownTimer);
+                        countdownTimer = null;
+                        closeModal(true);
+                    }
+                }, 1000);
+            };
+
+            const showPromo = (url) => {
+                destinationUrl = url;
+                markPromoSeen();
+
+                // IMPORTANT: do not open a blank tab here.
+                // The TV page is opened only after the promo finishes/closes.
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+
+                video.src = VIDEO_URL;
+                video.muted = false;
+                video.defaultMuted = false;
+                video.volume = 1;
+                video.load();
+
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(() => {
+                        // Some browsers may still block audible playback; controls remain available so the user can start it manually.
+                    });
+                }
+
+                startCountdown();
+            };
+
+            tvLinks.forEach(link => {
+                link.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    const url = link.dataset.tvUrl || link.href;
+
+                    if (hasSeenPromo()) {
+                        window.open(url, "_blank", "noopener,noreferrer");
+                        return;
+                    }
+
+                    showPromo(url);
+                });
+            });
+
+            closeBtn.addEventListener("click", () => closeModal(true));
+
+            modal.addEventListener("click", (event) => {
+                // Clicking outside the card also closes the promo.
+                if (event.target === modal) {
+                    closeModal(true);
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && modal.classList.contains("show")) {
+                    closeModal(true);
+                }
+            });
+        })();
+    </script>
+
 </body>
 </html>
