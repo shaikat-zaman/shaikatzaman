@@ -1,45 +1,313 @@
-import React from 'react';
-import Navbar from './components/Navbar/Navbar';
-import Home from './components/Home/Home';
-import About from './components/About/About';
-import Skills from './components/Skills/Skills';
-import Education from './components/Education/Education';
-import Training from './components/Training/Training';
-import Portfolio from './components/Portfolio/Portfolio';
-import ContentGallery from './components/ContentGallery/ContentGallery';
-import Volunteer from './components/Volunteer/Volunteer';
-import ExtraCurricular from './components/ExtraCurricular/ExtraCurricular';
-import WorkExperience from './components/WorkExperience/WorkExperience';
-import Achievement from './components/Achievement/Achievement';
-import HireMe from './components/HireMe/HireMe';
-import Contact from './components/Contact/Contact';
+/* eslint-disable no-unused-vars */
+import { createElement, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  FaArrowDown,
+  FaArrowRight,
+  FaArrowUpRightFromSquare,
+  FaBars,
+  FaCode,
+  FaLocationDot,
+  FaMoon,
+  FaSun,
+  FaXmark,
+} from 'react-icons/fa6';
+import './App.css';
+import './PortfolioPolish.css';
+import myPhoto from './assets/Mypic/My.jpg';
+import {
+  navItems,
+  projects,
+  capabilities,
+  skillGroups,
+  education,
+  experience,
+  recognitions,
+  volunteerRoles,
+  trainingItems,
+  socialLinks,
+  personalArchivePhotos,
+  contactEmail,
+  bchatVenturesUrl,
+  contentVideos,
+  activityPhotos,
+  publicSocialIconMap,
+} from './data/portfolioData';
+import AboutSection from './components/About';
+import CapabilitiesSection from './components/Capabilities';
+import VenturesSection from './components/Ventures';
+import ProjectsSection from './components/Projects';
+import SkillsSection from './components/Skills';
+import ResearchSection from './components/Research';
+import EducationSection from './components/Education';
+import ExperienceSection from './components/Experience';
+import ContentGallerySection from './components/ContentGallery';
+import BeyondSection from './components/Beyond';
+import RecognitionSection from './components/Recognition';
+import ContactSection from './components/Contact';
 
-import { FaPaperPlane } from 'react-icons/fa'; // আইকন
+
 
 function App() {
-  return (
-    <div style={{ position: 'relative' }}>
-      
-      {/* 1. Navbar (Only Logo + Hamburger) */}
-      <Navbar />
+  const [theme, setTheme] = useState('light');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [archiveIndex, setArchiveIndex] = useState(0);
+  const [socialLinksData, setSocialLinksData] = useState(socialLinks);
 
-     
-      {/* 3. All Sections */}
-      <Home />
-      <About />
-      <Education />
-      <Training />
-      <Portfolio />
-      <Skills />
-      <WorkExperience />
-      <ContentGallery />
-      <Volunteer />
-      <ExtraCurricular />
-      
-      <Achievement />
-      
-      <Contact />
-      <HireMe />
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/social-links`)
+      .then((response) => {
+        if (!response.ok) throw new Error('Social links are not available');
+        return response.json();
+      })
+      .then((data) => {
+        if (!active || !Array.isArray(data.items)) return;
+        setSocialLinksData(data.items.map((item) => ({
+          label: item.label,
+          href: item.url,
+          icon: publicSocialIconMap[item.icon] || FaArrowUpRightFromSquare,
+        })));
+      })
+      .catch(() => { /* Keep the original links visible when the API is offline. */ });
+    return () => { active = false; };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    const fallbackCopy = () => {
+      const field = document.createElement('textarea');
+      field.value = contactEmail;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(field);
+      if (!copied) throw new Error('Clipboard copy was not available');
+    };
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(contactEmail);
+        } catch {
+          fallbackCopy();
+        }
+      } else {
+        fallbackCopy();
+      }
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
+
+  return (
+    <div className="site-shell" data-theme={theme}>
+      <div className="site-noise" aria-hidden="true" />
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Shaikat Zaman Shipon, home">
+          <span className="wordmark-monogram">sz.</span>
+          <span className="wordmark-name">Shaikat Zaman</span>
+        </a>
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <a className="header-contact" href="#contact">
+            Let’s talk <FaArrowUpRightFromSquare aria-hidden="true" />
+          </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          >
+            {theme === 'light' ? <FaMoon /> : <FaSun />}
+          </button>
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <FaXmark /> : <FaBars />}
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+          >
+            {navItems.map((item, index) => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                <span>0{index + 1}</span>{item.label}<FaArrowUpRightFromSquare />
+              </a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+      <main id="top">
+        <section className="hero section-wrap">
+          <div className="hero-copy">
+            <motion.div
+              className="availability-pill"
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12 }}
+            >
+              <span className="availability-dot" />
+              <span>Open to meaningful collaborations</span>
+            </motion.div>
+
+            <motion.p
+              className="hero-eyebrow"
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+            >
+              HELLO, I’M SHAIKAT ZAMAN SHIPON
+            </motion.p>
+
+            <motion.h1
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              I Make The<br />
+              <span className="hero-highlight">digital</span><br />
+              Feel<span className="hero-period"> Human.</span>
+            </motion.h1>
+
+            <motion.p
+              className="hero-description"
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.42 }}
+            >
+             I work across the full spectrum of software engineering, from designing intuitive user interfaces to developing backend services, APIs, and data-driven systems. My experience includes building applications with React, Node.js, and Python, engineering services with Java and Spring Boot, and exploring computer vision through research.
+            </motion.p>
+
+            <div className="hero-specialties" aria-label="Areas of work">
+              <span>WEB APPLICATIONS</span><i />
+              <span>BACKEND & DATABASES</span><i />
+              <span>AI & HCI RESEARCH</span>
+            </div>
+
+            <motion.div
+              className="hero-buttons"
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.54 }}
+            >
+              <a className="button button-primary" href="#work">
+                Explore my work <FaArrowRight />
+              </a>
+              <a className="button button-quiet" href="#contact">
+                Get in touch <FaArrowUpRightFromSquare />
+              </a>
+            </motion.div>
+
+            <motion.div
+              className="hero-socials"
+              initial={false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.68 }}
+            >
+              <span className="hero-social-caption">FIND ME ONLINE</span>
+              {socialLinksData.map(({ label, href, icon: Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                  {createElement(Icon)}
+                </a>
+              ))}
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="hero-visual"
+            initial={false}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-photo-frame">
+              <img src={myPhoto} alt="Portrait of Shaikat Zaman Shipon" />
+              <div className="photo-gradient" />
+              <div className="photo-caption">
+                <span>SHAIKAT ZAMAN SHIPON</span>
+                <span>SOFT. Engineer</span>
+              </div>
+            </div>
+            <div className="floating-note note-top">
+              <span className="note-icon"><FaCode /></span>
+                <span><strong>Software Engineering</strong><small>Web apps, APIs and databases</small></span>
+            </div>
+            <div className="floating-note note-bottom">
+              <span className="note-spark">✳</span>
+                <span><strong>Computer Science & Engineering</strong><small>Daffodil International University</small></span>
+            </div>
+            <div className="visual-index">01 - 12</div>
+          </motion.div>
+
+          <div className="hero-bottomline">
+            <span><FaLocationDot /> BASED IN BANGLADESH</span>
+            <a href="#about">SCROLL TO EXPLORE <FaArrowDown /></a>
+            <span>PORTFOLIO / 2026</span>
+          </div>
+        </section>
+
+        <div className="ticker" aria-label="Curiosity, code, creativity, and systems">
+          <div className="ticker-track">
+            {Array.from({ length: 2 }).map((_, index) => (
+              <div className="ticker-group" key={index} aria-hidden={index === 1}>
+                <span>PRODUCT THINKING</span><i>✳</i><span>APPLICATION ENGINEERING</span><i>✳</i><span>HUMAN-CENTERED COMPUTING</span><i>✳</i><span>CREATIVE TECHNOLOGY</span><i>✳</i>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <AboutSection archiveIndex={archiveIndex} setArchiveIndex={setArchiveIndex} personalArchivePhotos={personalArchivePhotos} />
+
+        <CapabilitiesSection capabilities={capabilities} />
+
+        <VenturesSection bchatVenturesUrl={bchatVenturesUrl} />
+
+        <ProjectsSection projects={projects} />
+
+        <SkillsSection skillGroups={skillGroups} />
+
+        <ResearchSection />
+
+        <EducationSection education={education} />
+
+        <ExperienceSection experience={experience} />
+
+        <ContentGallerySection contentVideos={contentVideos} />
+
+        <BeyondSection activityPhotos={activityPhotos} volunteerRoles={volunteerRoles} trainingItems={trainingItems} />
+
+        <RecognitionSection recognitions={recognitions} />
+
+        <ContactSection socialLinksData={socialLinksData} emailCopied={emailCopied} handleCopyEmail={handleCopyEmail} contactEmail={contactEmail} />
+      </main>
     </div>
   );
 }

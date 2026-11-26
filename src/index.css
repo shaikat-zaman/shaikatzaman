@@ -1,37 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  /* আগের কালো রঙ বাদ, এখন রয়্যাল ব্লু গ্রেডিয়েন্ট */
-  --bg-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); 
-  --text-color: #f8fafc; /* একদম সাদা না, সফট হোয়াইট */
-  --primary-color: #2dd4bf; /* Teal/Cyan (উজ্জ্বল ফোকাস কালার) */
-  --secondary-color: #a855f7; /* Purple */
-  --glass-bg: rgba(255, 255, 255, 0.1); /* কাঁচের রঙ এখন একটু ব্রাইট */
+  font-family: 'DM Sans', sans-serif;
+  color: #20221f;
+  background: #f5f4ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Poppins', sans-serif;
-  background: var(--bg-gradient); /* ব্যাকগ্রাউন্ডে গ্রেডিয়েন্ট */
-  color: var(--text-color);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* Scrollbar Design */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #1e1b4b;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--primary-color), var(--secondary-color));
-  border-radius: 10px;
-}
-/* --- Fixed Hire Me Button Styling --- */
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { color: #171914; background: #d8f77b; }
+:focus-visible { outline: 3px solid #91b84d; outline-offset: 4px; }

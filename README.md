@@ -1,16 +1,47 @@
-# React + Vite
+# Shaikat Zaman Shipon - Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio built with React and Vite. The project now includes a Node.js/Express API and a Clever Cloud MySQL-backed contact management system.
 
-Currently, two official plugins are available:
+## Run the frontend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Run the API in a second terminal:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run server:dev
+```
 
-## Expanding the ESLint configuration
+Vite forwards `/api` requests to the local Express server on port 5000.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Admin dashboard
+
+Open `/admin` on the running site. Configure `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `SESSION_SECRET` in `.env` before signing in. Follow [CONTACT_ADMIN_SETUP.md](./CONTACT_ADMIN_SETUP.md) for the Clever Cloud MySQL setup and deployment steps.
+
+## Main files
+
+- `src/App.jsx` - public portfolio and contact form
+- `src/AdminApp.jsx` - private contact inbox and social links dashboard
+- `src/App.css` - portfolio and public contact form styles
+- `src/Admin.css` - admin dashboard styles
+- `src/PortfolioPolish.css` - portfolio refinements, galleries, ventures and experience styling
+- `server/index.js` - Express API, validation, rate limits and admin routes
+- `server/db.js` - Clever Cloud MySQL pool, table creation and initial social-link seed
+- `server/security.js` - scrypt password verification and signed admin sessions
+
+## Contact system
+
+The public form accepts name, email, enquiry reason, project type, selected services and a message. Form submissions are stored in the `contact_messages` table. The admin dashboard can search, read, mark unread and delete submissions.
+
+Social links are managed through CRUD in the dashboard and are loaded by the public portfolio from MySQL. The original GitHub, LinkedIn, YouTube and Facebook links are seeded on first API startup.
+
+## Build
+
+```bash
+npm run build
+```
+
+For deployment options and environment variables, see [CONTACT_ADMIN_SETUP.md](./CONTACT_ADMIN_SETUP.md).
