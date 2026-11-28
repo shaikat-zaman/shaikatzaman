@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+/* eslint-disable no-unussed-vars */
 import { createElement, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
