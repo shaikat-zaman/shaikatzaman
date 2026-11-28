@@ -14,7 +14,7 @@ import {
 } from 'react-icons/fa6';
 import './App.css';
 import './PortfolioPolish.css';
-import myPhoto from './assets/Mypic/My.jpg';
+import './HeroVideo.css';
 import {
   navItems,
   projects,
@@ -46,7 +46,11 @@ import BeyondSection from './components/Beyond';
 import RecognitionSection from './components/Recognition';
 import ContactSection from './components/Contact';
 
-
+const HERO_VIDEO_ID = '88sg7AhQ4Dk';
+const HERO_VIDEO_SRC =
+  `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}` +
+  `?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}` +
+  `&controls=1&playsinline=1&rel=0&modestbranding=1`;
 
 function App() {
   const [theme, setTheme] = useState('light');
@@ -240,33 +244,42 @@ function App() {
             </motion.div>
           </div>
 
-          <motion.div
+                    <motion.div
             className="hero-visual"
             initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-            <div className="hero-photo-frame">
-              <img src={myPhoto} alt="Portrait of Shaikat Zaman Shipon" />
-              <div className="photo-gradient" />
-              <div className="photo-caption">
-                <span>SHAIKAT ZAMAN SHIPON</span>
-                <span>SOFT. Engineer</span>
-              </div>
-            </div>
-            <div className="floating-note note-top">
-              <span className="note-icon"><FaCode /></span>
-                <span><strong>Software Engineering</strong><small>Web apps, APIs and databases</small></span>
-            </div>
-            <div className="floating-note note-bottom">
-              <span className="note-spark">✳</span>
-                <span><strong>Computer Science & Engineering</strong><small>Daffodil International University</small></span>
-            </div>
-            <div className="visual-index">01 - 12</div>
-          </motion.div>
+            <div className="hero-video-wrap">
+              <div className="hero-orbit hero-orbit-one" />
+              <div className="hero-orbit hero-orbit-two" />
 
+              <div className="hero-video-frame">
+                <div className="hero-video-screen">
+                  <iframe
+                    src={HERO_VIDEO_SRC}
+                    title="Shaikat Zaman Shipon – intro video"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
+                <div className="hero-video-caption">
+                  <span><i className="hero-video-live" />Video Resume of</span>
+                  <span>Shaikat Zaman Shipon</span>
+                </div>
+              </div>
+
+              <div className="floating-note note-top">
+                <span className="note-icon"><FaCode /></span>
+                
+             
+               
+               
+              </div>
+              <div className="visual-index">01 - 12</div>
+            </div>
+          </motion.div>
           <div className="hero-bottomline">
             <span><FaLocationDot /> BASED IN BANGLADESH</span>
             <a href="#about">SCROLL TO EXPLORE <FaArrowDown /></a>
