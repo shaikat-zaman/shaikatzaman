@@ -1,5 +1,5 @@
-/* eslint-disable no-unussed-vars */
-import { createElement, useEffect, useState } from 'react';
+/* eslint-disable no-unused-vars */
+import { createElement, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   FaArrowDown,
@@ -46,11 +46,8 @@ import BeyondSection from './components/Beyond';
 import RecognitionSection from './components/Recognition';
 import ContactSection from './components/Contact';
 
-const HERO_VIDEO_ID = '88sg7AhQ4Dk';
 const HERO_VIDEO_SRC =
-  `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}` +
-  `?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}` +
-  `&controls=1&playsinline=1&rel=0&modestbranding=1`;
+  'https://res.cloudinary.com/v5mx766e/video/upload/v1795870644/Video_Resume__Shaikat_Zaman_Shipon__Daffodil_international_university.mp4';
 
 function App() {
   const [theme, setTheme] = useState('light');
@@ -58,6 +55,8 @@ function App() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [archiveIndex, setArchiveIndex] = useState(0);
   const [socialLinksData, setSocialLinksData] = useState(socialLinks);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -77,6 +76,35 @@ function App() {
       .catch(() => { /* Keep the original links visible when the API is offline. */ });
     return () => { active = false; };
   }, []);
+
+  const handleToggleVideoSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Treat a zero-volume player as muted too, even if muted === false.
+    const soundIsOff = video.muted || video.volume === 0;
+
+    if (soundIsOff) {
+      // Remove the initial autoplay-mute attribute and enable audio directly
+      // inside this user click, so browser autoplay policy does not block it.
+      video.defaultMuted = false;
+      video.removeAttribute('muted');
+      video.muted = false;
+      video.volume = 1;
+      setVideoMuted(false);
+
+      const playPromise = video.play();
+      if (playPromise?.catch) {
+        playPromise.catch(() => {
+          setVideoMuted(true);
+        });
+      }
+      return;
+    }
+
+    video.muted = true;
+    setVideoMuted(true);
+  };
 
   const handleCopyEmail = async () => {
     const fallbackCopy = () => {
@@ -256,13 +284,52 @@ function App() {
 
               <div className="hero-video-frame">
                 <div className="hero-video-screen">
-                  <iframe
+                  <video
+                    ref={videoRef}
                     src={HERO_VIDEO_SRC}
-                    title="Shaikat Zaman Shipon – intro video"
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    onVolumeChange={(event) => {
+                      const currentVideo = event.currentTarget;
+                      setVideoMuted(currentVideo.muted || currentVideo.volume === 0);
+                    }}
+                    preload="metadata"
+                    aria-label="Video resume of Shaikat Zaman Shipon"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      display: 'block',
+                      objectFit: 'cover',
+                    }}
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                  <button
+                    type="button"
+                    onClick={handleToggleVideoSound}
+                    aria-label={videoMuted ? 'Turn video sound on' : 'Mute video sound'}
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      right: '12px',
+                      zIndex: 5,
+                      padding: '9px 13px',
+                      border: '1px solid rgba(255,255,255,0.35)',
+                      borderRadius: '999px',
+                      background: 'rgba(0,0,0,0.68)',
+                      color: '#fff',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {videoMuted ? 'Turn sound on' : 'Mute sound'}
+                  </button>
                 </div>
                 <div className="hero-video-caption">
                   <span><i className="hero-video-live" />Video Resume of</span>
