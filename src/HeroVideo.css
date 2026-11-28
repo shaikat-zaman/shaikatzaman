@@ -1,0 +1,227 @@
+/* ===== Hero video: layout ===== */
+.hero .hero-visual {
+  align-self: start;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: clamp(8px, 3vw, 40px) 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hero-video-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 84px;
+}
+
+/* soft accent glow behind the frame */
+.hero-video-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 10% -4% -8% 12%;
+  background: var(--accent, #b6dc4e);
+  opacity: 0.22;
+  filter: blur(54px);
+  border-radius: 40px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== Rectangle orbits (replace the old circles) ===== */
+.hero-video-wrap .hero-orbit {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+  animation: none !important;
+  background: transparent;
+  border: 1px solid rgba(120, 120, 120, 0.3);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-video-wrap .hero-orbit-one {
+  inset: -14px !important;
+  border-radius: 36px;
+}
+
+.hero-video-wrap .hero-orbit-two {
+  inset: -28px !important;
+  border-radius: 48px;
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+[data-theme='dark'] .hero-video-wrap .hero-orbit {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ===== Frame ===== */
+.hero-video-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 10px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(120, 120, 120, 0.28);
+  box-shadow:
+    0 30px 60px -28px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme='dark'] .hero-video-frame {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 70px -28px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.hero-video-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-video-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.hero-video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hero-video-caption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-video-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  animation: heroVideoPulse 1.8s infinite;
+}
+
+@keyframes heroVideoPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ===== Floating notes ===== */
+.hero-video-wrap .floating-note {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  top: auto;
+  transform: none;
+}
+
+.hero-video-wrap .note-top {
+  top: -40px;
+  left: -22px;
+}
+
+/* frame-er niche-e boshe, caption er upor porbe na */
+.hero-video-wrap .note-bottom {
+  bottom: -68px;
+  right: -22px;
+}
+
+.hero-video-wrap .visual-index {
+  position: absolute;
+  top: 8px;
+  right: -58px;
+  left: auto;
+  bottom: auto;
+}
+
+@media (max-width: 1200px) {
+  .hero-video-wrap .visual-index {
+    display: none;
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .hero .hero-visual {
+    padding-top: 36px;
+  }
+
+  .hero-video-wrap {
+    margin-bottom: 92px;
+  }
+
+  .hero-video-wrap .hero-orbit-one {
+    inset: -8px !important;
+    border-radius: 28px;
+  }
+
+  .hero-video-wrap .hero-orbit-two {
+    display: none;
+  }
+
+  .hero-video-frame {
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .hero-video-screen {
+    border-radius: 13px;
+  }
+
+  .hero-video-caption {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-video-wrap .note-top {
+    top: -34px;
+    left: 8px;
+  }
+
+  .hero-video-wrap .note-bottom {
+    bottom: -62px;
+    right: 8px;
+  }
+}
